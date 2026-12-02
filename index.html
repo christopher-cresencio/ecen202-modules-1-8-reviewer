@@ -1126,8 +1126,7 @@ const MODULES = [
             q: "Find the quarter-wave (Marconi) antenna length in meters for a 900-kHz AM carrier. (Use c = 3 × 10⁸ m/s)",
             expected: 83.33,
             unit: "m",
-            tol: 0.5,
-            steps: "λ = c / f = (3 × 10⁸) / (900 × 10³) = 333.33 m. Marconi length L = λ / 4 = 333.33 / 4 = 83.33 m."
+            tol: 0.5, formula: "$\\lambda = \\frac{c}{f}$ &nbsp;|&nbsp; $L = \\frac{\\lambda}{4}$", given: "$c = 3 \\times 10^8\\text{ m/s}$, &nbsp; $f = 900\\text{ kHz} = 900 \\times 10^3\\text{ Hz}$", work: "1. Find the full wavelength:\n   $\\lambda = \\frac{3 \\times 10^8}{900 \\times 10^3} = 333.33\\text{ m}$\n2. Take a quarter-wave for the Marconi antenna:\n   $L = \\frac{333.33}{4} = 83.33\\text{ m}$", answer: "$83.33\\text{ m}$"
           }
         ]
       },
@@ -1197,15 +1196,13 @@ const MODULES = [
             q: "A 1.4-MHz carrier is modulated by music ranging from 20 Hz to 15 kHz. What is the total bandwidth (BW) in kHz?",
             expected: 30,
             unit: "kHz",
-            tol: 0.1,
-            steps: "BW = 2 × fm(max) = 2 × 15 kHz = 30 kHz. (LSB: 1.385–1.39998 MHz; USB: 1.40002–1.415 MHz)."
+            tol: 0.1, formula: "$BW = 2f_{m(\\max)}$", given: "$f_c = 1.4\\text{ MHz}$, &nbsp; $f_{m(\\min)} = 20\\text{ Hz}$, &nbsp; $f_{m(\\max)} = 15\\text{ kHz}$", work: "1. Bandwidth depends only on the highest modulating frequency:\n   $BW = 2 \\times 15\\text{ kHz} = 30\\text{ kHz}$\n2. (Optional check) LSB: $1.385\\text{–}1.39998\\text{ MHz}$; USB: $1.40002\\text{–}1.415\\text{ MHz}$", answer: "$30\\text{ kHz}$"
           },
           {
             q: "A 75-MHz carrier of 50 V peak is modulated by a 3-kHz audio signal of 20 V peak. Calculate the peak voltage of each side frequency.",
             expected: 10,
             unit: "V",
-            tol: 0.05,
-            steps: "m = Em / Ec = 20 / 50 = 0.4. Side-frequency peak amplitude = mEc / 2 = Em / 2 = 20 / 2 = 10 V."
+            tol: 0.05, formula: "$m = \\frac{E_m}{E_c}$ &nbsp;|&nbsp; $V_{sb} = \\frac{mE_c}{2} = \\frac{E_m}{2}$", given: "$E_c = 50\\text{ V peak}$, &nbsp; $E_m = 20\\text{ V peak}$", work: "1. Find modulation index:\n   $m = \\frac{20}{50} = 0.4$\n2. Find each side-frequency peak voltage:\n   $V_{sb} = \\frac{mE_c}{2} = \\frac{0.4 \\times 50}{2} = 10\\text{ V}$", answer: "$10\\text{ V}$"
           }
         ]
       },
@@ -1265,22 +1262,19 @@ const MODULES = [
             q: "On an oscilloscope, an AM wave measures Vmax = 2.6 V and Vmin = 0.29 V. Find the percent modulation (%M).",
             expected: 79.93,
             unit: "%",
-            tol: 0.5,
-            steps: "m = (2.6 − 0.29) / (2.6 + 0.29) = 2.31 / 2.89 = 0.7993 → %M = 79.93% (approx. 80%)."
+            tol: 0.5, formula: "$m = \\frac{V_{\\max} - V_{\\min}}{V_{\\max} + V_{\\min}}$ &nbsp;|&nbsp; $\\%M = m \\times 100\\%$", given: "$V_{\\max} = 2.6\\text{ V}$, &nbsp; $V_{\\min} = 0.29\\text{ V}$", work: "1. Compute numerator and denominator:\n   $V_{\\max} - V_{\\min} = 2.6 - 0.29 = 2.31$\n   $V_{\\max} + V_{\\min} = 2.6 + 0.29 = 2.89$\n2. Divide to get $m$:\n   $m = \\frac{2.31}{2.89} = 0.7993$\n3. Convert to percent:\n   $\\%M = 0.7993 \\times 100\\% = 79.93\\%$", answer: "$79.93\\%$"
           },
           {
             q: "An unmodulated carrier measures 40 V peak-to-peak. When modulated, the largest p-p reading is 56 V and the smallest is 24 V. Find m.",
             expected: 0.4,
             unit: "",
-            tol: 0.01,
-            steps: "Convert p-p to peak: Ec = 20 V, Vmax = 28 V, Vmin = 12 V. m = (28 − 12) / (28 + 12) = 16 / 40 = 0.4."
+            tol: 0.01, formula: "$V_p = \\frac{V_{p\\text{-}p}}{2}$ &nbsp;|&nbsp; $m = \\frac{V_{\\max} - V_{\\min}}{V_{\\max} + V_{\\min}}$", given: "$V_{\\max(p\\text{-}p)} = 56\\text{ V}$, &nbsp; $V_{\\min(p\\text{-}p)} = 24\\text{ V}$, &nbsp; $E_{c(p\\text{-}p)} = 40\\text{ V}$", work: "1. Convert peak-to-peak readings to peak (divide by 2):\n   $E_c = \\frac{40}{2} = 20\\text{ V}$, &nbsp; $V_{\\max} = \\frac{56}{2} = 28\\text{ V}$, &nbsp; $V_{\\min} = \\frac{24}{2} = 12\\text{ V}$\n2. Substitute into the scope formula:\n   $m = \\frac{28 - 12}{28 + 12} = \\frac{16}{40} = 0.4$", answer: "$0.4$"
           },
           {
             q: "An unmodulated carrier is 80 V p-p (Ec = 40 V). When modulated, Vmax reaches 180 V p-p and the envelope crosses zero. Find m.",
             expected: 1.25,
             unit: "",
-            tol: 0.02,
-            steps: "Vmax = 180 / 2 = 90 V peak. Since the envelope crosses zero (overmodulation), Em = Vmax − Ec = 90 − 40 = 50 V. m = Em / Ec = 50 / 40 = 1.25 (125%)."
+            tol: 0.02, formula: "$E_m = V_{\\max} - E_c$ &nbsp;|&nbsp; $m = \\frac{E_m}{E_c}$", given: "$E_c = 40\\text{ V peak}$, &nbsp; $V_{\\max(p\\text{-}p)} = 180\\text{ V}$ (envelope crosses zero)", work: "1. Convert $V_{\\max}$ to peak:\n   $V_{\\max} = \\frac{180}{2} = 90\\text{ V peak}$\n2. Because it crosses zero ($m > 1$), do NOT use $(V_{\\max}-V_{\\min})/(V_{\\max}+V_{\\min})$. Find $E_m$:\n   $E_m = V_{\\max} - E_c = 90 - 40 = 50\\text{ V}$\n3. Compute $m$:\n   $m = \\frac{50}{40} = 1.25$ ($125\\%$)", answer: "$1.25$"
           }
         ]
       }
@@ -1353,22 +1347,19 @@ const MODULES = [
             q: "A 250-W carrier is modulated 70%. Find the total transmitted power (PT) in watts.",
             expected: 311.25,
             unit: "W",
-            tol: 0.2,
-            steps: "PT = Pc(1 + m²/2) = 250 × (1 + 0.7²/2) = 250 × 1.245 = 311.25 W."
+            tol: 0.2, formula: "$P_T = P_c\\left(1 + \\frac{m^2}{2}\\right)$", given: "$P_c = 250\\text{ W}$, &nbsp; $m = 70\\% = 0.70$", work: "1. Square $m$ and divide by 2:\n   $\\frac{m^2}{2} = \\frac{0.70^2}{2} = \\frac{0.49}{2} = 0.245$\n2. Add 1 and multiply by $P_c$:\n   $P_T = 250 \\times (1 + 0.245) = 250 \\times 1.245 = 311.25\\text{ W}$", answer: "$311.25\\text{ W}$"
           },
           {
             q: "At 75% modulation, an AM transmitter produces 10 kW total power. How much of this is carrier power (Pc) in kW?",
             expected: 7.805,
             unit: "kW",
-            tol: 0.05,
-            steps: "Pc = PT / (1 + m²/2) = 10 / (1 + 0.75²/2) = 10 / 1.28125 = 7.805 kW."
+            tol: 0.05, formula: "$P_c = \\frac{P_T}{1 + \\frac{m^2}{2}}$", given: "$P_T = 10\\text{ kW}$, &nbsp; $m = 75\\% = 0.75$", work: "1. Compute the power factor $1 + \\frac{m^2}{2}$:\n   $1 + \\frac{0.75^2}{2} = 1 + \\frac{0.5625}{2} = 1 + 0.28125 = 1.28125$\n2. Divide $P_T$ by the factor:\n   $P_c = \\frac{10}{1.28125} = 7.805\\text{ kW}$", answer: "$7.805\\text{ kW}$"
           },
           {
             q: "An AM transmitter has a peak carrier voltage Vc = 10 V across a 10-Ω load with m = 1. Find the total sideband power (Psbt) in watts.",
             expected: 2.5,
             unit: "W",
-            tol: 0.05,
-            steps: "Pc = Vc²/(2R) = 100 / 20 = 5 W. Psbt = Pc m² / 2 = 5(1)² / 2 = 2.5 W."
+            tol: 0.05, formula: "$P_c = \\frac{V_c^2}{2R}$ &nbsp;|&nbsp; $P_{sbt} = \\frac{P_c m^2}{2}$", given: "$V_c = 10\\text{ V peak}$, &nbsp; $R = 10\\\\,\\\\Omega$, &nbsp; $m = 1$", work: "1. Find unmodulated carrier power $P_c$:\n   $P_c = \\frac{10^2}{2(10)} = \\frac{100}{20} = 5\\text{ W}$\n2. Find total sideband power $P_{sbt}$:\n   $P_{sbt} = \\frac{5 \\times 1^2}{2} = 2.5\\text{ W}$", answer: "$2.5\\text{ W}$"
           }
         ]
       },
@@ -1402,15 +1393,13 @@ const MODULES = [
             q: "The antenna current of an AM transmitter is 8 A unmodulated and rises to 8.93 A when modulated by a single sine wave. Find the percent modulation (%M).",
             expected: 70.1,
             unit: "%",
-            tol: 0.5,
-            steps: "m = √[2 × ((8.93/8)² − 1)] = √[2 × (1.2460 − 1)] = √0.492 = 0.701 → 70.1%."
+            tol: 0.5, formula: "$m = \\sqrt{2\\left[\\left(\\frac{I_T}{I_c}\\right)^2 - 1\\right]}$ &nbsp;|&nbsp; $\\%M = m \\times 100\\%$", given: "$I_c = 8\\text{ A}$, &nbsp; $I_T = 8.93\\text{ A}$", work: "1. Compute the current ratio squared:\n   $\\left(\\frac{8.93}{8}\\right)^2 = (1.11625)^2 = 1.2460$\n2. Subtract 1 and multiply by 2:\n   $2(1.2460 - 1) = 2(0.2460) = 0.4920$\n3. Take the square root:\n   $m = \\sqrt{0.4920} = 0.7014 \\rightarrow 70.1\\%$", answer: "$70.1\\%$"
           },
           {
             q: "A 100-W carrier is modulated 80%. Find the Peak Envelope Power (PEP) in watts.",
             expected: 324,
             unit: "W",
-            tol: 0.5,
-            steps: "PEP = Pc(1 + m)² = 100 × (1 + 0.8)² = 100 × 3.24 = 324 W."
+            tol: 0.5, formula: "$PEP = P_c(1 + m)^2$", given: "$P_c = 100\\text{ W}$, &nbsp; $m = 80\\% = 0.80$", work: "1. Add $1 + m$:\n   $1 + 0.80 = 1.80$\n2. Square it and multiply by $P_c$:\n   $PEP = 100 \\times (1.80)^2 = 100 \\times 3.24 = 324\\text{ W}$", answer: "$324\\text{ W}$"
           }
         ]
       },
@@ -1521,8 +1510,7 @@ const MODULES = [
             q: "Find the percent power saving (%PS) of DSBSC compared with conventional AM at 100% modulation (m = 1).",
             expected: 66.67,
             unit: "%",
-            tol: 0.5,
-            steps: "AM PT = 1.5 Pc; DSBSC PT = 0.5 Pc. %PS = (1.5 − 0.5) / 1.5 × 100 = 66.67%."
+            tol: 0.5, formula: "$P_{T(\\text{AM})} = P_c\\left(1 + \\frac{m^2}{2}\\right)$ &nbsp;|&nbsp; $P_{T(\\text{DSB})} = \\frac{P_c m^2}{2}$ &nbsp;|&nbsp; $\\%PS = \\frac{P_{T(\\text{AM})} - P_{T(\\text{DSB})}}{P_{T(\\text{AM})}} \\times 100\\%$", given: "$m = 100\\% = 1$", work: "1. Express both powers in terms of $P_c$:\n   $P_{T(\\text{AM})} = P_c\\left(1 + \\frac{1^2}{2}\\right) = 1.5 P_c$\n   $P_{T(\\text{DSB})} = \\frac{P_c(1)^2}{2} = 0.5 P_c$\n2. Compute power saved:\n   $\\text{Saved} = 1.5 P_c - 0.5 P_c = 1.0 P_c$\n3. Divide by $P_{T(\\text{AM})}$:\n   $\\%PS = \\frac{1.0 P_c}{1.5 P_c} \\times 100\\% = 66.67\\%$", answer: "$66.67\\%$"
           }
         ]
       },
@@ -1585,15 +1573,13 @@ const MODULES = [
             q: "Calculate the percentage of power saved (%PS) when the carrier and one sideband are suppressed in an AM wave at 100% modulation.",
             expected: 83.33,
             unit: "%",
-            tol: 0.2,
-            steps: "AM PT = 1.5 Pc; SSB = 0.25 Pc. Saved = 1.25 Pc. %PS = (1.25 / 1.5) × 100 = 83.33%."
+            tol: 0.2, formula: "$P_{T(\\text{AM})} = P_c\\left(1 + \\frac{m^2}{2}\\right)$ &nbsp;|&nbsp; $P_{SSB} = \\frac{P_c m^2}{4}$ &nbsp;|&nbsp; $\\%PS = \\frac{P_{T(\\text{AM})} - P_{SSB}}{P_{T(\\text{AM})}} \\times 100\\%$", given: "$m = 100\\% = 1$", work: "1. Express both powers in terms of $P_c$:\n   $P_{T(\\text{AM})} = 1.5 P_c$, &nbsp; $P_{SSB} = 0.25 P_c$\n2. Compute power saved:\n   $\\text{Saved} = 1.5 P_c - 0.25 P_c = 1.25 P_c$\n3. Compute percent saved:\n   $\\%PS = \\frac{1.25 P_c}{1.5 P_c} \\times 100\\% = 83.33\\%$", answer: "$83.33\\%$"
           },
           {
             q: "An SSB transmitter produces 178 V peak-to-peak across a 75-Ω antenna load. Calculate the Peak Envelope Power (PEP) in watts.",
             expected: 52.8,
             unit: "W",
-            tol: 0.5,
-            steps: "Vp = 178 / 2 = 89 V. Vrms = 0.7071 × 89 = 62.93 V. PEP = Vrms² / R = 62.93² / 75 = 52.8 W."
+            tol: 0.5, formula: "$V_p = \\frac{V_{p\\text{-}p}}{2}$ &nbsp;|&nbsp; $V_{\\text{rms}} = 0.7071\\,V_p$ &nbsp;|&nbsp; $PEP = \\frac{V_{\\text{rms}}^2}{R}$", given: "$V_{p\\text{-}p} = 178\\text{ V}$, &nbsp; $R = 75\\,\\Omega$", work: "1. Convert peak-to-peak to peak:\n   $V_p = \\frac{178}{2} = 89\\text{ V}$\n2. Convert peak to RMS:\n   $V_{\\text{rms}} = 0.7071 \\times 89 = 62.93\\text{ V}$\n3. Compute PEP:\n   $PEP = \\frac{(62.93)^2}{75} = \\frac{3960.4}{75} = 52.8\\text{ W}$", answer: "$52.8\\text{ W}$"
           }
         ]
       },
@@ -1666,22 +1652,19 @@ const MODULES = [
             q: "A 400-W carrier is modulated at m = 0.75. Calculate the total power for J3E (SSBSC) in watts.",
             expected: 56.25,
             unit: "W",
-            tol: 0.1,
-            steps: "J3E PT = Pcm² / 4 = 400 × (0.75)² / 4 = 56.25 W."
+            tol: 0.1, formula: "$P_{T(J3E)} = \\frac{P_c m^2}{4}$", given: "$P_c = 400\\text{ W}$, &nbsp; $m = 0.75$", work: "1. Square $m$:\n   $m^2 = (0.75)^2 = 0.5625$\n2. Substitute into the J3E (SSBSC) formula:\n   $P_T = \\frac{400 \\times 0.5625}{4} = 100 \\times 0.5625 = 56.25\\text{ W}$", answer: "$56.25\\text{ W}$"
           },
           {
             q: "Using the same 400-W carrier at m = 0.75, calculate the total power for R3E with a reduced carrier of 10% of Pc.",
             expected: 96.25,
             unit: "W",
-            tol: 0.1,
-            steps: "PT = 0.10(400) + 56.25 = 40 + 56.25 = 96.25 W."
+            tol: 0.1, formula: "$P_{T(R3E)} = (\\% \\cdot P_c) + \\frac{P_c m^2}{4}$", given: "$P_c = 400\\text{ W}$, &nbsp; $\\\\text{carrier} = 10\\\\%$, &nbsp; $m = 0.75$", work: "1. Compute the reduced carrier power:\n   $P_{c(\\text{red})} = 0.10 \\times 400 = 40\\text{ W}$\n2. Compute the single sideband power:\n   $P_{sb} = \\frac{400(0.75)^2}{4} = 56.25\\text{ W}$\n3. Add them together:\n   $P_T = 40 + 56.25 = 96.25\\text{ W}$", answer: "$96.25\\text{ W}$"
           },
           {
             q: "A C3F signal has Pc = 400 W, m = 1, and a vestige equal to 20% of the other sideband. Find the total power in watts.",
             expected: 520,
             unit: "W",
-            tol: 0.5,
-            steps: "One sideband = 400(1)²/4 = 100 W. PT = 400 + 100 + 0.20(100) = 520 W."
+            tol: 0.5, formula: "$P_{T(C3F)} = P_c + \\frac{P_c m^2}{4} + \\left(\\% \\cdot \\frac{P_c m^2}{4}\\right)$", given: "$P_c = 400\\text{ W}$, &nbsp; $m = 1$, &nbsp; $\\\\text{vestige} = 20\\\\%$", work: "1. Compute one full sideband power:\n   $P_{sb} = \\frac{400(1)^2}{4} = 100\\text{ W}$\n2. Compute the vestige power ($20\\%$ of $P_{sb}$):\n   $P_{\\text{vest}} = 0.20 \\times 100 = 20\\text{ W}$\n3. Sum carrier + full sideband + vestige:\n   $P_T = 400 + 100 + 20 = 520\\text{ W}$", answer: "$520\\text{ W}$"
           }
         ]
       },
@@ -1780,22 +1763,19 @@ const MODULES = [
             q: "A 500-W carrier is modulated simultaneously by tones giving m1 = 0.4 and m2 = 0.3. Find the total transmitted power (PT) in watts.",
             expected: 562.5,
             unit: "W",
-            tol: 0.5,
-            steps: "mT = √(0.4² + 0.3²) = √0.25 = 0.5. PT = 500 × (1 + 0.5²/2) = 500 × 1.125 = 562.5 W."
+            tol: 0.5, formula: "$m_T = \\sqrt{m_1^2 + m_2^2}$ &nbsp;|&nbsp; $P_T = P_c\\left(1 + \\frac{m_T^2}{2}\\right)$", given: "$P_c = 500\\text{ W}$, &nbsp; $m_1 = 0.4$, &nbsp; $m_2 = 0.3$", work: "1. Find total modulation index $m_T$:\n   $m_T = \\sqrt{0.4^2 + 0.3^2} = \\sqrt{0.16 + 0.09} = \\sqrt{0.25} = 0.5$\n2. Find total transmitted power $P_T$:\n   $P_T = 500\\left(1 + \\frac{0.5^2}{2}\\right) = 500(1 + 0.125) = 562.5\\text{ W}$", answer: "$562.5\\text{ W}$"
           },
           {
             q: "Three equal-amplitude tones are transmitted simultaneously. What is the largest individual modulation index (m) allowed without overmodulating?",
             expected: 0.577,
             unit: "",
-            tol: 0.01,
-            steps: "mT = m√3 ≤ 1 → m ≤ 1 / √3 = 0.577 (57.7%)."
+            tol: 0.01, formula: "$m_T = m\\sqrt{n} \\le 1$", given: "$n = 3$ equal tones, &nbsp; $m_{T(\\\\max)} = 1$", work: "1. Set $m\\sqrt{3} \\le 1$:\n   $m \\le \\frac{1}{\\sqrt{3}}$\n2. Evaluate:\n   $m \\le \\frac{1}{1.732} = 0.577$ ($57.7\\%$)", answer: "$0.577$ ($57.7\\%$)"
           },
           {
             q: "The antenna current of an AM transmitter modulated 40% by one tone is 11 A, and rises to 12 A when a second tone is added. Find m2 of the second wave.",
             expected: 0.64,
             unit: "",
-            tol: 0.02,
-            steps: "Ic = 11 / √(1 + 0.4²/2) = 10.585 A. mT = √[2((12/10.585)² − 1)] = 0.755. m2 = √(0.755² − 0.4²) = 0.64."
+            tol: 0.02, formula: "$I_c = \\frac{I_1}{\\sqrt{1 + \\frac{m_1^2}{2}}}$ &nbsp;|&nbsp; $m_T = \\sqrt{2\\left[\\left(\\frac{I_2}{I_c}\\right)^2 - 1\\right]}$ &nbsp;|&nbsp; $m_2 = \\sqrt{m_T^2 - m_1^2}$", given: "$I_1 = 11\\\\text{ A}$ at $m_1 = 0.4$, &nbsp; $I_2 = 12\\\\text{ A}$", work: "1. First recover the unmodulated carrier current $I_c$:\n   $I_c = \\frac{11}{\\sqrt{1 + 0.4^2/2}} = \\frac{11}{\\sqrt{1.08}} = 10.585\\text{ A}$\n2. Compute $m_T$ from $I_2 = 12\\text{ A}$:\n   $m_T = \\sqrt{2\\left[\\left(\\frac{12}{10.585}\\right)^2 - 1\\right]} = \\sqrt{2(1.2852 - 1)} = 0.755$\n3. Solve for the second tone $m_2$:\n   $m_2 = \\sqrt{0.755^2 - 0.4^2} = \\sqrt{0.570 - 0.16} = \\sqrt{0.410} = 0.64$", answer: "$0.64$"
           }
         ]
       },
@@ -1823,15 +1803,13 @@ const MODULES = [
             q: "Tones of 1 kHz, 2 kHz, and 3 kHz modulate a 1.5-MHz carrier simultaneously. What is the bandwidth in kHz?",
             expected: 6,
             unit: "kHz",
-            tol: 0.05,
-            steps: "BW = 2 × fm(max) = 2 × 3 kHz = 6 kHz. (Carrier frequency does not affect BW.)"
+            tol: 0.05, formula: "$BW = 2f_{m(\\max)}$", given: "$f_{m1} = 1\\\\text{ kHz}$, &nbsp; $f_{m2} = 2\\\\text{ kHz}$, &nbsp; $f_{m3} = 3\\\\text{ kHz}$", work: "1. Pick ONLY the highest modulating frequency ($3\\text{ kHz}$):\n   $BW = 2 \\times 3\\text{ kHz} = 6\\text{ kHz}$", answer: "$6\\text{ kHz}$"
           },
           {
             q: "How many AM broadcast stations can fit in a 100-kHz bandwidth if the highest modulating frequency is 5 kHz?",
             expected: 10,
             unit: "stations",
-            tol: 0.1,
-            steps: "Each station needs BW = 2 × 5 kHz = 10 kHz. Number of stations = 100 kHz / 10 kHz = 10 stations."
+            tol: 0.1, formula: "$BW_{\\text{station}} = 2f_{m(\\max)}$ &nbsp;|&nbsp; $N = \\frac{BW_{\\text{total}}}{BW_{\\text{station}}}$", given: "$BW_{\\text{total}} = 100\\\\text{ kHz}$, &nbsp; $f_{m(\\max)} = 5\\\\text{ kHz}$", work: "1. Find bandwidth per station:\n   $BW_{\\text{station}} = 2 \\times 5\\text{ kHz} = 10\\text{ kHz}$\n2. Divide total bandwidth by station bandwidth:\n   $N = \\frac{100\\text{ kHz}}{10\\text{ kHz}} = 10\\text{ stations}$", answer: "$10\\text{ stations}$"
           }
         ]
       },
@@ -1880,8 +1858,7 @@ const MODULES = [
             q: "A trapezoidal oscilloscope pattern has A = 9 divisions and B = 3 divisions. Find the percent modulation (%M).",
             expected: 50,
             unit: "%",
-            tol: 0.2,
-            steps: "m = (9 − 3) / (9 + 3) = 6 / 12 = 0.5 → %M = 50%."
+            tol: 0.2, formula: "$m = \\frac{A - B}{A + B}$ &nbsp;|&nbsp; $\\%M = m \\times 100\\%$", given: "$A = 9\\\\text{ div}$, &nbsp; $B = 3\\\\text{ div}$", work: "1. Compute $m$:\n   $m = \\frac{9 - 3}{9 + 3} = \\frac{6}{12} = 0.5$\n2. Convert to percent:\n   $\\%M = 0.5 \\times 100\\% = 50\\%$", answer: "$50\\%$"
           }
         ]
       }
@@ -2381,30 +2358,30 @@ const EXAM_SOLVING_SETS = [
         pts: 5,
         title: "Problem 1 (5 pts — Module 5: Oscilloscope & Overmodulation)",
         parts: [
-          { q: "An AM wave viewed on an oscilloscope has Vmax = 12 V and Vmin = 4 V. Compute the modulation index m.", expected: 0.5, unit: "", tol: 0.01, steps: "m = (12 − 4) / (12 + 4) = 8 / 16 = 0.5." }
+          { q: "An AM wave viewed on an oscilloscope has Vmax = 12 V and Vmin = 4 V. Compute the modulation index m.", expected: 0.5, unit: "", tol: 0.01, formula: "$m = \\frac{V_{\\max} - V_{\\min}}{V_{\\max} + V_{\\min}}$", given: "$V_{\\max} = 12\\\\text{ V}$, &nbsp; $V_{\\min} = 4\\\\text{ V}$", work: "1. Subtract and add:\n   $V_{\\max} - V_{\\min} = 12 - 4 = 8$\n   $V_{\\max} + V_{\\min} = 12 + 4 = 16$\n2. Divide:\n   $m = \\frac{8}{16} = 0.5$", answer: "$0.5$" }
         ]
       },
       {
         pts: 10,
         title: "Problem 2 (10 pts — Module 6: AM Power & Efficiency, 5 pts each)",
         parts: [
-          { q: "(a) A 12-V peak carrier feeds a 75-Ω load at m = 0.9. Find the total transmitted power PT (in W).", expected: 1.349, unit: "W", tol: 0.03, steps: "Pc = 12² / (2 × 75) = 0.96 W. PT = 0.96(1 + 0.9²/2) = 0.96 × 1.405 = 1.349 W." },
-          { q: "(b) Find the modulator efficiency η (in %) for this signal.", expected: 28.83, unit: "%", tol: 0.3, steps: "η = m² / (2 + m²) × 100 = 0.81 / 2.81 × 100 = 28.83%." }
+          { q: "(a) A 12-V peak carrier feeds a 75-Ω load at m = 0.9. Find the total transmitted power PT (in W).", expected: 1.349, unit: "W", tol: 0.03, formula: "$P_c = \\frac{E_c^2}{2R}$ &nbsp;|&nbsp; $P_T = P_c\\left(1 + \\frac{m^2}{2}\\right)$", given: "$E_c = 12\\\\text{ V peak}$, &nbsp; $R = 75\\\\,\\\\Omega$, &nbsp; $m = 0.9$", work: "1. Compute unmodulated carrier power $P_c$:\n   $P_c = \\frac{12^2}{2(75)} = \\frac{144}{150} = 0.96\\text{ W}$\n2. Compute modulation power factor:\n   $1 + \\frac{0.9^2}{2} = 1 + \\frac{0.81}{2} = 1.405$\n3. Multiply:\n   $P_T = 0.96 \\times 1.405 = 1.349\\text{ W}$", answer: "$1.349\\text{ W}$" },
+          { q: "(b) Find the modulator efficiency η (in %) for this signal.", expected: 28.83, unit: "%", tol: 0.3, formula: "$\\eta = \\frac{m^2}{2 + m^2} \\times 100\\%$", given: "$m = 0.9$", work: "1. Compute $m^2$:\n   $m^2 = (0.9)^2 = 0.81$\n2. Substitute into efficiency formula:\n   $\\eta = \\frac{0.81}{2 + 0.81} \\times 100\\% = \\frac{0.81}{2.81} \\times 100\\% = 28.83\\%$", answer: "$28.83\\%$" }
         ]
       },
       {
         pts: 5,
         title: "Problem 3 (5 pts — Module 7: SSB Peak Envelope Power)",
         parts: [
-          { q: "An SSB transmitter produces 70.7 V peak across a 50-Ω resistive load. Find the Peak Envelope Power (PEP) in W.", expected: 50, unit: "W", tol: 0.5, steps: "Vrms = 0.7071 × 70.7 = 50 V. PEP = Vrms² / R = 50² / 50 = 50 W." }
+          { q: "An SSB transmitter produces 70.7 V peak across a 50-Ω resistive load. Find the Peak Envelope Power (PEP) in W.", expected: 50, unit: "W", tol: 0.5, formula: "$V_{\\text{rms}} = 0.7071\\\\,V_p$ &nbsp;|&nbsp; $PEP = \\frac{V_{\\text{rms}}^2}{R}$", given: "$V_p = 70.7\\\\text{ V}$, &nbsp; $R = 50\\\\,\\\\Omega$", work: "1. Convert peak voltage to RMS:\n   $V_{\\text{rms}} = 0.7071 \\times 70.7 = 50\\text{ V}$\n2. Compute Peak Envelope Power:\n   $PEP = \\frac{50^2}{50} = \\frac{2500}{50} = 50\\text{ W}$", answer: "$50\\text{ W}$" }
         ]
       },
       {
         pts: 10,
         title: "Problem 4 (10 pts — Module 8: Simultaneous Multi-Tone AM, 5 pts each)",
         parts: [
-          { q: "(a) An 8-A unmodulated carrier current rises to 9 A when modulated by two tones. Find the total modulation index mT.", expected: 0.729, unit: "", tol: 0.02, steps: "mT = √[2((9/8)² − 1)] = √[2(1.2656 − 1)] = √0.531 = 0.729." },
-          { q: "(b) If the first tone has m1 = 0.5, find the modulation index m2 of the second tone.", expected: 0.53, unit: "", tol: 0.02, steps: "m2 = √(mT² − m1²) = √(0.531 − 0.25) = √0.281 = 0.530." }
+          { q: "(a) An 8-A unmodulated carrier current rises to 9 A when modulated by two tones. Find the total modulation index mT.", expected: 0.729, unit: "", tol: 0.02, formula: "$m_T = \\sqrt{2\\left[\\left(\\frac{I_T}{I_c}\\right)^2 - 1\\right]}$", given: "$I_c = 8\\\\text{ A}$, &nbsp; $I_T = 9\\\\text{ A}$", work: "1. Compute $(I_T / I_c)^2$:\n   $\\left(\\frac{9}{8}\\right)^2 = (1.125)^2 = 1.2656$\n2. Subtract 1 and multiply by 2:\n   $2(1.2656 - 1) = 2(0.2656) = 0.5312$\n3. Take square root:\n   $m_T = \\sqrt{0.5312} = 0.729$", answer: "$0.729$" },
+          { q: "(b) If the first tone has m1 = 0.5, find the modulation index m2 of the second tone.", expected: 0.53, unit: "", tol: 0.02, formula: "$m_2 = \\sqrt{m_T^2 - m_1^2}$", given: "$m_T = 0.729$ ($m_T^2 = 0.5312$), &nbsp; $m_1 = 0.5$", work: "1. Square $m_1$:\n   $m_1^2 = (0.5)^2 = 0.25$\n2. Subtract from $m_T^2$ and take square root:\n   $m_2 = \\sqrt{0.5312 - 0.25} = \\sqrt{0.2812} = 0.530$", answer: "$0.530$" }
         ]
       },
       {
@@ -2412,12 +2389,12 @@ const EXAM_SOLVING_SETS = [
         title: "Problem 5 (30 pts — Comprehensive AM & Forms of AM Mega-Problem, 6 parts × 5 pts)",
         intro: "A 400-W carrier at fc = 1 MHz into a 50-Ω antenna is modulated by a 5-kHz tone at 75% modulation (m = 0.75).",
         parts: [
-          { q: "(a) Find the conventional AM bandwidth BW (in kHz).", expected: 10, unit: "kHz", tol: 0.1, steps: "BW = 2 × fm = 2 × 5 kHz = 10 kHz." },
-          { q: "(b) Find the total transmitted power PT for conventional AM / A3E (in W).", expected: 512.5, unit: "W", tol: 0.5, steps: "PT = 400(1 + 0.75²/2) = 400(1.28125) = 512.5 W." },
-          { q: "(c) Find the total transmitted power PT for DSBSC (in W).", expected: 112.5, unit: "W", tol: 0.5, steps: "PT = Pc m² / 2 = 400(0.5625) / 2 = 112.5 W." },
-          { q: "(d) Find the total transmitted power PT for SSBSC / J3E (in W).", expected: 56.25, unit: "W", tol: 0.2, steps: "PT = Pc m² / 4 = 400(0.5625) / 4 = 56.25 W." },
-          { q: "(e) Find the total transmitted power PT for SSBRC / R3E if the carrier is reduced to 10% of Pc (in W).", expected: 96.25, unit: "W", tol: 0.2, steps: "PT = 0.10(400) + 56.25 = 96.25 W." },
-          { q: "(f) Find the Peak Envelope Power (PEP) of the conventional A3E wave (in W).", expected: 1225, unit: "W", tol: 2, steps: "PEP(AM) = Pc(1 + m)² = 400(1 + 0.75)² = 400(3.0625) = 1225 W." }
+          { q: "(a) Find the conventional AM bandwidth BW (in kHz).", expected: 10, unit: "kHz", tol: 0.1, formula: "$BW = 2f_m$", given: "$f_m = 5\\\\text{ kHz}$", work: "1. Multiply modulating frequency by 2:\n   $BW = 2 \\times 5\\text{ kHz} = 10\\text{ kHz}$", answer: "$10\\text{ kHz}$" },
+          { q: "(b) Find the total transmitted power PT for conventional AM / A3E (in W).", expected: 512.5, unit: "W", tol: 0.5, formula: "$P_T = P_c\\left(1 + \\frac{m^2}{2}\\right)$", given: "$P_c = 400\\\\text{ W}$, &nbsp; $m = 0.75$", work: "1. Square $m$ and divide by 2:\n   $\\frac{0.75^2}{2} = \\frac{0.5625}{2} = 0.28125$\n2. Add 1 and multiply by $P_c$:\n   $P_T = 400(1 + 0.28125) = 400(1.28125) = 512.5\\text{ W}$", answer: "$512.5\\text{ W}$" },
+          { q: "(c) Find the total transmitted power PT for DSBSC (in W).", expected: 112.5, unit: "W", tol: 0.5, formula: "$P_{T(\\text{DSBSC})} = \\frac{P_c m^2}{2}$", given: "$P_c = 400\\\\text{ W}$, &nbsp; $m = 0.75$", work: "1. Square $m$:\n   $m^2 = (0.75)^2 = 0.5625$\n2. Multiply by $P_c$ and divide by 2:\n   $P_T = \\frac{400 \\times 0.5625}{2} = \\frac{225}{2} = 112.5\\text{ W}$", answer: "$112.5\\text{ W}$" },
+          { q: "(d) Find the total transmitted power PT for SSBSC / J3E (in W).", expected: 56.25, unit: "W", tol: 0.2, formula: "$P_{T(J3E)} = \\frac{P_c m^2}{4}$", given: "$P_c = 400\\\\text{ W}$, &nbsp; $m = 0.75$", work: "1. Square $m$:\n   $m^2 = 0.5625$\n2. Multiply by $P_c$ and divide by 4:\n   $P_T = \\frac{400 \\times 0.5625}{4} = 100 \\times 0.5625 = 56.25\\text{ W}$", answer: "$56.25\\text{ W}$" },
+          { q: "(e) Find the total transmitted power PT for SSBRC / R3E if the carrier is reduced to 10% of Pc (in W).", expected: 96.25, unit: "W", tol: 0.2, formula: "$P_{T(R3E)} = (\\% \\cdot P_c) + \\frac{P_c m^2}{4}$", given: "$P_c = 400\\\\text{ W}$, &nbsp; $\\\\text{carrier} = 10\\\\%$, &nbsp; $m = 0.75$", work: "1. Compute reduced carrier power:\n   $0.10 \\times 400 = 40\\text{ W}$\n2. Add single sideband power ($56.25\\text{ W}$):\n   $P_T = 40 + 56.25 = 96.25\\text{ W}$", answer: "$96.25\\text{ W}$" },
+          { q: "(f) Find the Peak Envelope Power (PEP) of the conventional A3E wave (in W).", expected: 1225, unit: "W", tol: 2, formula: "$PEP_{AM} = P_c(1 + m)^2$", given: "$P_c = 400\\\\text{ W}$, &nbsp; $m = 0.75$", work: "1. Add $1 + m$:\n   $1 + 0.75 = 1.75$\n2. Square and multiply by $P_c$:\n   $PEP = 400 \\times (1.75)^2 = 400 \\times 3.0625 = 1225\\text{ W}$", answer: "$1225\\text{ W}$" }
         ]
       }
     ]
@@ -2429,30 +2406,30 @@ const EXAM_SOLVING_SETS = [
         pts: 5,
         title: "Problem 1 (5 pts — Module 8: Trapezoidal Pattern)",
         parts: [
-          { q: "A trapezoidal oscilloscope pattern has A = 8 divisions and B = 2 divisions. Find the percent modulation (%M).", expected: 60, unit: "%", tol: 0.5, steps: "m = (8 − 2) / (8 + 2) = 6 / 10 = 0.6 → %M = 60%." }
+          { q: "A trapezoidal oscilloscope pattern has A = 8 divisions and B = 2 divisions. Find the percent modulation (%M).", expected: 60, unit: "%", tol: 0.5, formula: "$m = \\frac{A - B}{A + B}$ &nbsp;|&nbsp; $\\%M = m \\times 100\\%$", given: "$A = 8\\\\text{ div}$, &nbsp; $B = 2\\\\text{ div}$", work: "1. Compute $m$:\n   $m = \\frac{8 - 2}{8 + 2} = \\frac{6}{10} = 0.6$\n2. Convert to percent:\n   $\\%M = 0.6 \\times 100\\% = 60\\%$", answer: "$60\\%$" }
         ]
       },
       {
         pts: 10,
         title: "Problem 2 (10 pts — Module 6: Carrier Recovery & Current, 5 pts each)",
         parts: [
-          { q: "(a) An AM transmitter produces 5 kW total power at 60% modulation. Find the carrier power Pc (in kW).", expected: 4.237, unit: "kW", tol: 0.05, steps: "Pc = 5 / (1 + 0.6²/2) = 5 / 1.18 = 4.237 kW." },
-          { q: "(b) If an unmodulated carrier produces 6 A in an antenna, what is the antenna current IT at 100% modulation (in A)?", expected: 7.35, unit: "A", tol: 0.05, steps: "IT = 6 √(1 + 1²/2) = 6 √1.5 = 7.35 A." }
+          { q: "(a) An AM transmitter produces 5 kW total power at 60% modulation. Find the carrier power Pc (in kW).", expected: 4.237, unit: "kW", tol: 0.05, formula: "$P_c = \\frac{P_T}{1 + \\frac{m^2}{2}}$", given: "$P_T = 5\\\\text{ kW}$, &nbsp; $m = 60\\\\% = 0.60$", work: "1. Compute $1 + \\frac{m^2}{2}$:\n   $1 + \\frac{0.6^2}{2} = 1 + \\frac{0.36}{2} = 1.18$\n2. Divide $P_T$ by $1.18$:\n   $P_c = \\frac{5}{1.18} = 4.237\\text{ kW}$", answer: "$4.237\\text{ kW}$" },
+          { q: "(b) If an unmodulated carrier produces 6 A in an antenna, what is the antenna current IT at 100% modulation (in A)?", expected: 7.35, unit: "A", tol: 0.05, formula: "$I_T = I_c\\sqrt{1 + \\frac{m^2}{2}}$", given: "$I_c = 6\\\\text{ A}$, &nbsp; $m = 100\\\\% = 1$", work: "1. Compute $1 + \\frac{m^2}{2}$:\n   $1 + \\frac{1^2}{2} = 1.5$\n2. Take square root and multiply by $I_c$:\n   $I_T = 6\\sqrt{1.5} = 6(1.2247) = 7.35\\text{ A}$", answer: "$7.35\\text{ A}$" }
         ]
       },
       {
         pts: 5,
         title: "Problem 3 (5 pts — Module 7: SSB Power Saving)",
         parts: [
-          { q: "A conventional AM transmitter has Pc = 800 W and m = 0.6. Find the percent power saving (%PS) of SSB compared with AM.", expected: 92.37, unit: "%", tol: 0.3, steps: "AM PT = 800(1 + 0.36/2) = 944 W. SSB PT = 800(0.36)/4 = 72 W. %PS = (944 − 72)/944 × 100 = 92.37%." }
+          { q: "A conventional AM transmitter has Pc = 800 W and m = 0.6. Find the percent power saving (%PS) of SSB compared with AM.", expected: 92.37, unit: "%", tol: 0.3, formula: "$P_{T(\\text{AM})} = P_c\\left(1 + \\frac{m^2}{2}\\right)$ &nbsp;|&nbsp; $P_{SSB} = \\frac{P_c m^2}{4}$ &nbsp;|&nbsp; $\\%PS = \\frac{P_{T(\\text{AM})} - P_{SSB}}{P_{T(\\text{AM})}} \\times 100\\%$", given: "$P_c = 800\\\\text{ W}$, &nbsp; $m = 0.6$", work: "1. Find conventional AM power:\n   $P_{T(\\text{AM})} = 800\\left(1 + \\frac{0.36}{2}\\right) = 800(1.18) = 944\\text{ W}$\n2. Find SSB power:\n   $P_{SSB} = \\frac{800(0.36)}{4} = 72\\text{ W}$\n3. Compute percent power saved:\n   $\\%PS = \\frac{944 - 72}{944} \\times 100\\% = \\frac{872}{944} \\times 100\\% = 92.37\\%$", answer: "$92.37\\%$" }
         ]
       },
       {
         pts: 10,
         title: "Problem 4 (10 pts — Module 8: Equal Multi-Tone AM, 5 pts each)",
         parts: [
-          { q: "(a) A 2-kW carrier is modulated by three equal tones of m = 0.5 each. Find the total modulation index mT.", expected: 0.866, unit: "", tol: 0.01, steps: "mT = m√n = 0.5 × √3 = 0.866." },
-          { q: "(b) Find the total transmitted power PT (in W) for those three equal tones.", expected: 2750, unit: "W", tol: 5, steps: "PT = 2000(1 + 0.866²/2) = 2000(1 + 0.75/2) = 2750 W." }
+          { q: "(a) A 2-kW carrier is modulated by three equal tones of m = 0.5 each. Find the total modulation index mT.", expected: 0.866, unit: "", tol: 0.01, formula: "$m_T = m\\sqrt{n}$", given: "$m = 0.5$, &nbsp; $n = 3$ equal tones", work: "1. Multiply $m$ by $\\sqrt{3}$:\n   $m_T = 0.5 \\times \\sqrt{3} = 0.5 \\times 1.732 = 0.866$", answer: "$0.866$" },
+          { q: "(b) Find the total transmitted power PT (in W) for those three equal tones.", expected: 2750, unit: "W", tol: 5, formula: "$P_T = P_c\\left(1 + \\frac{m_T^2}{2}\\right)$", given: "$P_c = 2\\\\text{ kW} = 2000\\\\text{ W}$, &nbsp; $m_T = 0.866$ ($m_T^2 = 0.75$)", work: "1. Compute $\\frac{m_T^2}{2}$:\n   $\\frac{0.75}{2} = 0.375$\n2. Add 1 and multiply by $P_c$:\n   $P_T = 2000(1 + 0.375) = 2000(1.375) = 2750\\text{ W}$", answer: "$2750\\text{ W}$" }
         ]
       },
       {
@@ -2460,12 +2437,12 @@ const EXAM_SOLVING_SETS = [
         title: "Problem 5 (30 pts — Comprehensive AM Station & Forms Mega-Problem, 6 parts × 5 pts)",
         intro: "An unmodulated 800-W carrier at 900 kHz feeds a 50-Ω load and is modulated by a 4-kHz tone at 80% modulation (m = 0.8).",
         parts: [
-          { q: "(a) Find the upper sideband frequency fUSB (in kHz).", expected: 904, unit: "kHz", tol: 0.1, steps: "fUSB = fc + fm = 900 + 4 = 904 kHz." },
-          { q: "(b) Find the total sideband power Psbt in conventional AM (in W).", expected: 256, unit: "W", tol: 0.5, steps: "Psbt = Pc m² / 2 = 800(0.64) / 2 = 256 W." },
-          { q: "(c) Find the total transmitted power PT in conventional A3E AM (in W).", expected: 1056, unit: "W", tol: 1, steps: "PT = Pc + Psbt = 800 + 256 = 1056 W." },
-          { q: "(d) Find the total transmitted power PT in H3E / SSBFC (in W).", expected: 928, unit: "W", tol: 0.5, steps: "H3E PT = Pc + Pc m²/4 = 800 + 128 = 928 W." },
-          { q: "(e) Find the total transmitted power PT in C3F / VSB with a 20% vestige of the other sideband (in W).", expected: 953.6, unit: "W", tol: 0.5, steps: "C3F PT = 800 + 128 + 0.20(128) = 953.6 W." },
-          { q: "(f) Find the unmodulated carrier rms current Ic (in A) into the 50-Ω load.", expected: 4, unit: "A", tol: 0.05, steps: "Pc = Ic² R → Ic = √(800 / 50) = √16 = 4 A." }
+          { q: "(a) Find the upper sideband frequency fUSB (in kHz).", expected: 904, unit: "kHz", tol: 0.1, formula: "$f_{USB} = f_c + f_m$", given: "$f_c = 900\\\\text{ kHz}$, &nbsp; $f_m = 4\\\\text{ kHz}$", work: "1. Add modulating frequency to carrier:\n   $f_{USB} = 900 + 4 = 904\\text{ kHz}$", answer: "$904\\text{ kHz}$" },
+          { q: "(b) Find the total sideband power Psbt in conventional AM (in W).", expected: 256, unit: "W", tol: 0.5, formula: "$P_{sbt} = \\frac{P_c m^2}{2}$", given: "$P_c = 800\\\\text{ W}$, &nbsp; $m = 0.8$", work: "1. Square $m$:\n   $m^2 = (0.8)^2 = 0.64$\n2. Substitute into sideband formula:\n   $P_{sbt} = \\frac{800 \\times 0.64}{2} = 400 \\times 0.64 = 256\\text{ W}$", answer: "$256\\text{ W}$" },
+          { q: "(c) Find the total transmitted power PT in conventional A3E AM (in W).", expected: 1056, unit: "W", tol: 1, formula: "$P_T = P_c + P_{sbt}$", given: "$P_c = 800\\\\text{ W}$, &nbsp; $P_{sbt} = 256\\\\text{ W}$", work: "1. Add carrier power and total sideband power:\n   $P_T = 800 + 256 = 1056\\text{ W}$", answer: "$1056\\text{ W}$" },
+          { q: "(d) Find the total transmitted power PT in H3E / SSBFC (in W).", expected: 928, unit: "W", tol: 0.5, formula: "$P_{T(H3E)} = P_c + \\frac{P_c m^2}{4}$", given: "$P_c = 800\\\\text{ W}$, &nbsp; $m = 0.8$", work: "1. Compute one sideband power:\n   $P_{sb} = \\frac{800(0.64)}{4} = 128\\text{ W}$\n2. Add full carrier power:\n   $P_T = 800 + 128 = 928\\text{ W}$", answer: "$928\\text{ W}$" },
+          { q: "(e) Find the total transmitted power PT in C3F / VSB with a 20% vestige of the other sideband (in W).", expected: 953.6, unit: "W", tol: 0.5, formula: "$P_{T(C3F)} = P_c + P_{sb} + (\\% \\cdot P_{sb})$", given: "$P_c = 800\\\\text{ W}$, &nbsp; $P_{sb} = 128\\\\text{ W}$, &nbsp; $\\\\text{vestige} = 20\\\\%$", work: "1. Compute vestige power ($20\\%$ of $128\\text{ W}$):\n   $P_{\\text{vest}} = 0.20 \\times 128 = 25.6\\text{ W}$\n2. Sum carrier + full sideband + vestige:\n   $P_T = 800 + 128 + 25.6 = 953.6\\text{ W}$", answer: "$953.6\\text{ W}$" },
+          { q: "(f) Find the unmodulated carrier rms current Ic (in A) into the 50-Ω load.", expected: 4, unit: "A", tol: 0.05, formula: "$P_c = I_c^2 R \\;\\rightarrow\\; I_c = \\sqrt{\\frac{P_c}{R}}$", given: "$P_c = 800\\\\text{ W}$, &nbsp; $R = 50\\\\,\\\\Omega$", work: "1. Divide $P_c$ by $R$:\n   $I_c^2 = \\frac{800}{50} = 16$\n2. Take square root:\n   $I_c = \\sqrt{16} = 4\\text{ A}$", answer: "$4\\text{ A}$" }
         ]
       }
     ]
