@@ -159,12 +159,41 @@
     color: var(--ink);
     border-bottom-color: var(--ink);
   }
+  nav.tabs button[data-tab="master"],
+  nav.tabs button[data-tab="exam"] {
+    background: var(--hl-bg);
+    color: var(--hl-ink);
+    border-radius: 8px 8px 0 0;
+    padding: 9px 12px;
+  }
+  nav.tabs button[data-tab="master"].active,
+  nav.tabs button[data-tab="exam"].active {
+    border-bottom-color: var(--hl-ink);
+    font-weight: 700;
+  }
   .sub-tabs {
     margin: 14px 0 18px;
   }
   .sub-tabs button {
     padding: 7px 12px;
     font-size: 13.5px;
+  }
+  .sub-tabs button.active {
+    background: var(--accent-soft);
+    border-radius: 6px 6px 0 0;
+  }
+
+  .shuffle-section, .shuffle-page {
+    background: var(--accent);
+    color: var(--card);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .shuffle-section:hover, .shuffle-page:hover { opacity: 0.88; background: var(--accent); }
+  .show-sec-id, .hide-sec-id, .show-page-id, .hide-page-id {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    color: var(--ink);
   }
 
   .module-panel { display: none; }
@@ -228,18 +257,21 @@
 
   .block-bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    margin: 14px 0 10px;
-    padding-bottom: 6px;
+    gap: 10px;
+    margin: 14px 0 12px;
+    padding-bottom: 8px;
     border-bottom: 1px solid var(--rule);
   }
   .block-tag {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--ink);
+    white-space: nowrap;
   }
   .collapsible-body.collapsed { display: none; }
 
@@ -555,8 +587,15 @@
 
   @media (max-width: 640px) {
     .shell { padding: 14px 12px 56px; }
-    h1.site-title { font-size: 1.3rem; }
+    h1.site-title { font-size: 1.28rem; }
     .iframe-wrap iframe { height: 260px; }
+    .block-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .q-item { padding: 14px; }
+    .sol-grid { grid-template-columns: 1fr; gap: 4px; }
+    .formula-grid { grid-template-columns: 1fr; }
+    table.data-table { display: block; overflow-x: auto; }
+    .enum-row input[type="text"], .calc-input { min-width: 0; width: 100%; flex: 1 1 100%; }
+    .exam-scoreboard { position: static; }
   }
 
   @media print {
