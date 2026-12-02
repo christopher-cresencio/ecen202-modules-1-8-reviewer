@@ -1,0 +1,3244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECEN 202 — Modules 5–8 Study Reviewer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --surface: #f9fafb;
+    --surface-2: #eef0f4;
+    --ink: #111827;
+    --muted: #4b5563;
+    --border: #cbd5e1;
+    --rule: #e2e8f0;
+    --accent: #111827;
+    --accent-soft: #eef2f6;
+    --hl-bg: #dcfce7;
+    --hl-ink: #14532d;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --bad: #b91c1c;
+    --bad-bg: #fee2e2;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #111315;
+    --card: #1b1e22;
+    --surface: #22262b;
+    --surface-2: #2c3138;
+    --ink: #f3f4f6;
+    --muted: #9ca3af;
+    --border: #3f4652;
+    --rule: #2e343d;
+    --accent: #f3f4f6;
+    --accent-soft: #262b33;
+    --hl-bg: #143322;
+    --hl-ink: #86efac;
+    --ok: #4ade80;
+    --ok-bg: #143322;
+    --bad: #f87171;
+    --bad-bg: #3b1818;
+    --warn: #fbbf24;
+    --warn-bg: #3b2a10;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--ink); font-weight: 500; text-underline-offset: 3px; }
+
+  .shell {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+  }
+
+  header.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+  }
+
+  .course-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 2px;
+  }
+
+  h1.site-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+
+  button, .btn {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    line-height: 1.35;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  button:hover { background: var(--surface-2); }
+  button.primary {
+    background: var(--accent);
+    color: var(--card);
+    border-color: var(--accent);
+  }
+  button.primary:hover { opacity: 0.88; }
+  button.subtle {
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+  }
+  button.subtle:hover { color: var(--ink); background: var(--surface-2); }
+
+  /* Clean underlined navigation tabs (single-row, airy) */
+  nav.tabs, .sub-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 10px;
+    border-bottom: 1.5px solid var(--border);
+    margin-bottom: 22px;
+  }
+  nav.tabs::-webkit-scrollbar, .sub-tabs::-webkit-scrollbar { display: none; }
+  nav.tabs button, .sub-tabs button {
+    background: transparent;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    border-radius: 0;
+    color: var(--muted);
+    padding: 10px 6px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-bottom: -1.5px;
+  }
+  nav.tabs button:hover, .sub-tabs button:hover {
+    color: var(--ink);
+    background: transparent;
+  }
+  nav.tabs button.active, .sub-tabs button.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+  .sub-tabs {
+    margin: 14px 0 18px;
+  }
+  .sub-tabs button {
+    padding: 7px 12px;
+    font-size: 13.5px;
+  }
+
+  .module-panel { display: none; }
+  .module-panel.active { display: block; }
+  .module-title { font-size: 1.35rem; font-weight: 700; margin: 0 0 10px; }
+
+  .recap-box {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 10px 0 16px;
+    font-size: 0.94rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .recap-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  details.source-ref {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    background: var(--card);
+  }
+  details.source-ref summary {
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .source-links { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0; font-size: 13px; }
+  .iframe-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; }
+  .iframe-wrap iframe {
+    width: 100%; height: 360px; border: 1.5px solid var(--border); border-radius: 8px; background: var(--surface);
+  }
+  .iframe-caption { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+
+  .page-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  section.topic {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+  }
+  .topic-header h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 12px;
+  }
+
+  .block-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 14px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .block-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .collapsible-body.collapsed { display: none; }
+
+  .learn-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .learn-content ul, .learn-content ol { padding-left: 20px; margin: 6px 0 12px; }
+  .learn-content li { margin-bottom: 5px; }
+  .learn-content p { margin: 6px 0 10px; }
+
+  .formula-strip {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 10px 0 14px;
+    overflow-x: auto;
+    line-height: 1.9;
+  }
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px 18px;
+  }
+  .formula-row {
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .formula-row:last-child { border-bottom: none; }
+  .formula-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px;
+    font-size: 0.92rem;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid var(--border);
+    padding: 8px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.data-table th {
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--surface);
+    color: var(--muted);
+  }
+
+  .figure-box {
+    margin: 12px 0 14px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+  }
+  .figure-box svg { display: block; max-width: 100%; height: auto; color: var(--ink); }
+  .figure-caption { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  .explain-item {
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .explain-phrase { font-weight: 700; margin-bottom: 6px; font-size: 0.98rem; }
+  .explain-grid { font-size: 0.93rem; margin: 0; }
+  .explain-grid p { margin: 5px 0; }
+  .explain-key {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 6px;
+  }
+
+  .q-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .q-item {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    background: var(--card);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .q-prompt {
+    margin: 0 0 12px;
+    font-size: 0.99rem;
+    font-weight: 600;
+    line-height: 1.52;
+  }
+
+  /* Soft green key-term highlight on revealed answers (like image_3.png) */
+  .id-answer {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.96rem;
+    font-weight: 600;
+  }
+  .id-answer.visible { display: block; }
+  .hl {
+    background: var(--hl-bg);
+    color: var(--hl-ink);
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-weight: 600;
+    display: inline-block;
+  }
+
+  .enum-inputs { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .enum-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .enum-idx { font-size: 12px; color: var(--muted); width: 22px; font-weight: 600; }
+  .enum-row input[type="text"], .calc-input {
+    flex: 1 1 220px;
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 8px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .enum-row input.is-ok, .calc-input.is-ok { border-color: var(--ok); background: var(--ok-bg); }
+  .enum-row input.is-bad, .calc-input.is-bad { border-color: var(--bad); background: var(--bad-bg); }
+  .status-text { font-size: 12.5px; font-weight: 600; }
+  .status-ok { color: var(--ok); }
+  .status-bad { color: var(--bad); }
+
+  .calc-formula {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+  .calc-formula.visible { display: block; }
+
+  .enum-reveal, .calc-solution {
+    display: none;
+    margin-top: 12px;
+    padding: 13px 15px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.94rem;
+  }
+  .enum-reveal.visible, .calc-solution.visible { display: block; }
+
+  .sol-grid {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 8px 12px;
+    align-items: baseline;
+  }
+  .sol-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .sol-val { white-space: pre-wrap; line-height: 1.7; }
+  .sol-ans {
+    background: var(--hl-bg);
+    color: var(--hl-ink);
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-weight: 700;
+    display: inline-block;
+  }
+
+  .calc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .tf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .tf-btn { min-width: 82px; font-weight: 600; }
+  .tf-btn.is-ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+  .tf-btn.is-bad { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+  .tf-explain {
+    display: none;
+    margin-top: 10px;
+    padding: 9px 12px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+  }
+  .tf-explain.visible { display: block; }
+
+  .word-bank {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 10px 0 16px;
+    font-size: 13px;
+  }
+  .word-bank-list { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 8px; }
+  .word-bank-term {
+    padding: 4px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.12s ease, opacity 0.12s ease;
+  }
+  .word-bank-term:hover { background: var(--surface-2); }
+  .word-bank-term.used {
+    opacity: 0.45;
+    text-decoration: line-through;
+  }
+
+  .exam-scoreboard {
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 10px 0 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .exam-score-total { font-weight: 700; font-size: 14px; }
+  .subpart-row { padding: 10px 0; border-top: 1px dashed var(--border); }
+  .subpart-row:first-of-type { border-top: none; }
+
+  .flag-btn {
+    font-size: 11px;
+    padding: 2px 8px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .flag-btn.flagged {
+    color: var(--warn);
+    border-color: var(--warn);
+    background: var(--warn-bg);
+  }
+
+  .flashcard-box {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    padding: 18px;
+    margin: 12px 0 18px;
+  }
+  .flashcard-box.hidden { display: none; }
+  .flashcard-q { font-size: 1.05rem; font-weight: 600; margin: 8px 0 14px; }
+  .flashcard-a {
+    display: none;
+    padding: 12px 14px;
+    background: var(--hl-bg);
+    color: var(--hl-ink);
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .flashcard-a.visible { display: block; }
+
+  .sub-view { display: none; }
+  .sub-view.active { display: block; }
+
+  footer.site-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1.5px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 640px) {
+    .shell { padding: 14px 12px 56px; }
+    h1.site-title { font-size: 1.3rem; }
+    .iframe-wrap iframe { height: 260px; }
+  }
+
+  @media print {
+    nav.tabs, .sub-tabs, .header-actions, .page-controls, details.source-ref,
+    .block-bar button, .q-list, .flashcard-box, .exam-scoreboard, footer.site-footer {
+      display: none !important;
+    }
+    body { background: #fff; color: #000; font-size: 11pt; }
+    .shell { max-width: 100%; padding: 0; }
+    .module-panel, .sub-view { display: block !important; }
+    .collapsible-body.collapsed { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="site-header">
+    <div>
+      <p class="course-kicker">ECEN 202 · Electronic Communication Systems · Quiz Coverage: Modules 5–8</p>
+      <h1 class="site-title">AM Theory, Calculations, Forms &amp; Simultaneous AM</h1>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="printCramBtn" title="Print or Save as PDF Cram Sheet">Print Cram Sheet</button>
+      <button type="button" id="themeToggle" aria-label="Toggle light or dark theme">Dark mode</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="mainTabs" role="tablist">
+    <button type="button" role="tab" class="active" data-tab="mod5">Mod 5 · AM Theory</button>
+    <button type="button" role="tab" data-tab="mod6">Mod 6 · Calculations</button>
+    <button type="button" role="tab" data-tab="mod7">Mod 7 · Forms of AM</button>
+    <button type="button" role="tab" data-tab="mod8">Mod 8 · Simultaneous</button>
+    <button type="button" role="tab" data-tab="master">Master Drill</button>
+    <button type="button" role="tab" data-tab="exam">Mock Exam</button>
+  </nav>
+
+  <main id="appRoot"></main>
+
+  <footer class="site-footer">
+    Self-contained reviewer synthesized strictly from <strong>ECEN202_Modules1-8-2.pdf</strong> (pp. 55–89) and <strong>Supplementary Reviewer.pdf</strong> (pp. 21–48). Modules 1–4 and trailing broadband/noise recap pages are excluded as out of scope.
+  </footer>
+</div>
+
+<script>
+// ============================================================================
+// INLINE HANDOUT-STYLE SVG DIAGRAMS
+// ============================================================================
+const SVGS = {
+  amEnvelopes: `<div class="figure-box">
+    <svg viewBox="0 0 680 155" width="680" height="155" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" fill="none" stroke-width="1.2">
+        <!-- m = 0.5 -->
+        <text x="105" y="16" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">m = 0.5 (Undermodulation)</text>
+        <line x1="15" y1="80" x2="195" y2="80" stroke-opacity="0.35" stroke-dasharray="3 3"/>
+        <path d="M15,52 Q37,34 60,52 T105,52 T150,52 T195,52" stroke="var(--accent)" stroke-width="1.6"/>
+        <path d="M15,108 Q37,126 60,108 T105,108 T150,108 T195,108" stroke="var(--accent)" stroke-width="1.6"/>
+        <path d="M15,80 L21,55 L27,105 L33,44 L39,116 L45,44 L51,116 L57,52 L63,108 L69,62 L75,98 L81,66 L87,94 L93,62 L99,98 L105,52 L111,108 L117,44 L123,116 L129,44 L135,116 L141,52 L147,108 L153,62 L159,98 L165,66 L171,94 L177,62 L183,98 L189,55 L195,80" stroke-width="0.9" stroke-opacity="0.75"/>
+        <text x="105" y="145" font-family="sans-serif" font-size="10" fill="currentColor" stroke="none" text-anchor="middle">Envelope follows intelligence cleanly</text>
+
+        <!-- m = 1.0 -->
+        <text x="340" y="16" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">m = 1.0 (100% Modulation)</text>
+        <line x1="250" y1="80" x2="430" y2="80" stroke-opacity="0.35" stroke-dasharray="3 3"/>
+        <path d="M250,55 Q272,28 295,55 T340,80 T385,55 T430,80" stroke="var(--accent)" stroke-width="1.6"/>
+        <path d="M250,105 Q272,132 295,105 T340,80 T385,105 T430,80" stroke="var(--accent)" stroke-width="1.6"/>
+        <path d="M250,80 L256,50 L262,110 L268,36 L274,124 L280,36 L286,124 L292,50 L298,110 L304,64 L310,96 L316,71 L322,89 L328,76 L334,84 L340,80 L346,76 L352,84 L358,71 L364,89 L370,64 L376,96 L382,50 L388,110 L394,36 L400,124 L406,36 L412,124 L418,50 L424,110 L430,80" stroke-width="0.9" stroke-opacity="0.75"/>
+        <text x="340" y="145" font-family="sans-serif" font-size="10" fill="currentColor" stroke="none" text-anchor="middle">Vmin just touches zero (max undistorted)</text>
+
+        <!-- m > 1.0 -->
+        <text x="575" y="16" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">m = 1.5 (Overmodulation)</text>
+        <line x1="485" y1="80" x2="665" y2="80" stroke-opacity="0.35" stroke-dasharray="3 3"/>
+        <path d="M485,55 Q510,22 535,60 L555,98 Q575,112 595,98 L615,60 Q640,22 665,55" stroke="var(--bad)" stroke-width="1.5"/>
+        <path d="M485,105 Q510,138 535,100 L555,62 Q575,48 595,62 L615,100 Q640,138 665,105" stroke="var(--bad)" stroke-width="1.5"/>
+        <line x1="548" y1="80" x2="602" y2="80" stroke="var(--bad)" stroke-width="2.2"/>
+        <text x="575" y="145" font-family="sans-serif" font-size="10" fill="var(--bad)" stroke="none" text-anchor="middle">Zero-crossing / cutoff causes splatter</text>
+      </g>
+    </svg>
+    <div class="figure-caption">Figure 5.1: AM envelope behavior for undermodulation (m &lt; 1), full modulation (m = 1), and overmodulation (m &gt; 1).</div>
+  </div>`,
+
+  amSpectrum: `<div class="figure-box">
+    <svg viewBox="0 0 560 145" width="560" height="145" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" fill="none" stroke-width="1.3">
+        <line x1="40" y1="110" x2="520" y2="110"/>
+        <text x="528" y="114" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none">f</text>
+        <!-- Carrier -->
+        <line x1="280" y1="110" x2="280" y2="28" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="280" y="20" font-family="sans-serif" font-size="11" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">Carrier (Ec)</text>
+        <text x="280" y="126" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle">fc</text>
+        <!-- LSB -->
+        <line x1="170" y1="110" x2="170" y2="68" stroke="currentColor" stroke-width="2"/>
+        <text x="170" y="60" font-family="sans-serif" font-size="10.5" fill="currentColor" stroke="none" text-anchor="middle">LSB (mEc/2)</text>
+        <text x="170" y="126" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle">fc - fm</text>
+        <!-- USB -->
+        <line x1="390" y1="110" x2="390" y2="68" stroke="currentColor" stroke-width="2"/>
+        <text x="390" y="60" font-family="sans-serif" font-size="10.5" fill="currentColor" stroke="none" text-anchor="middle">USB (mEc/2)</text>
+        <text x="390" y="126" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle">fc + fm</text>
+        <!-- BW arrow -->
+        <line x1="170" y1="138" x2="390" y2="138" stroke="var(--accent)" stroke-width="1.2"/>
+        <text x="280" y="136" font-family="sans-serif" font-size="10.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">BW = 2fm</text>
+      </g>
+    </svg>
+    <div class="figure-caption">Figure 5.2: Conventional AM frequency spectrum showing carrier and two side frequencies spaced fm apart.</div>
+  </div>`,
+
+  antennas: `<div class="figure-box">
+    <svg viewBox="0 0 540 115" width="540" height="115" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" fill="none" stroke-width="1.4">
+        <!-- Marconi -->
+        <line x1="120" y1="22" x2="120" y2="85" stroke="var(--accent)" stroke-width="2.2"/>
+        <line x1="60" y1="85" x2="180" y2="85"/>
+        <line x1="75" y1="90" x2="165" y2="90" stroke-opacity="0.5"/>
+        <text x="132" y="55" font-family="sans-serif" font-size="11" fill="var(--accent)" stroke="none" font-weight="600">L = λ/4</text>
+        <text x="120" y="106" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle">Marconi (vertical grounded, &lt; 2 MHz)</text>
+        <!-- Hertz -->
+        <line x1="330" y1="50" x2="395" y2="50" stroke="var(--accent)" stroke-width="2.2"/>
+        <line x1="405" y1="50" x2="470" y2="50" stroke="var(--accent)" stroke-width="2.2"/>
+        <line x1="395" y1="50" x2="395" y2="78" stroke-width="1.1"/>
+        <line x1="405" y1="50" x2="405" y2="78" stroke-width="1.1"/>
+        <text x="400" y="38" font-family="sans-serif" font-size="11" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">L = λ/2</text>
+        <text x="400" y="106" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle">Hertz (horizontal dipole)</text>
+      </g>
+    </svg>
+    <div class="figure-caption">Figure 5.3: Marconi quarter-wave grounded antenna vs. Hertz half-wave dipole.</div>
+  </div>`,
+
+  highLowLevel: `<div class="figure-box">
+    <svg viewBox="0 0 640 165" width="640" height="165" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" fill="none" stroke-width="1.2" font-family="sans-serif" font-size="10.5">
+        <!-- High-level -->
+        <text x="10" y="18" fill="var(--accent)" stroke="none" font-weight="700">HIGH-LEVEL AM</text>
+        <rect x="10" y="28" width="90" height="32" rx="3"/><text x="55" y="48" fill="currentColor" stroke="none" text-anchor="middle">RF Osc</text>
+        <line x1="100" y1="44" x2="125" y2="44"/>
+        <rect x="125" y="28" width="95" height="32" rx="3"/><text x="172" y="48" fill="currentColor" stroke="none" text-anchor="middle">RF Amp</text>
+        <line x1="220" y1="44" x2="245" y2="44"/>
+        <rect x="245" y="28" width="110" height="32" rx="3"/><text x="300" y="48" fill="currentColor" stroke="none" text-anchor="middle">Class C Final</text>
+        <line x1="355" y1="44" x2="385" y2="44"/>
+        <rect x="385" y="28" width="105" height="32" rx="3" stroke="var(--accent)" stroke-width="1.6"/><text x="437" y="48" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">Modulator</text>
+        <line x1="490" y1="44" x2="545" y2="44"/>
+        <text x="575" y="48" fill="currentColor" stroke="none">Antenna</text>
+        <text x="437" y="76" fill="currentColor" stroke="none" text-anchor="middle" font-size="9.5">Audio Amp feeds Modulator at last stage</text>
+
+        <!-- Low-level -->
+        <text x="10" y="106" fill="var(--accent)" stroke="none" font-weight="700">LOW-LEVEL AM</text>
+        <rect x="10" y="116" width="90" height="32" rx="3"/><text x="55" y="136" fill="currentColor" stroke="none" text-anchor="middle">RF Osc</text>
+        <line x1="100" y1="132" x2="125" y2="132"/>
+        <rect x="125" y="116" width="105" height="32" rx="3" stroke="var(--accent)" stroke-width="1.6"/><text x="177" y="136" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">Modulator</text>
+        <line x1="230" y1="132" x2="255" y2="132"/>
+        <rect x="255" y="116" width="110" height="32" rx="3"/><text x="310" y="136" fill="currentColor" stroke="none" text-anchor="middle">Linear RF Amp</text>
+        <line x1="365" y1="132" x2="390" y2="132"/>
+        <rect x="390" y="116" width="115" height="32" rx="3"/><text x="447" y="136" fill="currentColor" stroke="none" text-anchor="middle">Linear Final (A/AB/B)</text>
+        <line x1="505" y1="132" x2="545" y2="132"/>
+        <text x="575" y="136" fill="currentColor" stroke="none">Antenna</text>
+      </g>
+    </svg>
+    <div class="figure-caption">Figure 6.1: High-level modulation (modulates at final stage, Class C allowed) vs. Low-level modulation (modulates early, requires linear Class A/AB/B stages).</div>
+  </div>`,
+
+  amFormsSpectra: `<div class="figure-box">
+    <svg viewBox="0 0 660 120" width="660" height="120" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" fill="none" stroke-width="1.2" font-family="sans-serif" font-size="10.5">
+        <!-- DSBSC -->
+        <text x="105" y="16" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">DSBSC (BW = 2fm)</text>
+        <line x1="25" y1="90" x2="185" y2="90"/>
+        <line x1="105" y1="90" x2="105" y2="30" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+        <path d="M55,90 L80,48 L92,90" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <path d="M118,90 L130,48 L155,90" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="105" y="106" fill="currentColor" stroke="none" text-anchor="middle">fc (suppressed)</text>
+
+        <!-- SSB -->
+        <text x="330" y="16" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">SSB / J3E (BW = fm)</text>
+        <line x1="250" y1="90" x2="410" y2="90"/>
+        <line x1="330" y1="90" x2="330" y2="30" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+        <path d="M342,90 L355,48 L380,90" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="330" y="106" fill="currentColor" stroke="none" text-anchor="middle">fc (suppressed, USB only)</text>
+
+        <!-- VSB -->
+        <text x="555" y="16" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">VSB / C3F (BW ≈ 1.25fm)</text>
+        <line x1="475" y1="90" x2="635" y2="90"/>
+        <line x1="555" y1="90" x2="555" y2="30" stroke="var(--accent)" stroke-width="2"/>
+        <path d="M538,90 L555,68 L555,90" fill="var(--surface-2)" stroke="currentColor"/>
+        <path d="M555,90 L570,48 L605,90" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="555" y="106" fill="currentColor" stroke="none" text-anchor="middle">fc + USB + vestige</text>
+      </g>
+    </svg>
+    <div class="figure-caption">Figure 7.1: Spectra of DSBSC, SSB (USB shown), and VSB (full carrier + USB + vestige of LSB).</div>
+  </div>`,
+
+  ssbMethods: `<div class="figure-box">
+    <svg viewBox="0 0 640 165" width="640" height="165" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" fill="none" stroke-width="1.2" font-family="sans-serif" font-size="10">
+        <!-- Filter method -->
+        <text x="10" y="16" fill="var(--accent)" stroke="none" font-weight="700">FILTER METHOD</text>
+        <rect x="10" y="25" width="85" height="30" rx="3"/><text x="52" y="44" fill="currentColor" stroke="none" text-anchor="middle">AF + Osc</text>
+        <line x1="95" y1="40" x2="115" y2="40"/>
+        <rect x="115" y="25" width="115" height="30" rx="3"/><text x="172" y="44" fill="currentColor" stroke="none" text-anchor="middle">Balanced Mod (DSB)</text>
+        <line x1="230" y1="40" x2="250" y2="40"/>
+        <rect x="250" y="25" width="120" height="30" rx="3" stroke="var(--accent)" stroke-width="1.5"/><text x="310" y="44" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">Sideband Filter (SSB)</text>
+        <line x1="370" y1="40" x2="390" y2="40"/>
+        <rect x="390" y="25" width="110" height="30" rx="3"/><text x="445" y="44" fill="currentColor" stroke="none" text-anchor="middle">Balanced Mixer</text>
+        <line x1="500" y1="40" x2="520" y2="40"/>
+        <rect x="520" y="25" width="100" height="30" rx="3"/><text x="570" y="44" fill="currentColor" stroke="none" text-anchor="middle">Linear RF Amp</text>
+
+        <!-- Phase-shift method -->
+        <text x="10" y="84" fill="var(--accent)" stroke="none" font-weight="700">PHASE-SHIFT METHOD</text>
+        <rect x="10" y="96" width="80" height="44" rx="3"/><text x="50" y="121" fill="currentColor" stroke="none" text-anchor="middle">Audio Amp</text>
+        <line x1="90" y1="108" x2="120" y2="108"/><line x1="90" y1="130" x2="120" y2="130"/>
+        <rect x="120" y="94" width="85" height="24" rx="3"/><text x="162" y="110" fill="currentColor" stroke="none" text-anchor="middle">+45° Shifter</text>
+        <rect x="120" y="122" width="85" height="24" rx="3"/><text x="162" y="138" fill="currentColor" stroke="none" text-anchor="middle">-45° Shifter</text>
+        <line x1="205" y1="106" x2="235" y2="106"/><line x1="205" y1="134" x2="235" y2="134"/>
+        <rect x="235" y="94" width="120" height="24" rx="3"/><text x="295" y="110" fill="currentColor" stroke="none" text-anchor="middle">Bal Mod 1 (+90° RF)</text>
+        <rect x="235" y="122" width="120" height="24" rx="3"/><text x="295" y="138" fill="currentColor" stroke="none" text-anchor="middle">Bal Mod 2 (0° RF)</text>
+        <line x1="355" y1="106" x2="395" y2="118"/><line x1="355" y1="134" x2="395" y2="118"/>
+        <rect x="395" y="103" width="95" height="30" rx="3" stroke="var(--accent)" stroke-width="1.5"/><text x="442" y="122" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">Adder (SSB)</text>
+        <line x1="490" y1="118" x2="530" y2="118"/>
+        <text x="565" y="122" fill="currentColor" stroke="none">SSB Out</text>
+      </g>
+    </svg>
+    <div class="figure-caption">Figure 7.2: Filter method (sharp crystal/ceramic filter) vs. Phase-shift method (90° audio &amp; RF phase cancellation, no sharp filter needed).</div>
+  </div>`,
+
+  trapezoid: `<div class="figure-box">
+    <svg viewBox="0 0 660 135" width="660" height="135" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" fill="none" stroke-width="1.5" font-family="sans-serif" font-size="10">
+        <!-- m = 0 -->
+        <rect x="30" y="28" width="90" height="64" stroke="var(--accent)"/>
+        <text x="75" y="112" fill="currentColor" stroke="none" text-anchor="middle">m = 0 (A = B)</text>
+        <!-- m = 0.5 -->
+        <polygon points="180,45 270,22 270,98 180,75" stroke="var(--accent)"/>
+        <text x="172" y="64" fill="currentColor" stroke="none" text-anchor="end">B</text>
+        <text x="278" y="64" fill="currentColor" stroke="none">A</text>
+        <text x="225" y="112" fill="currentColor" stroke="none" text-anchor="middle">0 &lt; m &lt; 1 (Linear)</text>
+        <!-- m = 1 -->
+        <polygon points="340,60 435,20 435,100" stroke="var(--accent)"/>
+        <text x="388" y="112" fill="currentColor" stroke="none" text-anchor="middle">m = 1 (B = 0, Triangle)</text>
+        <!-- m > 1 -->
+        <line x1="490" y1="60" x2="525" y2="60" stroke="var(--bad)" stroke-width="2"/>
+        <polygon points="525,60 615,20 615,100" stroke="var(--bad)"/>
+        <text x="560" y="112" fill="var(--bad)" stroke="none" text-anchor="middle">m &gt; 1 (Tail = Splatter)</text>
+      </g>
+    </svg>
+    <div class="figure-caption">Figure 8.1: Trapezoidal oscilloscope patterns. Straight edges indicate linear modulation; curved edges indicate nonlinear distortion; a tail past the vertex indicates overmodulation (m &gt; 1).</div>
+  </div>`
+};
+
+// ============================================================================
+// COURSE DATA (STRICTLY FROM ECEN202_Modules1-8-2.pdf & Supplementary Reviewer.pdf)
+// ============================================================================
+const MODULES = [
+  {
+    id: "mod5",
+    title: "Module 5: AM Theory",
+    recap: [
+      "Modulation impresses a low-frequency information signal onto a high-frequency carrier by varying its amplitude (AM), frequency (FM), or phase (PM); demodulation recovers it.",
+      "We modulate to minimize interference, make antenna sizes practical (Marconi λ/4 below 2 MHz; Hertz λ/2 dipole), assign frequencies, and enable multiplexing (FDM, TDM, WDM).",
+      "A nonlinear device (not linear addition) is required to mix carrier and intelligence and generate sum/difference side frequencies (fc ± fm), giving BW = 2fm(max).",
+      "Modulation index m = Em/Ec = (Vmax − Vmin)/(Vmax + Vmin) for m ≤ 1; %M = 100m, and each side frequency has amplitude mEc/2 = Em/2.",
+      "Exceeding m = 1 causes overmodulation (envelope crosses zero/cuts off), producing severe distortion and adjacent-channel interference called splatter."
+    ],
+    sections: [
+      {
+        id: "m5-s1",
+        title: "5.1 Modulation, Demodulation & Carrier Characteristics",
+        learnHtml: `
+          <p><strong>Modulation</strong> is the process of altering a characteristic of a high-frequency carrier wave by impressing a low-frequency modulating (information/intelligence) signal onto it. <strong>Demodulation</strong> is the reverse process: recovering the original modulating signal from the modulated carrier (in AM, typically using an <strong>envelope detector</strong> built from a diode and RC filter).</p>
+          <p>A sinusoidal carrier <code>ec(t) = Ec sin(2πfct + θ)</code> has three characteristics that can be varied:</p>
+          <ul>
+            <li><strong>Amplitude (Ec)</strong> &rarr; Amplitude Modulation (AM)</li>
+            <li><strong>Frequency (fc)</strong> &rarr; Frequency Modulation (FM)</li>
+            <li><strong>Phase (θ)</strong> &rarr; Phase Modulation (PM)</li>
+          </ul>
+          <p>FM and PM together are called <strong>angular modulation</strong> because both vary the angle <code>2πfct + θ</code>.</p>
+          <p>Typical baseband information signals and their common wired media: <strong>voice</strong> (telephone wires), <strong>video</strong> (coaxial cable), and <strong>binary data</strong> (twisted-pair cables).</p>
+        `,
+        explains: [
+          {
+            phrase: "The carrier is the 'bus' and the information signal is the 'passengers'",
+            meaning: "The high-frequency carrier carries no message of its own; it only provides a wave that can propagate efficiently through a radio channel.",
+            matters: "Explains why the carrier itself is unchanged in frequency during AM and why later modules (DSB/SSB) can suppress the carrier without losing information.",
+            trap: "Do not confuse the carrier with the information signal—all intelligence resides in the sidebands, not the carrier."
+          },
+          {
+            phrase: "FM and PM are grouped together as angular modulation",
+            meaning: "Both frequency and phase modulation alter the phase angle argument (2πfct + θ) of the carrier sine wave while keeping its peak amplitude Ec constant.",
+            matters: "Separates linear modulation (AM, where amplitude varies) from angular modulation (FM/PM) in the continuous-wave classification tree.",
+            trap: "On classification questions, AM is 'linear continuous-wave', while FM and PM are 'angular continuous-wave'."
+          }
+        ],
+        identifications: [
+          { q: "The process of altering a characteristic of a high-frequency carrier wave by impressing a low-frequency information signal onto it.", a: "Modulation" },
+          { q: "The process of recovering the modulating (intelligence) signal back from the modulated carrier.", a: "Demodulation" },
+          { q: "The circuit commonly used to demodulate an AM signal, built from a diode and an RC filter.", a: "Envelope detector" },
+          { q: "The collective term for Frequency Modulation (FM) and Phase Modulation (PM), because both vary the angle of the carrier sine wave.", a: "Angular modulation" },
+          { q: "Identify the three carrier characteristics that can be varied: varying Ec gives ____, varying fc gives ____, and varying θ gives ____.", a: "AM (amplitude), FM (frequency), PM (phase)" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 3 characteristics of a sine-wave carrier that can be varied in modulation.",
+            ordered: false,
+            items: [
+              { label: "Amplitude", aliases: ["ec", "carrier amplitude"] },
+              { label: "Frequency", aliases: ["fc", "carrier frequency"] },
+              { label: "Phase", aliases: ["phase angle", "theta", "θ"] }
+            ]
+          },
+          {
+            q: "Enumerate the 3 typical baseband information signals and their corresponding wired media listed in ECEN202.",
+            ordered: false,
+            items: [
+              { label: "Voice (telephone wires)", aliases: ["voice", "voice in telephones", "telephone wires"] },
+              { label: "Video (coaxial cable)", aliases: ["video", "coaxial cable", "coax"] },
+              { label: "Binary data (twisted-pair cables)", aliases: ["binary data", "data", "twisted pair", "twisted-pair"] }
+            ]
+          }
+        ],
+        calculations: []
+      },
+      {
+        id: "m5-s2",
+        title: "5.2 Applications & Reasons for Modulation (Antennas & Multiplexing)",
+        learnHtml: `
+          <p><strong>Applications of AM:</strong> (1) Picture/video transmission in analog TV, (2) Commercial AM radio broadcasting (535–1605 kHz; 9 kHz spacing in the Philippines, limiting audio to 4.5 kHz), (3) Long-distance HF skywave communications, (4) Groundwave propagation.</p>
+          <p><strong>Four Reasons for Modulation:</strong></p>
+          <ol>
+            <li><strong>To minimize interference:</strong> Separates signals onto distinct carrier frequencies so baseband audio signals don't mix together.</li>
+            <li><strong>To make antenna size practical:</strong> Efficient antennas need lengths of <code>λ/4</code> or <code>λ/2</code>, where <code>λ = c / f</code> (<code>c = 3 × 10⁸ m/s</code>). Direct 1-kHz audio requires a 75-km quarter-wave antenna!</li>
+            <li><strong>For frequency assignment:</strong> Gives each station its own channel (e.g., Philippine AM stations spaced by multiples of 9 kHz: 558, 630, 666, 702 kHz).</li>
+            <li><strong>For multiplexing:</strong> Sending multiple signals simultaneously over one link (reversed by <em>demultiplexing / demuxing</em>).</li>
+          </ol>
+          ${SVGS.antennas}
+          <ul>
+            <li><strong>Marconi antenna:</strong> Vertical, grounded <strong>quarter-wave (λ/4)</strong> antenna (or odd multiple), used mainly <strong>below 2 MHz</strong> (ground supplies the missing image quarter-wave).</li>
+            <li><strong>Hertz (Hertzian) antenna:</strong> Horizontal <strong>half-wave (λ/2) dipole</strong> antenna.</li>
+          </ul>
+          <p><strong>Types of Multiplexing:</strong></p>
+          <ul>
+            <li><strong>FDM (Frequency-Division Multiplexing):</strong> Analog; each signal gets its own frequency band separated by guard bands (e.g., AM and FM radio).</li>
+            <li><strong>TDM (Time-Division Multiplexing):</strong> Digital; signals take turns using the whole channel for short time slots (e.g., telephone system).</li>
+            <li><strong>WDM (Wavelength-Division Multiplexing):</strong> Analog; same idea as FDM using different wavelengths (colors) of light in optical fiber.</li>
+          </ul>
+        `,
+        explains: [
+          {
+            phrase: "Why a 1-kHz audio signal cannot be radiated directly without modulation",
+            meaning: "At 1 kHz, wavelength λ = (3×10⁸)/1000 = 300 km, so a practical quarter-wave Marconi antenna would have to be 75 km tall.",
+            matters: "Demonstrates mathematically why high-frequency carriers are mandatory for wireless transmission.",
+            trap: "Remember λ = c/f uses c = 3 × 10⁸ m/s; don't forget to divide λ by 4 for Marconi or by 2 for Hertz."
+          },
+          {
+            phrase: "FDM vs. TDM vs. WDM",
+            meaning: "FDM divides the frequency spectrum into parallel lanes (with guard bands); TDM divides time into sequential turns; WDM divides optical fiber by light wavelength/color.",
+            matters: "Explains how multiple stations or calls share a single medium without colliding.",
+            trap: "AM and FM broadcasting use FDM (analog), whereas digital telephone trunks use TDM (digital)."
+          }
+        ],
+        identifications: [
+          { q: "A vertical, grounded quarter-wave antenna (or odd multiple of λ/4) used primarily at frequencies below 2 MHz.", a: "Marconi antenna" },
+          { q: "A horizontal half-wave dipole antenna.", a: "Hertz antenna (or Hertzian antenna)" },
+          { q: "A multiplexing method where each analog signal occupies its own frequency band separated by guard bands (used in AM/FM broadcasting).", a: "Frequency-Division Multiplexing (FDM)" },
+          { q: "A digital multiplexing method where signals take turns using the entire channel for short time intervals (used in telephone systems).", a: "Time-Division Multiplexing (TDM)" },
+          { q: "An analog multiplexing method equivalent to FDM that uses different wavelengths (colors) of light in an optical fiber.", a: "Wavelength-Division Multiplexing (WDM)" },
+          { q: "The process at the destination that separates multiplexed signals back into individual output lines.", a: "Demultiplexing (demuxing)" },
+          { q: "The frequency spacing between AM broadcast stations in the Philippines, and the resulting maximum audio frequency per station.", a: "9 kHz spacing; 4.5 kHz maximum audio frequency" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 4 reasons for modulation.",
+            ordered: false,
+            items: [
+              { label: "To minimize interference", aliases: ["minimize interference", "reduce interference"] },
+              { label: "To make antenna size practical", aliases: ["practical antenna size", "antenna size", "size of antenna"] },
+              { label: "For frequency assignment", aliases: ["frequency assignment"] },
+              { label: "For multiplexing", aliases: ["multiplexing"] }
+            ]
+          },
+          {
+            q: "Enumerate the 4 applications of AM listed in ECEN202.",
+            ordered: false,
+            items: [
+              { label: "Picture transmission in analog TV", aliases: ["tv video", "picture transmission in tv", "analog tv"] },
+              { label: "Commercial radio broadcasting", aliases: ["am broadcasting", "radio broadcasting", "commercial am"] },
+              { label: "Long-distance HF skywave communications", aliases: ["long distance communications", "hf radio", "skywave"] },
+              { label: "Groundwave propagation", aliases: ["groundwave"] }
+            ]
+          },
+          {
+            q: "Enumerate the 3 types of multiplexing.",
+            ordered: false,
+            items: [
+              { label: "Frequency-Division Multiplexing (FDM)", aliases: ["fdm", "frequency division multiplexing"] },
+              { label: "Time-Division Multiplexing (TDM)", aliases: ["tdm", "time division multiplexing"] },
+              { label: "Wavelength-Division Multiplexing (WDM)", aliases: ["wdm", "wavelength division multiplexing"] }
+            ]
+          }
+        ],
+        calculations: [
+          {
+            q: "Find the quarter-wave (Marconi) antenna length in meters for a 900-kHz AM carrier. (Use c = 3 × 10⁸ m/s)",
+            expected: 83.33,
+            unit: "m",
+            tol: 0.5,
+            steps: "λ = c / f = (3 × 10⁸) / (900 × 10³) = 333.33 m. Marconi length L = λ / 4 = 333.33 / 4 = 83.33 m."
+          }
+        ]
+      },
+      {
+        id: "m5-s3",
+        title: "5.3 Classification, AM Fundamentals, Spectrum & Bandwidth",
+        learnHtml: `
+          <p><strong>Major Classification of Modulation:</strong></p>
+          <ul>
+            <li><strong>Continuous Wave (CW):</strong> (a) <em>Linear</em>: Amplitude (AM); (b) <em>Angular</em>: Frequency (FM), Phase (PM).</li>
+            <li><strong>Pulse (Discrete):</strong> (a) <em>Analog</em>: PAM, PPM, PWM; (b) <em>Digital</em>: PCM.</li>
+          </ul>
+          <p><strong>Linear vs. Nonlinear Device:</strong> Combining carrier and intelligence in a <em>linear device</em> only produces their algebraic sum (no new frequencies). A <strong>nonlinear device</strong> is required to produce AM, generating four outputs: (1) a DC level, (2) the two original frequencies (<code>fc</code>, <code>fm</code>), (3) sum and difference frequencies (<code>fc ± fm</code>), and (4) harmonics of the two original frequencies. A tuned resonant circuit then selects <code>fc − fm</code>, <code>fc</code>, and <code>fc + fm</code>.</p>
+          <div class="formula-strip"><div class="formula-grid">
+            <div class="formula-row"><span class="formula-name">Carrier &amp; Modulating Signal</span>$e_c(t) = E_c \\sin(2\\pi f_c t)$ &nbsp;|&nbsp; $e_m(t) = E_m \\sin(2\\pi f_m t)$</div>
+            <div class="formula-row"><span class="formula-name">AM Wave</span>$e_{AM}(t) = (E_c + e_m)\\sin(\\omega_c t)$</div>
+            <div class="formula-row"><span class="formula-name">Expanded AM Wave</span>$e_{AM}(t) = E_c\\sin\\omega_c t + \\frac{E_m}{2}\\cos(\\omega_c - \\omega_m)t - \\frac{E_m}{2}\\cos(\\omega_c + \\omega_m)t$</div>
+            <div class="formula-row"><span class="formula-name">Side Frequencies &amp; Amplitude</span>$f_{LSB} = f_c - f_m$, &nbsp; $f_{USB} = f_c + f_m$, &nbsp; $V_{sb} = \\frac{mE_c}{2} = \\frac{E_m}{2}$</div>
+            <div class="formula-row"><span class="formula-name">Bandwidth</span>$BW = (f_c + f_m) - (f_c - f_m) = 2f_{m(\\max)}$</div>
+          </div></div>
+          ${SVGS.amSpectrum}
+        `,
+        explains: [
+          {
+            phrase: "Why a nonlinear device (not a linear summer) is needed to produce AM",
+            meaning: "Linear addition just overlays two sine waves without creating new frequencies; a nonlinear element multiplies them via intermodulation, creating fc − fm and fc + fm.",
+            matters: "Explains the core hardware requirement of every AM modulator and why a tuned tank circuit must follow it to strip out DC and harmonics.",
+            trap: "The minus sign in −(Em/2)cos(ωc + ωm)t only indicates phase inversion, NOT negative amplitude."
+          },
+          {
+            phrase: "BW = 2fm(max) — Bandwidth depends on modulating frequency, not carrier frequency",
+            meaning: "Whether a 5-kHz audio tone modulates a 558-kHz or a 100-MHz carrier, the spectrum spread is always 2 × 5 kHz = 10 kHz.",
+            matters: "Allows channel spacing (e.g., 9 kHz in PH) to stay constant across the entire AM band.",
+            trap: "Always use the HIGHEST modulating frequency fm(max), never fc."
+          }
+        ],
+        identifications: [
+          { q: "The circuit used to produce an AM signal by combining a carrier and modulating signal in a nonlinear device.", a: "Modulator" },
+          { q: "The two major branches of Continuous Wave modulation and what each contains.", a: "Linear (AM) and Angular (FM, PM)" },
+          { q: "The two branches of Pulse (Discrete) modulation and their examples.", a: "Analog (PAM, PPM, PWM) and Digital (PCM)" },
+          { q: "The three frequency components present in a standard single-tone AM wave.", a: "Lower side frequency (fc − fm), Carrier (fc), and Upper side frequency (fc + fm)" },
+          { q: "The replica of the intelligence signal formed by connecting the positive (or negative) peaks of the modulated carrier.", a: "Envelope" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 4 outputs produced when carrier and intelligence are combined in a nonlinear device.",
+            ordered: false,
+            items: [
+              { label: "A DC level", aliases: ["dc", "dc level", "dc component"] },
+              { label: "The two original frequencies (fc and fm)", aliases: ["original frequencies", "fc and fm", "two original frequencies"] },
+              { label: "Sum and difference frequencies (fc + fm and fc - fm)", aliases: ["sum and difference", "sum and difference frequencies", "side frequencies"] },
+              { label: "Harmonics of the two original frequencies", aliases: ["harmonics", "harmonics of original frequencies"] }
+            ]
+          },
+          {
+            q: "Enumerate the 3 frequency components of a single-tone AM waveform.",
+            ordered: false,
+            items: [
+              { label: "Lower side frequency (fc - fm)", aliases: ["lsb", "lower sideband", "lower side frequency", "fc - fm"] },
+              { label: "Carrier frequency (fc)", aliases: ["carrier", "fc", "carrier frequency"] },
+              { label: "Upper side frequency (fc + fm)", aliases: ["usb", "upper sideband", "upper side frequency", "fc + fm"] }
+            ]
+          }
+        ],
+        calculations: [
+          {
+            q: "A 1.4-MHz carrier is modulated by music ranging from 20 Hz to 15 kHz. What is the total bandwidth (BW) in kHz?",
+            expected: 30,
+            unit: "kHz",
+            tol: 0.1,
+            steps: "BW = 2 × fm(max) = 2 × 15 kHz = 30 kHz. (LSB: 1.385–1.39998 MHz; USB: 1.40002–1.415 MHz)."
+          },
+          {
+            q: "A 75-MHz carrier of 50 V peak is modulated by a 3-kHz audio signal of 20 V peak. Calculate the peak voltage of each side frequency.",
+            expected: 10,
+            unit: "V",
+            tol: 0.05,
+            steps: "m = Em / Ec = 20 / 50 = 0.4. Side-frequency peak amplitude = mEc / 2 = Em / 2 = 20 / 2 = 10 V."
+          }
+        ]
+      },
+      {
+        id: "m5-s4",
+        title: "5.4 Modulation Index, Percent Modulation & Overmodulation",
+        learnHtml: `
+          <p>The <strong>modulation index (m)</strong>—also called the <em>modulation factor</em>, <em>modulation coefficient</em>, or <em>degree of modulation</em>—measures how much the carrier peak amplitude is varied by the intelligence.</p>
+          <div class="formula-strip"><div class="formula-grid">
+            <div class="formula-row"><span class="formula-name">Modulation Index &amp; Percent</span>$m = \\frac{E_m}{E_c}$ &nbsp;|&nbsp; $\\%M = m \\times 100\\%$</div>
+            <div class="formula-row"><span class="formula-name">Scope Readings (valid for $m \\le 1$)</span>$V_{\\max} = E_c + E_m$, &nbsp; $V_{\\min} = E_c - E_m$, &nbsp; $m = \\frac{V_{\\max} - V_{\\min}}{V_{\\max} + V_{\\min}}$</div>
+            <div class="formula-row"><span class="formula-name">Recovering $E_c$ &amp; $E_m$</span>$E_c = \\frac{V_{\\max} + V_{\\min}}{2}$, &nbsp; $E_m = \\frac{V_{\\max} - V_{\\min}}{2}$</div>
+            <div class="formula-row"><span class="formula-name">Voltage Conversions</span>$V_p = \\sqrt{2}\\,V_{\\text{rms}}$ &nbsp;|&nbsp; $V_{p\\text{-}p} = 2V_p$</div>
+          </div></div>
+          ${SVGS.amEnvelopes}
+          <ul>
+            <li><strong>m &lt; 1 (&lt; 100%):</strong> Undermodulation / normal; envelope follows intelligence cleanly.</li>
+            <li><strong>m = 1 (100%):</strong> Full modulation; <code>Vmin</code> just reaches zero; maximum undistorted modulation.</li>
+            <li><strong>m &gt; 1 (&gt; 100%):</strong> <strong>Overmodulation</strong>; envelope crosses zero / modulator cuts off, causing severe distortion (garbled voice, scrambled TV) and <strong>splatter</strong> (harmonic sideband interference spreading into adjacent channels).</li>
+          </ul>
+          <p><em>Square/pulse modulating waves:</em> Amplitude modulation by square waves or rectangular pulses is called <strong>Amplitude Shift Keying (ASK)</strong>; turning the carrier on and off (e.g., Morse code) is <strong>Continuous-Wave (CW)</strong> or <strong>On-Off Keying (OOK)</strong>.</p>
+        `,
+        explains: [
+          {
+            phrase: "m = (Vmax − Vmin)/(Vmax + Vmin) is valid ONLY for m ≤ 1",
+            meaning: "Once Em > Ec, the envelope tries to go negative and reverses carrier phase or clips at zero, so Vmin on the scope no longer equals Ec − Em.",
+            matters: "Using the scope formula during overmodulation wrongly yields m = 1 instead of the true m > 1.",
+            trap: "If the problem says 'envelope crosses zero' or gives Ec separately with Em > Ec, compute Em = Vmax − Ec and m = Em / Ec."
+          },
+          {
+            phrase: "Overmodulation produces splatter",
+            meaning: "Clipping/cutting off the envelope turns a pure sine wave into a distorted waveform rich in harmonics (2nd, 3rd, 4th...), creating wide sidebands that spill into neighboring channels.",
+            matters: "Explains why broadcast transmitters strictly limit modulation to ≤ 100%.",
+            trap: "Always convert RMS to peak (× √2) and peak-to-peak to peak (÷ 2) before computing m = Em/Ec."
+          }
+        ],
+        identifications: [
+          { q: "The ratio Em / Ec that measures the extent to which the carrier amplitude is varied by the modulating signal.", a: "Modulation index (m) / modulation factor / modulation coefficient / degree of modulation" },
+          { q: "The condition when Em > Ec (m > 1), causing the envelope to cross zero or clip.", a: "Overmodulation" },
+          { q: "Unwanted harmonic sideband interference caused by overmodulation that spreads into adjacent frequency channels.", a: "Splatter" },
+          { q: "Amplitude modulation using square waves or rectangular pulses in data communications.", a: "Amplitude Shift Keying (ASK)" },
+          { q: "Continuous-wave (CW) transmission achieved by turning the carrier on and off, such as in Morse code.", a: "On-Off Keying (OOK)" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 3 modulation depth regimes of m and what each represents.",
+            ordered: true,
+            items: [
+              { label: "m < 1 (Undermodulation / normal)", aliases: ["m < 1", "undermodulation", "normal"] },
+              { label: "m = 1 (100% / full modulation)", aliases: ["m = 1", "100% modulation", "full modulation"] },
+              { label: "m > 1 (Overmodulation / splatter)", aliases: ["m > 1", "overmodulation", "splatter"] }
+            ]
+          }
+        ],
+        calculations: [
+          {
+            q: "On an oscilloscope, an AM wave measures Vmax = 2.6 V and Vmin = 0.29 V. Find the percent modulation (%M).",
+            expected: 79.93,
+            unit: "%",
+            tol: 0.5,
+            steps: "m = (2.6 − 0.29) / (2.6 + 0.29) = 2.31 / 2.89 = 0.7993 → %M = 79.93% (approx. 80%)."
+          },
+          {
+            q: "An unmodulated carrier measures 40 V peak-to-peak. When modulated, the largest p-p reading is 56 V and the smallest is 24 V. Find m.",
+            expected: 0.4,
+            unit: "",
+            tol: 0.01,
+            steps: "Convert p-p to peak: Ec = 20 V, Vmax = 28 V, Vmin = 12 V. m = (28 − 12) / (28 + 12) = 16 / 40 = 0.4."
+          },
+          {
+            q: "An unmodulated carrier is 80 V p-p (Ec = 40 V). When modulated, Vmax reaches 180 V p-p and the envelope crosses zero. Find m.",
+            expected: 1.25,
+            unit: "",
+            tol: 0.02,
+            steps: "Vmax = 180 / 2 = 90 V peak. Since the envelope crosses zero (overmodulation), Em = Vmax − Ec = 90 − 40 = 50 V. m = Em / Ec = 50 / 40 = 1.25 (125%)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "mod6",
+    title: "Module 6: AM Calculations",
+    recap: [
+      "Total AM transmitted power is PT = Pc + PLSB + PUSB = Pc(1 + m²/2); the unmodulated carrier power Pc does not change during modulation.",
+      "Each sideband carries Pcm²/4, and total sideband (information) power is Psbt = Pcm²/2.",
+      "Modulator efficiency η = Psbt / PT = m² / (2 + m²) reaches a maximum of 33.33% at m = 1, where 2/3 of total power is wasted in the carrier.",
+      "Modulated voltage and current scale by √(1 + m²/2): IT = Ic√(1 + m²/2), allowing m to be found from antenna ammeter readings.",
+      "AM is generated via nonlinear devices; High-level modulation (Class C final, broadcast) is far more efficient than Low-level modulation (requires linear Class A/AB/B)."
+    ],
+    sections: [
+      {
+        id: "m6-s1",
+        title: "6.1 Power Distribution, Efficiency & Problem Keywords",
+        learnHtml: `
+          <p>In conventional AM (DSBFC), total transmitted power <code>PT</code> is shared between the carrier and two identical sidebands. Because the carrier carries zero information, modulator efficiency <code>η</code> is the ratio of total sideband power to total transmitted power.</p>
+          <div class="formula-strip"><div class="formula-grid">
+            <div class="formula-row"><span class="formula-name">Unmodulated Carrier Power</span>$P_c = \\frac{E_c^2}{2R}$ (peak) &nbsp;|&nbsp; $P_c = \\frac{E_{\\text{rms}}^2}{R} = I_c^2 R$</div>
+            <div class="formula-row"><span class="formula-name">Each Sideband Power</span>$P_{LSB} = P_{USB} = \\frac{P_c m^2}{4}$</div>
+            <div class="formula-row"><span class="formula-name">Total Sideband Power</span>$P_{sbt} = P_{LSB} + P_{USB} = \\frac{P_c m^2}{2}$</div>
+            <div class="formula-row"><span class="formula-name">Total Transmitted Power</span>$P_T = P_c + P_{LSB} + P_{USB} = P_c\\left(1 + \\frac{m^2}{2}\\right)$</div>
+            <div class="formula-row"><span class="formula-name">Carrier from Total Power</span>$P_c = \\frac{P_T}{1 + m^2/2}$</div>
+            <div class="formula-row"><span class="formula-name">Modulator Efficiency</span>$\\eta = \\frac{P_{sbt}}{P_T}\\times 100\\% = \\frac{m^2}{2 + m^2}\\times 100\\%$</div>
+          </div></div>
+          <p><strong>Problem-Reading Keywords (ECEN202 §6.1):</strong></p>
+          <ul>
+            <li><em>"High frequency"</em> &rarr; Carrier (<code>Pc</code>)</li>
+            <li><em>"Modulated"</em> &rarr; Total power (<code>PT</code>)</li>
+            <li><em>"Audio signal" / "Information"</em> &rarr; Total sideband power (<code>Psbt</code>)</li>
+          </ul>
+        `,
+        explains: [
+          {
+            phrase: "At m = 1, maximum AM efficiency is only 33.3% (2/3 of power is in the carrier)",
+            meaning: "When m = 1, PT = 1.5 Pc, meaning Pc = 1.0 Pc (66.7%) and Psbt = 0.5 Pc (33.3%, or 16.7% per sideband).",
+            matters: "Proves why AM transmitters try to run near 100% modulation on voice peaks and why Module 7 suppresses the carrier.",
+            trap: "Efficiency can NEVER reach 50% in conventional AM without overmodulation (setting m²/(2+m²) = 0.5 gives m = √2 = 1.41 > 1)."
+          },
+          {
+            phrase: "Pc does not change when the carrier is modulated",
+            meaning: "Modulating a carrier adds power in the sidebands (Psbt); the carrier component stays fixed at Pc.",
+            matters: "Prevents students from recalculating Pc when m changes.",
+            trap: "Always use m as a decimal (0.8, not 80) and remember Ec²/(2R) requires PEAK voltage, while E²/R uses RMS."
+          }
+        ],
+        identifications: [
+          { q: "The ratio of total sideband power (Psbt) to total transmitted power (PT), expressed as a percentage.", a: "Modulator efficiency (η)" },
+          { q: "The maximum possible modulator efficiency of a conventional AM (DSBFC) wave without overmodulation.", a: "33.33% (or 1/3, at m = 1)" },
+          { q: "At m = 1, what fraction of total AM power is wasted in the carrier, and what fraction is in each sideband?", a: "2/3 in the carrier; 1/6 in each sideband" },
+          { q: "In AM word problems, what power quantity corresponds to 'audio signal' or 'information' power?", a: "Total sideband power (Psbt)" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 3 power components that sum to Total Transmitted Power (PT) in conventional AM.",
+            ordered: false,
+            items: [
+              { label: "Carrier power (Pc)", aliases: ["pc", "carrier power", "carrier"] },
+              { label: "Lower sideband power (PLSB)", aliases: ["plsb", "lower sideband power", "lsb"] },
+              { label: "Upper sideband power (PUSB)", aliases: ["pusb", "upper sideband power", "usb"] }
+            ]
+          }
+        ],
+        calculations: [
+          {
+            q: "A 250-W carrier is modulated 70%. Find the total transmitted power (PT) in watts.",
+            expected: 311.25,
+            unit: "W",
+            tol: 0.2,
+            steps: "PT = Pc(1 + m²/2) = 250 × (1 + 0.7²/2) = 250 × 1.245 = 311.25 W."
+          },
+          {
+            q: "At 75% modulation, an AM transmitter produces 10 kW total power. How much of this is carrier power (Pc) in kW?",
+            expected: 7.805,
+            unit: "kW",
+            tol: 0.05,
+            steps: "Pc = PT / (1 + m²/2) = 10 / (1 + 0.75²/2) = 10 / 1.28125 = 7.805 kW."
+          },
+          {
+            q: "An AM transmitter has a peak carrier voltage Vc = 10 V across a 10-Ω load with m = 1. Find the total sideband power (Psbt) in watts.",
+            expected: 2.5,
+            unit: "W",
+            tol: 0.05,
+            steps: "Pc = Vc²/(2R) = 100 / 20 = 5 W. Psbt = Pc m² / 2 = 5(1)² / 2 = 2.5 W."
+          }
+        ]
+      },
+      {
+        id: "m6-s2",
+        title: "6.2 Modulated Voltage, Current, PEP & dB Power Increase",
+        learnHtml: `
+          <div class="formula-strip"><div class="formula-grid">
+            <div class="formula-row"><span class="formula-name">Modulated Voltage &amp; Current</span>$E_T = E_c\\sqrt{1 + \\frac{m^2}{2}}$ &nbsp;|&nbsp; $I_T = I_c\\sqrt{1 + \\frac{m^2}{2}}$</div>
+            <div class="formula-row"><span class="formula-name">Modulation from Current</span>$m = \\sqrt{2\\left[\\left(\\frac{I_T}{I_c}\\right)^2 - 1\\right]}$</div>
+            <div class="formula-row"><span class="formula-name">Peak Envelope Power (AM)</span>$PEP = P_c(1 + m)^2$ &nbsp; ($4P_c$ at $m=1$)</div>
+            <div class="formula-row"><span class="formula-name">Power Increase in dB</span>$\\text{dB} = 10\\log_{10}\\left(\\frac{P_T}{P_c}\\right)$ &nbsp; ($1.76\\text{ dB}$ at $m=1$)</div>
+          </div></div>
+          <p><strong>Key distinction:</strong> Power scales by <code>(1 + m²/2)</code>, whereas voltage and current scale by the square root <code>√(1 + m²/2)</code>. Meanwhile, <strong>PEP</strong> (Peak Envelope Power) is the power at the highest instantaneous envelope peak <code>Ec(1 + m)</code>, which reaches <code>4Pc</code> at 100% modulation—meaning the transmitter must handle 4× the carrier power on peaks even though average power is only <code>1.5Pc</code>.</p>
+        `,
+        explains: [
+          {
+            phrase: "PEP = 4Pc at m = 1, while average PT = 1.5Pc (only +1.76 dB)",
+            meaning: "At 100% modulation, the peak voltage doubles (Ec + Em = 2Ec), so instantaneous peak power quadruples (2² = 4Pc), even though average power rises by only 50% (1.76 dB).",
+            matters: "Final amplifier stages must be rated for 4Pc peak power to avoid clipping on modulation peaks.",
+            trap: "Do not confuse average modulated power PT = Pc(1 + m²/2) with Peak Envelope Power PEP = Pc(1 + m)²."
+          }
+        ],
+        identifications: [
+          { q: "The dB increase in average transmitted power when an unmodulated carrier is modulated to 100% (m = 1).", a: "1.76 dB (10 log 1.5)" },
+          { q: "The peak envelope power (PEP) of a conventional AM signal expressed in terms of Pc at 100% modulation.", a: "4Pc" }
+        ],
+        enumerations: [],
+        calculations: [
+          {
+            q: "The antenna current of an AM transmitter is 8 A unmodulated and rises to 8.93 A when modulated by a single sine wave. Find the percent modulation (%M).",
+            expected: 70.1,
+            unit: "%",
+            tol: 0.5,
+            steps: "m = √[2 × ((8.93/8)² − 1)] = √[2 × (1.2460 − 1)] = √0.492 = 0.701 → 70.1%."
+          },
+          {
+            q: "A 100-W carrier is modulated 80%. Find the Peak Envelope Power (PEP) in watts.",
+            expected: 324,
+            unit: "W",
+            tol: 0.5,
+            steps: "PEP = Pc(1 + m)² = 100 × (1 + 0.8)² = 100 × 3.24 = 324 W."
+          }
+        ]
+      },
+      {
+        id: "m6-s3",
+        title: "6.3 Circuits for AM Generation: High-Level vs. Low-Level Modulation",
+        learnHtml: `
+          <p><strong>Simple Transistor Modulator:</strong> Operates with no DC bias, relying on positive peaks of <code>ec</code> and <code>em</code> to bias it into the first nonlinear region. Signal levels must stay low, intelligence power must be ≤ <code>Pc/2</code> for 100% modulation, and a tuned resonant circuit selects <code>fc ± fm</code> and <code>fc</code>.</p>
+          ${SVGS.highLowLevel}
+          <table class="data-table">
+            <thead><tr><th>Feature</th><th>High-Level Modulation</th><th>Low-Level Modulation</th></tr></thead>
+            <tbody>
+              <tr><td>Where modulation occurs</td><td>Last stage before antenna (high power)</td><td>Stage prior to final (low power)</td></tr>
+              <tr><td>Amplifier class used</td><td>Class C (highly efficient)</td><td>Linear amplifiers (Class A, AB, or B)</td></tr>
+              <tr><td>Efficiency</td><td>Very high efficiency</td><td>Lower efficiency</td></tr>
+              <tr><td>Design complexity</td><td>Complex (requires large audio power)</td><td>Easy (low power audio needed)</td></tr>
+              <tr><td>Applications</td><td>High-power broadcast transmitters (kW)</td><td>Walkie-talkies, pagers, intercoms, TV IF</td></tr>
+            </tbody>
+          </table>
+        `,
+        explains: [
+          {
+            phrase: "Why Low-Level Modulation cannot use Class C amplifiers after the modulator",
+            meaning: "Once the AM envelope is formed, any nonlinear Class C amplifier would clip and distort the amplitude variations. Linear (Class A, AB, or B) amplifiers are mandatory after modulation.",
+            matters: "Explains the fundamental efficiency trade-off between high-level broadcast transmitters and low-power portable transmitters.",
+            trap: "Class C is used BEFORE/AT high-level modulation (amplifying the constant-amplitude carrier), never AFTER low-level modulation."
+          }
+        ],
+        identifications: [
+          { q: "An AM scheme where intelligence is superimposed on the carrier at the last possible stage before the antenna, allowing efficient Class C amplification.", a: "High-level modulation" },
+          { q: "An AM scheme where modulation occurs before the final stage, requiring linear (Class A, AB, or B) RF amplifiers afterward.", a: "Low-level modulation" },
+          { q: "In a simple unbiased transistor modulator, what is the maximum required intelligence power relative to carrier power for 100% modulation?", a: "One-half the carrier power (Pc / 2)" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 3 linear amplifier classes used after low-level modulation.",
+            ordered: false,
+            items: [
+              { label: "Class A", aliases: ["a"] },
+              { label: "Class AB", aliases: ["ab"] },
+              { label: "Class B", aliases: ["b"] }
+            ]
+          },
+          {
+            q: "Enumerate 4 applications of low-level modulation listed in the modules.",
+            ordered: false,
+            items: [
+              { label: "Wireless intercoms", aliases: ["intercoms"] },
+              { label: "Remote control units", aliases: ["remote controls", "remote control"] },
+              { label: "Pagers", aliases: ["pager"] },
+              { label: "Short-range walkie-talkies", aliases: ["walkie-talkies", "walkie talkies"] }
+            ]
+          }
+        ],
+        calculations: []
+      }
+    ]
+  },
+  {
+    id: "mod7",
+    title: "Module 7: Forms of AM Transmission",
+    recap: [
+      "Three facts drive suppressed-carrier AM: (1) only sidebands carry information, (2) 2/3 of AM power at m=1 is wasted in the carrier, and (3) LSB and USB carry identical information.",
+      "DSBSC removes the carrier (PT = Pcm²/2, BW = 2fm); SSB removes both the carrier and one sideband (PSSB = Pcm²/4, BW = fm), giving a 4:1 power advantage and 83.33% power saving at m=1.",
+      "SSB's main drawback is receiver complexity: the missing carrier must be reinserted at exact frequency and phase (or a low-level pilot carrier / SSBRC is sent).",
+      "Vestigial Sideband (VSB / C3F) sends one full sideband, carrier, and a vestige of the other sideband (BW ≈ 1.25fm) for TV video.",
+      "SSB is generated using a balanced modulator (e.g., lattice ring) followed by the Filter method, Phase-shift method, or Weaver method."
+    ],
+    sections: [
+      {
+        id: "m7-s1",
+        title: "7.1 Facts About AM & Double Sideband Suppressed Carrier (DSBSC)",
+        learnHtml: `
+          <p><strong>Three Fundamental Facts About Conventional AM:</strong></p>
+          <ol>
+            <li>Information is present <strong>only in the sidebands</strong> (the carrier carries no information).</li>
+            <li>During 100% modulation, <strong>2/3 of total power</strong> is wasted in the carrier.</li>
+            <li>The <strong>LSB is identical to the USB</strong> (one sideband is redundant).</li>
+          </ol>
+          <p><strong>DSBSC (Double-Sideband Suppressed Carrier):</strong> Suppresses the carrier completely, leaving both sidebands. <code>PT = PLSB + PUSB = Pcm²/2</code>, <code>BW = 2fm</code>. Although it saves carrier power (66.7% saving at m = 1), DSB is not widely used because its time-domain envelope is not a replica of the modulating signal (carrier phase flips 180° at every zero crossing), making receiver demodulation difficult.</p>
+          ${SVGS.amFormsSpectra}
+        `,
+        explains: [
+          {
+            phrase: "Why DSBSC is not widely used despite saving 66.7% power at m = 1",
+            meaning: "Without a carrier, a simple diode envelope detector cannot track the modulating signal because the carrier flips 180° in phase whenever the modulating wave crosses zero.",
+            matters: "Motivates why SSB (which also cuts bandwidth in half) or pilot-carrier systems are preferred over plain DSBSC.",
+            trap: "DSBSC saves power, NOT bandwidth—its bandwidth is still 2fm."
+          }
+        ],
+        identifications: [
+          { q: "A form of AM where the carrier is completely suppressed and both upper and lower sidebands are transmitted.", a: "Double Sideband Suppressed Carrier (DSBSC / DSB)" },
+          { q: "By how many degrees does the DSBSC carrier phase flip each time the modulating signal crosses zero?", a: "180 degrees (180°)" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 3 key facts about conventional AM that motivate DSBSC and SSB.",
+            ordered: false,
+            items: [
+              { label: "Information is present only in the sidebands", aliases: ["information in sidebands", "only sidebands carry information"] },
+              { label: "At 100% modulation, 2/3 of total power is wasted in the carrier", aliases: ["2/3 power wasted in carrier", "carrier wastes 2/3 power"] },
+              { label: "The LSB is identical to the USB", aliases: ["lsb identical to usb", "sidebands are identical", "redundant sideband"] }
+            ]
+          }
+        ],
+        calculations: [
+          {
+            q: "Find the percent power saving (%PS) of DSBSC compared with conventional AM at 100% modulation (m = 1).",
+            expected: 66.67,
+            unit: "%",
+            tol: 0.5,
+            steps: "AM PT = 1.5 Pc; DSBSC PT = 0.5 Pc. %PS = (1.5 − 0.5) / 1.5 × 100 = 66.67%."
+          }
+        ]
+      },
+      {
+        id: "m7-s2",
+        title: "7.2 Single Sideband (SSB): Pros, Cons, Power Saving & PEP",
+        learnHtml: `
+          <p><strong>SSB (SSBSC):</strong> Carrier is suppressed 100% and one sideband is removed. <code>PSSB = Pcm²/4</code>, <code>BW = fm</code>.</p>
+          <p><strong>4 Advantages of SSB:</strong> (1) <strong>Less bandwidth</strong> (1/2 of AM/DSB), (2) <strong>Power saving</strong> (83.33% saved at m = 1; <strong>4:1 power advantage</strong> over AM, i.e., <code>Pc = 4 PSSB</code>), (3) <strong>Less noise</strong> (narrower BW reduces thermal noise <code>Pn = kTB</code>), (4) <strong>Less selective fading</strong> (in AM, carrier and sidebands at different frequencies suffer different ionospheric delays below 50 MHz and can cancel; SSB sends only one sideband).</p>
+          <p><strong>Disadvantages of SSB:</strong> More <strong>complex</strong> and <strong>expensive</strong> because the missing carrier must be regenerated and reinserted at the receiver with exact frequency and phase (off by 100 Hz makes voice sound like "Donald Duck," adjusted with a clarifier knob). Sometimes a low-level <strong>pilot carrier</strong> is transmitted to simplify reinsertion.</p>
+          <div class="formula-strip"><div class="formula-grid">
+            <div class="formula-row"><span class="formula-name">Power Saving</span>$\\%PS = \\frac{\\text{Power saved}}{\\text{Total power without suppression}} \\times 100\\%$</div>
+            <div class="formula-row"><span class="formula-name">SSB 4:1 Advantage ($m=1$)</span>$P_c = 4\\,P_{SSB}$ &nbsp; ($83.33\\%$ saved)</div>
+            <div class="formula-row"><span class="formula-name">Peak Envelope Power (SSB)</span>$PEP = V_{\\text{rms}} I_{\\text{rms}} = \\frac{V_{\\text{rms}}^2}{R} = V_{dc} I_{\\max}$</div>
+            <div class="formula-row"><span class="formula-name">Voice SSB Average Power</span>$P_{\\text{avg}} \\approx \\frac{PEP}{3} \\text{ to } \\frac{PEP}{4}$</div>
+          </div></div>
+        `,
+        explains: [
+          {
+            phrase: "SSB has a 4:1 power advantage over conventional AM (Pc = 4 PSSB)",
+            meaning: "At m = 1, a single sideband in AM has power Pc/4. An SSB transmitter putting 10 W into one sideband delivers the same useful intelligence power as a 40-W AM carrier.",
+            matters: "Explains why SSB transmitters can be smaller, lighter, and reach farther on battery power.",
+            trap: "PEP uses RMS values of the carrier amplitude at highest modulation: convert Vp-p → Vp (÷2) → Vrms (×0.7071) before squaring."
+          },
+          {
+            phrase: "Selective fading affects AM but not SSB",
+            meaning: "Fading is the alternate increase and decrease of received signal strength. Below 50 MHz, the ionosphere shifts the phases of fc, fc−fm, and fc+fm differently so they cancel in AM.",
+            matters: "Makes SSB far more reliable for long-distance HF maritime, aeronautical, and military links.",
+            trap: "Selective fading is caused by multi-frequency phase differences in the ionosphere—having only one sideband eliminates it."
+          }
+        ],
+        identifications: [
+          { q: "The power advantage ratio of an SSB system over a conventional AM system at 100% modulation.", a: "4:1 (Pc = 4 PSSB)" },
+          { q: "The low-level carrier sometimes transmitted with SSB or DSB so the receiver can amplify and reinsert it for demodulation.", a: "Pilot carrier" },
+          { q: "The phenomenon where a received radio signal alternately increases and decreases in strength due to ionospheric propagation.", a: "Fading (or selective fading when components cancel)" },
+          { q: "The power rating of an SSB transmitter defined as the average power during the highest peak of the modulation envelope.", a: "Peak Envelope Power (PEP)" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 4 advantages of SSB over conventional AM.",
+            ordered: false,
+            items: [
+              { label: "Less bandwidth (half of AM/DSB)", aliases: ["less bandwidth", "occupies less bandwidth", "narrower bandwidth"] },
+              { label: "Power saving", aliases: ["power saving", "saves power"] },
+              { label: "Less noise in the signal", aliases: ["less noise"] },
+              { label: "Less subject to selective fading", aliases: ["less selective fading", "less fading", "less subject to fading"] }
+            ]
+          },
+          {
+            q: "Enumerate the 2 main disadvantages of SSB.",
+            ordered: false,
+            items: [
+              { label: "More complex (harder to demodulate)", aliases: ["more complex", "complex", "harder to demodulate"] },
+              { label: "More expensive", aliases: ["more expensive", "expensive"] }
+            ]
+          }
+        ],
+        calculations: [
+          {
+            q: "Calculate the percentage of power saved (%PS) when the carrier and one sideband are suppressed in an AM wave at 100% modulation.",
+            expected: 83.33,
+            unit: "%",
+            tol: 0.2,
+            steps: "AM PT = 1.5 Pc; SSB = 0.25 Pc. Saved = 1.25 Pc. %PS = (1.25 / 1.5) × 100 = 83.33%."
+          },
+          {
+            q: "An SSB transmitter produces 178 V peak-to-peak across a 75-Ω antenna load. Calculate the Peak Envelope Power (PEP) in watts.",
+            expected: 52.8,
+            unit: "W",
+            tol: 0.5,
+            steps: "Vp = 178 / 2 = 89 V. Vrms = 0.7071 × 89 = 62.93 V. PEP = Vrms² / R = 62.93² / 75 = 52.8 W."
+          }
+        ]
+      },
+      {
+        id: "m7-s3",
+        title: "7.3 Types of AM Transmission, VSB & ITU Emission Designators",
+        learnHtml: `
+          <p><strong>Vestigial Sideband (VSB):</strong> Transmits one full sideband, the carrier, and a small part (<em>vestige</em>) of the other sideband (<code>BW ≈ 1.25 fm</code>). Used for <strong>analog TV video</strong> (4.2 MHz video in a 6-MHz channel). <em>Advantages:</em> highly efficient, reduced BW, easy filter design, good low-frequency transmission, good phase characteristics. <em>Disadvantages:</em> larger BW than SSB, complex demodulation.</p>
+          <p><strong>ITU Radio Emission Designators:</strong> <strong>1st letter</strong> = Type of modulation, <strong>2nd number</strong> = Nature of modulating signal, <strong>3rd letter</strong> = Type of information.</p>
+          <table class="data-table">
+            <thead><tr><th>1st Letter (Modulation)</th><th>2nd Number (Signal)</th><th>3rd Letter (Information)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A</strong> DSB full carrier (AM)<br><strong>B</strong> Independent sidebands<br><strong>C</strong> Vestigial sideband<br><strong>D</strong> AM &amp; FM combined<br><strong>F</strong> Frequency modulation<br><strong>G</strong> Phase modulation<br><strong>H</strong> SSB full carrier<br><strong>J</strong> SSB suppressed carrier<br><strong>R</strong> SSB reduced/variable carrier<br><strong>K, L, M</strong> PAM, PWM, PPM<br><strong>N</strong> Unmodulated carrier</td><td><strong>0</strong> No modulating signal<br><strong>1</strong> One digital channel, no subcarrier<br><strong>2</strong> One digital channel with subcarrier<br><strong>3</strong> One analog channel<br><strong>7</strong> &gt;1 digital channel<br><strong>8</strong> &gt;1 analog channel<br><strong>9</strong> Analog + digital<br><strong>X</strong> Other</td><td><strong>A</strong> Telegraphy, aural<br><strong>B</strong> Telegraphy, automatic<br><strong>C</strong> Facsimile<br><strong>D</strong> Data, telemetry, command<br><strong>E</strong> Telephony (voice/sound)<br><strong>F</strong> Video (television)<br><strong>W</strong> Any combination<br><strong>X</strong> None</td></tr>
+            </tbody>
+          </table>
+          <table class="data-table">
+            <thead><tr><th>Designator</th><th>Old Code</th><th>Form of AM</th><th>Power Formula (PT)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A3E</strong></td><td>A3</td><td>Double Sideband Full Carrier (broadcast, aero)</td><td><code>Pc(1 + m²/2)</code></td></tr>
+              <tr><td><strong>R3E</strong></td><td>A3A</td><td>SSB Reduced Carrier (pilot; military HF)</td><td><code>(%Pc) + Pcm²/4</code></td></tr>
+              <tr><td><strong>H3E</strong></td><td>A3H</td><td>SSB Full Carrier (SSBFC)</td><td><code>Pc + Pcm²/4</code></td></tr>
+              <tr><td><strong>J3E</strong></td><td>A3J</td><td>SSB Suppressed Carrier (marine, aero, amateur)</td><td><code>Pcm²/4</code></td></tr>
+              <tr><td><strong>B8E</strong></td><td>—</td><td>Independent / Twin Sideband (2 different channels)</td><td>Varies</td></tr>
+              <tr><td><strong>C3F</strong></td><td>A3C</td><td>Vestigial Sideband (TV video)</td><td><code>Pc + Pcm²/4 + %(Pcm²/4)</code></td></tr>
+            </tbody>
+          </table>
+        `,
+        explains: [
+          {
+            phrase: "Why TV video uses VSB (C3F) instead of pure SSB",
+            meaning: "Video contains very low-frequency components near DC (0 Hz) that a sharp SSB filter would cut off or phase-distort; keeping a vestige of the other sideband preserves them with an easy filter.",
+            matters: "Explains the classic engineering compromise between DSB bandwidth and SSB filter complexity.",
+            trap: "Notice C3F ends in F (video/television), whereas A3E/R3E/H3E/J3E/B8E end in E (telephony/voice)."
+          }
+        ],
+        identifications: [
+          { q: "ITU emission designator for conventional Double Sideband Full Carrier AM telephony.", a: "A3E (older: A3)" },
+          { q: "ITU emission designator for Single Sideband Suppressed Carrier telephony.", a: "J3E (older: A3J)" },
+          { q: "ITU emission designator for Single Sideband Reduced Carrier (pilot carrier / compatible sideband).", a: "R3E (older: A3A)" },
+          { q: "ITU emission designator for Single Sideband Full Carrier.", a: "H3E (older: A3H)" },
+          { q: "ITU emission designator for Vestigial Sideband television video.", a: "C3F (older: A3C)" },
+          { q: "ITU emission designator for Independent (Twin) Sideband telephony.", a: "B8E" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 3 parts of an ITU Radio Emission Designator in order.",
+            ordered: true,
+            items: [
+              { label: "1st letter: Type of modulation", aliases: ["type of modulation", "modulation"] },
+              { label: "2nd number: Nature of the modulating signal", aliases: ["nature of modulating signal", "modulating signal", "signal type"] },
+              { label: "3rd letter: Type of information", aliases: ["type of information", "information"] }
+            ]
+          },
+          {
+            q: "Enumerate the 5 advantages of Vestigial Sideband (VSB) modulation.",
+            ordered: false,
+            items: [
+              { label: "Highly efficient", aliases: ["efficient", "high efficiency"] },
+              { label: "Reduction in bandwidth", aliases: ["reduced bandwidth", "less bandwidth"] },
+              { label: "Easy filter design (high accuracy not needed)", aliases: ["easy filter design", "simple filter"] },
+              { label: "Low-frequency components transmitted without difficulty", aliases: ["low frequency components", "transmits low frequencies"] },
+              { label: "Good phase characteristics", aliases: ["good phase"] }
+            ]
+          }
+        ],
+        calculations: [
+          {
+            q: "A 400-W carrier is modulated at m = 0.75. Calculate the total power for J3E (SSBSC) in watts.",
+            expected: 56.25,
+            unit: "W",
+            tol: 0.1,
+            steps: "J3E PT = Pcm² / 4 = 400 × (0.75)² / 4 = 56.25 W."
+          },
+          {
+            q: "Using the same 400-W carrier at m = 0.75, calculate the total power for R3E with a reduced carrier of 10% of Pc.",
+            expected: 96.25,
+            unit: "W",
+            tol: 0.1,
+            steps: "PT = 0.10(400) + 56.25 = 40 + 56.25 = 96.25 W."
+          },
+          {
+            q: "A C3F signal has Pc = 400 W, m = 1, and a vestige equal to 20% of the other sideband. Find the total power in watts.",
+            expected: 520,
+            unit: "W",
+            tol: 0.5,
+            steps: "One sideband = 400(1)²/4 = 100 W. PT = 400 + 100 + 0.20(100) = 520 W."
+          }
+        ]
+      },
+      {
+        id: "m7-s4",
+        title: "7.4 Generating DSB & SSB (Balanced Modulator, Filter, Phase-Shift, Weaver)",
+        learnHtml: `
+          <p>Generating SSB requires two steps: (1) <strong>carrier suppression</strong> and (2) <strong>removing one sideband</strong>. A <strong>balanced modulator</strong> produces DSBSC (sidebands only, carrier suppressed).</p>
+          <ul>
+            <li><strong>Lattice (Ring) Balanced Modulator:</strong> Uses an input transformer, 4 matched diodes (D1–D4) in a ring, and an output transformer. The large carrier switches diode pairs on/off, flipping the message polarity at the carrier rate. Equal/opposite carrier currents in the center-tapped transformer halves cancel the carrier (and message) at the output.</li>
+          </ul>
+          ${SVGS.ssbMethods}
+          <ul>
+            <li><strong>Filter Method:</strong> Generates DSBSC via a balanced modulator, passes one sideband through a sharp sideband suppression filter (at a fixed low IF), then uses a balanced mixer + linear amplifiers to shift up to RF.</li>
+            <li><strong>Phase-Shift Method:</strong> Splits audio through +45° and −45° shifters (90° relative) and RF through 0° and 90° into two balanced modulators; an adder cancels one sideband. <em>Pro:</em> no sharp crystal filter. <em>Con:</em> hard to maintain exact 90° across 300–3400 Hz audio.</li>
+            <li><strong>Weaver Method:</strong> Uses two quadrature paths, two mixing stages (LO1 at mid-audio band, LO2 at final RF), and cheap low-pass filters. <em>Pro:</em> no sharp filter and no wideband audio 90° shifter. <em>Con:</em> requires well-matched gain/phase and more blocks (4 mixers, 2 LPFs, 2 LOs, 2 shifters).</li>
+          </ul>
+        `,
+        explains: [
+          {
+            phrase: "Why the Lattice (Ring) Balanced Modulator requires matched diodes and symmetric transformer halves",
+            meaning: "Carrier cancellation depends on equal and opposite currents flowing through the two halves of the center-tapped windings.",
+            matters: "Any mismatch in diode forward drop or transformer winding turns lets carrier leak into the output.",
+            trap: "The carrier is applied to the center taps—it is NOT the signal being switched; it acts as the high-level switch controlling the diodes."
+          }
+        ],
+        identifications: [
+          { q: "A circuit that adds intelligence to a carrier so that only the sidebands are produced and the carrier is eliminated.", a: "Balanced modulator" },
+          { q: "A DSBSC generator using four diodes in a ring between two center-tapped transformers.", a: "Lattice (or ring) balanced modulator" },
+          { q: "The SSB generation method that uses a sharp crystal/ceramic filter after a balanced modulator, followed by a balanced mixer.", a: "Filter method" },
+          { q: "The SSB generation method that uses +45°/−45° audio phase shifters and a 90° RF shifter to cancel one sideband in an adder.", a: "Phase-shift method" },
+          { q: "The SSB generation method that uses two quadrature paths, two oscillators (audio mid-band LO1 and RF LO2), and low-pass filters—avoiding both sharp filters and wideband audio phase shifters.", a: "Weaver method" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 2 requirements to generate a single-sideband (SSB) transmission.",
+            ordered: false,
+            items: [
+              { label: "Carrier elimination or suppression", aliases: ["carrier suppression", "carrier elimination", "suppress carrier"] },
+              { label: "Filtering/removing one of the two sidebands", aliases: ["remove one sideband", "filter one sideband", "sideband removal"] }
+            ]
+          },
+          {
+            q: "Enumerate the 3 methods of SSB generation covered in Module 7.",
+            ordered: false,
+            items: [
+              { label: "Filter method", aliases: ["filter"] },
+              { label: "Phase-shift method", aliases: ["phase shift", "phase-shift"] },
+              { label: "Weaver method", aliases: ["weaver"] }
+            ]
+          }
+        ],
+        calculations: []
+      }
+    ]
+  },
+  {
+    id: "mod8",
+    title: "Module 8: Simultaneous AM",
+    recap: [
+      "Real signals like speech/music contain multiple tones at once; each tone produces its own pair of side frequencies (fc ± fmi) around the unchanged carrier.",
+      "Total modulation index is the root-sum-of-squares mT = √(m1² + m2² + ... + mn²), NOT the direct sum, because different-frequency sidebands add by power.",
+      "To avoid overmodulation, mT must stay ≤ 1 (for n equal tones, mT = m√n ≤ 1). Total power is PT = Pc(1 + mT²/2) and IT = Ic√(1 + mT²/2).",
+      "Multi-tone AM bandwidth depends only on the highest modulating frequency: BW = 2fm(max) (9 kHz PH spacing; 10 kHz US FCC).",
+      "The trapezoidal oscilloscope pattern checks modulation depth m = (A − B)/(A + B), linearity (straight vs. curved edges), and overmodulation (tail beyond the vertex)."
+    ],
+    sections: [
+      {
+        id: "m8-s1",
+        title: "8.1 Multi-Tone Modulation, Total Index, Power & Current",
+        learnHtml: `
+          <p>When a carrier is simultaneously modulated by <em>n</em> sine waves, each tone produces its own pair of side frequencies of amplitude <code>miEc/2</code>. Because tones at different frequencies add by <strong>power</strong> (not voltage), the total modulating voltage and total modulation index combine as root-sum-of-squares:</p>
+          <div class="formula-strip"><div class="formula-grid">
+            <div class="formula-row"><span class="formula-name">Total Modulating Voltage</span>$V_T = \\sqrt{V_1^2 + V_2^2 + \\dots + V_n^2}$</div>
+            <div class="formula-row"><span class="formula-name">Total Modulation Index</span>$m_T = \\sqrt{m_1^2 + m_2^2 + \\dots + m_n^2} \\le 1$</div>
+            <div class="formula-row"><span class="formula-name">Equal Tones &amp; Missing Tone</span>$m_T = m\\sqrt{n}$ &nbsp;|&nbsp; $m_2 = \\sqrt{m_T^2 - m_1^2}$</div>
+            <div class="formula-row"><span class="formula-name">Total Sideband &amp; Transmitted Power</span>$P_{sbT} = \\frac{P_c m_T^2}{2}$, &nbsp; $P_T = P_c\\left(1 + \\frac{m_T^2}{2}\\right)$</div>
+            <div class="formula-row"><span class="formula-name">Total Antenna Current</span>$I_T = I_c\\sqrt{1 + \\frac{m_T^2}{2}}$, &nbsp; $m_T = \\sqrt{2\\left[\\left(\\frac{I_T}{I_c}\\right)^2 - 1\\right]}$</div>
+          </div></div>
+        `,
+        explains: [
+          {
+            phrase: "Why mT = √(m1² + m2² + ...), NOT m1 + m2 + ...",
+            meaning: "Individual sidebands at different frequencies are orthogonal in power—their powers add linearly (PsbT = Psb1 + Psb2), so the modulation indices add in quadrature.",
+            matters: "Allows two tones of m1 = 0.6 and m2 = 0.8 to combine to mT = √(0.36 + 0.64) = 1.0 without overmodulating.",
+            trap: "Never add m1 + m2 directly! Also remember: if given IT1 at m1 and IT2 with a second tone, first solve for unmodulated Ic, then find mT, then m2 = √(mT² − m1²)."
+          }
+        ],
+        identifications: [
+          { q: "The condition that the total modulation index mT must satisfy to prevent overmodulation in multi-tone AM.", a: "mT ≤ 1" },
+          { q: "For n equal-amplitude modulating tones each with index m, the simplified formula for total modulation index mT.", a: "mT = m√n" }
+        ],
+        enumerations: [],
+        calculations: [
+          {
+            q: "A 500-W carrier is modulated simultaneously by tones giving m1 = 0.4 and m2 = 0.3. Find the total transmitted power (PT) in watts.",
+            expected: 562.5,
+            unit: "W",
+            tol: 0.5,
+            steps: "mT = √(0.4² + 0.3²) = √0.25 = 0.5. PT = 500 × (1 + 0.5²/2) = 500 × 1.125 = 562.5 W."
+          },
+          {
+            q: "Three equal-amplitude tones are transmitted simultaneously. What is the largest individual modulation index (m) allowed without overmodulating?",
+            expected: 0.577,
+            unit: "",
+            tol: 0.01,
+            steps: "mT = m√3 ≤ 1 → m ≤ 1 / √3 = 0.577 (57.7%)."
+          },
+          {
+            q: "The antenna current of an AM transmitter modulated 40% by one tone is 11 A, and rises to 12 A when a second tone is added. Find m2 of the second wave.",
+            expected: 0.64,
+            unit: "",
+            tol: 0.02,
+            steps: "Ic = 11 / √(1 + 0.4²/2) = 10.585 A. mT = √[2((12/10.585)² − 1)] = 0.755. m2 = √(0.755² − 0.4²) = 0.64."
+          }
+        ]
+      },
+      {
+        id: "m8-s2",
+        title: "8.2 Bandwidth of Multi-Tone AM & Broadcast Standards",
+        learnHtml: `
+          <p>For any multi-tone AM signal, the bandwidth depends <strong>only on the highest modulating frequency</strong>, regardless of how many tones are present: <code>BW = 2 × fm(highest)</code>.</p>
+          <p><strong>AM Broadcast Standard:</strong> The AM broadcast band runs from 535 to 1605 kHz, with <strong>9 kHz</strong> channel spacing in the Philippines (limiting audio to 4.5 kHz) and <strong>10 kHz</strong> in the US FCC.</p>
+        `,
+        explains: [
+          {
+            phrase: "Adding more tones inside fm(max) does NOT increase AM bandwidth",
+            meaning: "Tones at 1 kHz and 2 kHz sit inside the ±3 kHz span already created by a 3-kHz tone.",
+            matters: "Channel capacity calculations (Number of stations = Total Band / BW_station) depend only on fm(max).",
+            trap: "Don't sum the frequencies of all tones; pick ONLY the highest modulating frequency and multiply by 2."
+          }
+        ],
+        identifications: [
+          { q: "In multi-tone AM, which modulating frequency determines the total transmitted bandwidth?", a: "The highest modulating frequency, fm(max) (BW = 2fm(max))" }
+        ],
+        enumerations: [],
+        calculations: [
+          {
+            q: "Tones of 1 kHz, 2 kHz, and 3 kHz modulate a 1.5-MHz carrier simultaneously. What is the bandwidth in kHz?",
+            expected: 6,
+            unit: "kHz",
+            tol: 0.05,
+            steps: "BW = 2 × fm(max) = 2 × 3 kHz = 6 kHz. (Carrier frequency does not affect BW.)"
+          },
+          {
+            q: "How many AM broadcast stations can fit in a 100-kHz bandwidth if the highest modulating frequency is 5 kHz?",
+            expected: 10,
+            unit: "stations",
+            tol: 0.1,
+            steps: "Each station needs BW = 2 × 5 kHz = 10 kHz. Number of stations = 100 kHz / 10 kHz = 10 stations."
+          }
+        ]
+      },
+      {
+        id: "m8-s3",
+        title: "8.3 The Trapezoidal Pattern",
+        learnHtml: `
+          <p>The <strong>trapezoidal pattern</strong> is displayed on an oscilloscope by applying the <strong>modulated wave to the vertical plates</strong> and the <strong>modulating signal to the horizontal plates</strong> (lecture setup: 455-kHz carrier modulated by 1-kHz sinusoid).</p>
+          ${SVGS.trapezoid}
+          <div class="formula-strip"><div class="formula-grid">
+            <div class="formula-row"><span class="formula-name">Trapezoidal Modulation Index ($A$ = larger vertical, $B$ = smaller vertical)</span>$m = \\frac{A - B}{A + B}$</div>
+          </div></div>
+          <ul>
+            <li><strong>Straight edges:</strong> Linear modulation (no distortion).</li>
+            <li><strong>Curved edges:</strong> Nonlinear distortion in the modulator.</li>
+            <li><strong>B = 0 (triangle):</strong> 100% modulation (m = 1).</li>
+            <li><strong>Tail extending past the vertex:</strong> Overmodulation (m &gt; 1), causing cutoff and <strong>splatter</strong>.</li>
+          </ul>
+        `,
+        explains: [
+          {
+            phrase: "How a trapezoidal pattern diagnoses both modulation depth and amplifier linearity at a glance",
+            meaning: "The ratio of vertical heights gives m, while the straightness of the slanted sides directly checks if the output envelope is proportional to the input modulating voltage.",
+            matters: "Provides a fast benchtop test for transmitter tuning without needing a spectrum analyzer.",
+            trap: "Vertical = modulated AM wave; Horizontal = modulating signal. Swapping them does not produce a trapezoid."
+          }
+        ],
+        identifications: [
+          { q: "To display a trapezoidal pattern on an oscilloscope, which signal goes to the vertical plates and which goes to the horizontal plates?", a: "Vertical: modulated AM wave; Horizontal: modulating signal" },
+          { q: "In a trapezoidal pattern, what does a triangle (B = 0) indicate?", a: "100% modulation (m = 1)" },
+          { q: "In a trapezoidal pattern, what do curved sides indicate?", a: "Nonlinear distortion in the modulator" },
+          { q: "In a trapezoidal pattern, what does a 'tail' extending beyond the triangle's point indicate?", a: "Overmodulation (m > 1), causing splatter" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 2 things a trapezoidal pattern is used to check in an AM transmitter.",
+            ordered: false,
+            items: [
+              { label: "Nonlinearities / nonlinear distortion", aliases: ["nonlinearities", "linearity", "nonlinear distortion", "distortion"] },
+              { label: "Modulation depth / whether m > 1 (overmodulation)", aliases: ["modulation index", "overmodulation", "modulation depth", "m > 1"] }
+            ]
+          }
+        ],
+        calculations: [
+          {
+            q: "A trapezoidal oscilloscope pattern has A = 9 divisions and B = 3 divisions. Find the percent modulation (%M).",
+            expected: 50,
+            unit: "%",
+            tol: 0.2,
+            steps: "m = (9 − 3) / (9 + 3) = 6 / 12 = 0.5 → %M = 50%."
+          }
+        ]
+      }
+    ]
+  }
+];
+
+// ============================================================================
+// UTILITY FUNCTIONS (FUZZY MATCHING, SHUFFLE, THEME, RENDERING)
+// ============================================================================
+function normalizeText(s) {
+  return (s || "")
+    .toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function levenshtein(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+  }
+  return dp[m][n];
+}
+
+function matchesItem(userRaw, item) {
+  const u = normalizeText(userRaw);
+  if (!u) return false;
+  const candidates = [item.label, ...(item.aliases || [])].map(normalizeText);
+  for (const c of candidates) {
+    if (u === c) return true;
+    if (c.length >= 5 && u.includes(c)) return true;
+    if (u.length >= 5 && c.includes(u)) return true;
+    const maxDist = c.length <= 5 ? 1 : 2;
+    if (levenshtein(u, c) <= maxDist) return true;
+  }
+  return false;
+}
+
+function shuffleNodes(container) {
+  const items = Array.from(container.children);
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    container.appendChild(items[j]);
+  }
+}
+
+function buildSourceRefHtml(modId) {
+  return `
+    <details class="source-ref" data-mod="${modId}">
+      <summary>Optional source reference (ECEN202_Modules1-8-2.pdf &amp; Supplementary Reviewer.pdf)</summary>
+      <div class="source-links">
+        <a href="https://drive.google.com/file/d/1j3r_q9_1I3I5DTVswpSiGOa1iPJbknFW/view?usp=drive_web" target="_blank" rel="noopener">Open original: ECEN202_Modules1-8-2.pdf</a>
+        <a href="https://drive.google.com/file/d/13_hFjXT203i6idnHPQZJhiGfOwriniYg/view?usp=drive_web" target="_blank" rel="noopener">Open original: Supplementary Reviewer.pdf</a>
+      </div>
+      <div class="iframe-grid">
+        <div class="iframe-wrap">
+          <div class="iframe-caption">ECEN202_Modules1-8-2.pdf (Modules 5–8 start on page 55)</div>
+          <iframe data-src="https://drive.google.com/file/d/1j3r_q9_1I3I5DTVswpSiGOa1iPJbknFW/preview" title="ECEN202 Modules 1-8"></iframe>
+        </div>
+        <div class="iframe-wrap">
+          <div class="iframe-caption">Supplementary Reviewer.pdf (Modules 5–8 start on page 21)</div>
+          <iframe data-src="https://drive.google.com/file/d/13_hFjXT203i6idnHPQZJhiGfOwriniYg/preview" title="Supplementary Reviewer"></iframe>
+        </div>
+      </div>
+    </details>
+  `;
+}
+
+const TRUE_FALSE_BANK = [
+  { sec: "m5-s1", q: "In Amplitude Modulation (AM), the frequency and phase of the carrier are varied while its amplitude stays constant.", ans: false, why: "False. AM varies the carrier's amplitude (Ec); FM and PM vary frequency and phase." },
+  { sec: "m5-s1", q: "FM and PM together are classified as angular modulation because both vary the angle (2πfct + θ) of the carrier.", ans: true, why: "True. Both frequency and phase modulation alter the phase angle of the sine-wave carrier." },
+  { sec: "m5-s1", q: "An AM envelope detector is typically built from a diode and an RC filter.", ans: true, why: "True. The diode rectifies the AM wave and the RC filter tracks the envelope." },
+  { sec: "m5-s2", q: "A Marconi antenna is a vertical, grounded quarter-wave (λ/4) antenna used primarily below 2 MHz.", ans: true, why: "True. The ground acts like a mirror supplying the missing quarter-wave image." },
+  { sec: "m5-s2", q: "A Hertz antenna is a vertical, grounded quarter-wave antenna.", ans: false, why: "False. A Hertz antenna is a horizontal half-wave (λ/2) dipole; Marconi is vertical grounded λ/4." },
+  { sec: "m5-s2", q: "In the Philippines, AM broadcast stations are spaced 9 kHz apart, limiting the audio modulating frequency to about 4.5 kHz.", ans: true, why: "True. Since BW = 2fm, a 9-kHz channel allows fm(max) = 4.5 kHz." },
+  { sec: "m5-s2", q: "Time-Division Multiplexing (TDM) is an analog multiplexing method used in AM and FM radio broadcasting.", ans: false, why: "False. AM and FM broadcasting use Frequency-Division Multiplexing (FDM); TDM is digital (e.g., telephone trunks)." },
+  { sec: "m5-s3", q: "Combining a carrier and an intelligence signal in a linear device produces a usable AM wave with upper and lower sidebands.", ans: false, why: "False. A linear device only produces their algebraic sum with no new frequencies. A nonlinear device is required." },
+  { sec: "m5-s3", q: "The bandwidth of a conventional AM wave depends on the carrier frequency fc.", ans: false, why: "False. Bandwidth depends only on the highest modulating frequency: BW = 2fm(max)." },
+  { sec: "m5-s3", q: "In a conventional AM wave, all the intelligence is carried in the two sidebands, while the carrier itself carries no information.", ans: true, why: "True. The carrier is only the 'bus' that transports the sideband information." },
+  { sec: "m5-s3", q: "Pulse Code Modulation (PCM) is classified as an analog pulse modulation scheme.", ans: false, why: "False. PCM is digital pulse modulation; PAM, PPM, and PWM are analog pulse modulation." },
+  { sec: "m5-s4", q: "The oscilloscope formula m = (Vmax − Vmin)/(Vmax + Vmin) remains accurate even when the signal is overmodulated (m > 1).", ans: false, why: "False. It is valid ONLY for m ≤ 1; during overmodulation the envelope crosses zero/clips and the formula wrongly gives m = 1." },
+  { sec: "m5-s4", q: "Overmodulation (m > 1) causes envelope distortion and adjacent-channel interference known as splatter.", ans: true, why: "True. Clipping generates harmonics that spread into neighboring channels." },
+  { sec: "m5-s4", q: "Amplitude modulation by square waves or rectangular pulses is called On-Off Keying (OOK).", ans: false, why: "False. Square/rectangular pulse AM is Amplitude Shift Keying (ASK); turning the carrier on and off (like Morse code) is OOK/CW." },
+  { sec: "m6-s1", q: "When an AM carrier is modulated, the unmodulated carrier power Pc increases as m increases.", ans: false, why: "False. Pc stays constant; only the sideband power (Psbt = Pcm²/2) is added." },
+  { sec: "m6-s1", q: "At 100% modulation (m = 1), two-thirds (2/3) of the total transmitted AM power is wasted in the carrier.", ans: true, why: "True. At m = 1, PT = 1.5 Pc, so Pc/PT = 1/1.5 = 2/3." },
+  { sec: "m6-s1", q: "The maximum possible modulator efficiency of a conventional AM transmitter without overmodulation is 50%.", ans: false, why: "False. Maximum efficiency is 33.33% at m = 1 (50% would require m = √2 = 1.41 > 1)." },
+  { sec: "m6-s2", q: "At 100% modulation, the Peak Envelope Power (PEP) of a conventional AM signal is 4 times the unmodulated carrier power (4Pc).", ans: true, why: "True. PEP = Pc(1 + m)² = Pc(2)² = 4Pc." },
+  { sec: "m6-s2", q: "Modulating a carrier to 100% raises the average transmitted power by approximately 3 dB.", ans: false, why: "False. PT/Pc = 1.5, so 10 log10(1.5) = 1.76 dB." },
+  { sec: "m6-s3", q: "In low-level modulation, efficient Class C RF amplifiers can be used after the modulator stage.", ans: false, why: "False. After low-level modulation, linear amplifiers (Class A, AB, or B) must be used so the AM envelope is not distorted." },
+  { sec: "m6-s3", q: "High-level modulation takes place at the final stage before the antenna and allows Class C RF amplification of the carrier.", ans: true, why: "True. It is very efficient and is used in high-power broadcast transmitters." },
+  { sec: "m7-s1", q: "Double Sideband Suppressed Carrier (DSBSC) requires only half the bandwidth of conventional AM.", ans: false, why: "False. DSBSC still transmits both sidebands, so its bandwidth is still 2fm (same as AM)." },
+  { sec: "m7-s1", q: "In DSBSC, the carrier phase flips by 180° every time the modulating signal crosses zero, making envelope detection unusable.", ans: true, why: "True. That phase reversal is why DSBSC is hard to demodulate without carrier reinsertion." },
+  { sec: "m7-s2", q: "At 100% modulation, suppressing the carrier and one sideband (SSB) yields an 83.33% power saving compared to conventional AM.", ans: true, why: "True. (1.5Pc − 0.25Pc) / 1.5Pc = 1.25 / 1.5 = 83.33%." },
+  { sec: "m7-s2", q: "SSB has a 4:1 power advantage over conventional AM at m = 1 (a 10-W SSB transmitter performs like a 40-W AM carrier).", ans: true, why: "True. Pc = 4 PSSB at 100% modulation." },
+  { sec: "m7-s2", q: "SSB signals are more susceptible to selective fading than conventional AM signals.", ans: false, why: "False. SSB is LESS subject to selective fading because only one sideband is sent, avoiding multi-frequency phase cancellation." },
+  { sec: "m7-s3", q: "The ITU emission designator for Vestigial Sideband television video is C3F.", ans: true, why: "True. C = vestigial sideband, 3 = one analog channel, F = video/television." },
+  { sec: "m7-s3", q: "In the ITU emission designator J3E, the letter J stands for Single Sideband Full Carrier.", ans: false, why: "False. J stands for SSB Suppressed Carrier; H stands for SSB Full Carrier." },
+  { sec: "m7-s4", q: "A lattice (ring) balanced modulator uses four matched diodes and two center-tapped transformers to suppress the carrier and produce DSBSC.", ans: true, why: "True. Equal and opposite carrier currents cancel in the transformer windings." },
+  { sec: "m7-s4", q: "The Phase-Shift method of SSB generation requires a sharp, expensive crystal sideband filter.", ans: false, why: "False. The Filter method needs the sharp filter; the Phase-Shift method uses +45°/−45° and 90° phase shifters to cancel one sideband." },
+  { sec: "m8-s1", q: "When a carrier is modulated simultaneously by two tones with m1 = 0.6 and m2 = 0.8, the total modulation index is mT = 1.4 (overmodulated).", ans: false, why: "False. mT = √(0.6² + 0.8²) = √(0.36 + 0.64) = 1.0, which is exactly 100% modulation without overmodulation." },
+  { sec: "m8-s2", q: "Adding a third modulating tone at a lower frequency than existing tones increases the AM signal's bandwidth.", ans: false, why: "False. Multi-tone AM bandwidth depends ONLY on the highest modulating frequency: BW = 2fm(max)." },
+  { sec: "m8-s3", q: "In a trapezoidal oscilloscope pattern, curved slanted sides indicate nonlinear distortion in the modulator.", ans: true, why: "True. Straight edges indicate linear modulation; curved edges indicate nonlinearity." },
+  { sec: "m8-s3", q: "In a trapezoidal pattern, when B = 0 (a triangle), the modulation is 0%.", ans: false, why: "False. B = 0 gives m = (A − 0)/(A + 0) = 1, which is 100% modulation. A rectangle (A = B) is 0%." }
+];
+
+const EXTRA_CALCS = {
+  "m5-s2": [
+    {
+      q: "P5.6 (b): Find the quarter-wave (Marconi) antenna length in km for a 4-kHz audio tone sent directly without modulation.",
+      expected: 18.75, unit: "km", tol: 0.1,
+      formula: "λ = c / f  ;  L = λ / 4",
+      given: "c = 3 × 10⁸ m/s, f = 4 kHz = 4,000 Hz",
+      work: "1. λ = (3 × 10⁸) / 4,000 = 75,000 m = 75 km\n2. L = λ / 4 = 75 km / 4 = 18.75 km",
+      answer: "18.75 km (impractical — proves why modulation is needed)"
+    }
+  ],
+  "m5-s3": [
+    {
+      q: "ECE Board Exam Apr 2004: An AM signal has fc = 150 MHz, fm = 3 MHz, Ec = 40 V peak, and Em = 30 V peak. Calculate the peak voltage of the lower sideband frequency.",
+      expected: 15, unit: "V", tol: 0.1,
+      formula: "VLSB = Em / 2 = (m · Ec) / 2",
+      given: "Ec = 40 V peak, Em = 30 V peak",
+      work: "1. VLSB = Em / 2 = 30 / 2 = 15 V\n   (Check: m = 30 / 40 = 0.75; mEc / 2 = 0.75 × 40 / 2 = 15 V)",
+      answer: "15 V"
+    },
+    {
+      q: "P5.3: A 1-MHz carrier is modulated by speech from 300 Hz to 3.4 kHz. Find the LSB range, USB range, and bandwidth (in kHz).",
+      expected: 6.8, unit: "kHz", tol: 0.05,
+      formula: "LSB = fc − fm  |  USB = fc + fm  |  BW = 2 × fm(max)",
+      given: "fc = 1000 kHz, fm = 0.3 kHz to 3.4 kHz",
+      work: "1. LSB = (1000 − 3.4) to (1000 − 0.3) = 996.6 kHz to 999.7 kHz\n2. USB = (1000 + 0.3) to (1000 + 3.4) = 1000.3 kHz to 1003.4 kHz\n3. BW = 2 × 3.4 kHz = 6.8 kHz",
+      answer: "6.8 kHz"
+    },
+    {
+      q: "P5.5 (Equation Writing): A carrier of 5 V rms and 1 MHz is modulated by a 1-kHz tone of 2 V rms. Find m and write the expanded AM wave equation.",
+      expected: 0.4, unit: "", tol: 0.01,
+      formula: "Vp = √2 · Vrms  |  m = Em / Ec  |  eAM = Ec sin(ωct) + (Em/2)cos(ωc−ωm)t − (Em/2)cos(ωc+ωm)t",
+      given: "Ec(rms) = 5 V, Em(rms) = 2 V, fc = 1 MHz, fm = 1 kHz",
+      work: "1. Ec = 5√2 = 7.07 V peak  |  Em = 2√2 = 2.83 V peak\n2. m = 2.83 / 7.07 = 0.4\n3. Sideband peak = Em / 2 = 2.83 / 2 = 1.414 V\n4. LSB = 999 kHz, USB = 1001 kHz",
+      answer: "m = 0.4; eAM(t) = 7.07 sin 2π(10⁶)t + 1.414 cos 2π(999 kHz)t − 1.414 cos 2π(1001 kHz)t"
+    },
+    {
+      q: "P5.9 (Equation Writing): Write the AM equation for Ec = 10 V, Em = 4 V, fc = 500 kHz, fm = 2 kHz.",
+      formula: "eAM(t) = Ec sin(2πfct) + (mEc/2)cos 2π(fc−fm)t − (mEc/2)cos 2π(fc+fm)t",
+      given: "Ec = 10 V, Em = 4 V, fc = 500 kHz, fm = 2 kHz",
+      work: "1. m = 4 / 10 = 0.4\n2. Sideband amplitude = Em / 2 = 4 / 2 = 2 V\n3. fc − fm = 498 kHz  |  fc + fm = 502 kHz",
+      answer: "eAM(t) = 10 sin 2π(500 kHz)t + 2 cos 2π(498 kHz)t − 2 cos 2π(502 kHz)t"
+    },
+    {
+      q: "Ex 5.5: A 500-kHz, 20-Vp carrier is modulated by a 10-kHz signal causing ±7.5 Vp change in the output wave. Find %M.",
+      expected: 37.5, unit: "%", tol: 0.2,
+      formula: "m = Em / Ec  |  %M = 100 × m",
+      given: "Ec = 20 Vp, Em = 7.5 Vp",
+      work: "1. m = 7.5 / 20 = 0.375\n2. %M = 37.5%\n3. Side frequencies: 490 kHz and 510 kHz, each 3.75 Vp",
+      answer: "37.5% (side frequencies 490 & 510 kHz at 3.75 Vp)"
+    }
+  ],
+  "m5-s4": [
+    {
+      q: "P5.1: A carrier of 15 V peak is modulated by a 6-V peak signal. Find m, %M, Vmax, Vmin, and each side-frequency voltage.",
+      expected: 0.4, unit: "", tol: 0.01,
+      formula: "m = Em/Ec  |  Vmax = Ec + Em  |  Vmin = Ec − Em  |  Vsb = mEc/2",
+      given: "Ec = 15 V, Em = 6 V",
+      work: "1. m = 6 / 15 = 0.4 (%M = 40%)\n2. Vmax = 15 + 6 = 21 V\n3. Vmin = 15 − 6 = 9 V\n4. Each side frequency = 0.4(15)/2 = 3 V",
+      answer: "m = 0.4 (40%), Vmax = 21 V, Vmin = 9 V, Vsb = 3 V"
+    },
+    {
+      q: "P5.11: The highest peak of an AM wave is 120 V and the modulating signal is 40 V peak. Find Ec.",
+      expected: 80, unit: "V", tol: 0.5,
+      formula: "Vmax = Ec + Em  →  Ec = Vmax − Em  |  m = Em / Ec",
+      given: "Vmax = 120 V, Em = 40 V",
+      work: "1. Ec = 120 − 40 = 80 V\n2. m = 40 / 80 = 0.5 (50%)\n3. Vmin = 80 − 40 = 40 V",
+      answer: "Ec = 80 V (m = 0.5, Vmin = 40 V)"
+    },
+    {
+      q: "Slide Prob 8: Calculate m if the maximum peak voltage of a modulated wave is 150 V and the modulating signal voltage is 50 V peak.",
+      expected: 0.5, unit: "", tol: 0.01,
+      formula: "Ec = Vmax − Em  |  m = Em / Ec",
+      given: "Vmax = 150 V, Em = 50 V",
+      work: "1. Ec = 150 − 50 = 100 V\n2. m = 50 / 100 = 0.5",
+      answer: "m = 0.5 (50%)"
+    }
+  ],
+  "m6-s1": [
+    {
+      q: "P6.1: A 250-W carrier is modulated 70%. Find the modulator efficiency η (in %).",
+      expected: 19.68, unit: "%", tol: 0.2,
+      formula: "PT = Pc(1 + m²/2)  |  Psbt = Pc m²/2  |  η = m² / (2 + m²) × 100%",
+      given: "Pc = 250 W, m = 0.70",
+      work: "1. PT = 250(1 + 0.49/2) = 311.25 W\n2. Each sideband = 250(0.49)/4 = 30.625 W  |  Psbt = 61.25 W\n3. η = (61.25 / 311.25) × 100% = 19.68%",
+      answer: "19.68% (PT = 311.25 W, Psbt = 61.25 W)"
+    },
+    {
+      q: "P6.6: At 100% modulation, the two sidebands together carry 500 W. Find the total transmitted power PT (in W).",
+      expected: 1500, unit: "W", tol: 1,
+      formula: "Psbt = Pc m² / 2  |  PT = Pc + Psbt",
+      given: "Psbt = 500 W, m = 1",
+      work: "1. 500 = Pc(1)² / 2  →  Pc = 1000 W\n2. PT = 1000 + 500 = 1500 W\n3. η = 500 / 1500 = 33.33%",
+      answer: "1500 W (Pc = 1000 W, η = 33.33%)"
+    },
+    {
+      q: "P6.8: At m = 0.5, what percentage of the total AM power is in the carrier?",
+      expected: 88.89, unit: "%", tol: 0.2,
+      formula: "Pc / PT = 1 / (1 + m²/2)",
+      given: "m = 0.5",
+      work: "1. 1 + m²/2 = 1 + 0.25/2 = 1.125\n2. Pc / PT = 1 / 1.125 = 0.8889 = 88.89%",
+      answer: "88.89%"
+    },
+    {
+      q: "P6.10: At m = 0.5, each sideband carries 12.5 W. Find the total transmitted power PT (in W).",
+      expected: 225, unit: "W", tol: 0.5,
+      formula: "PLSB = Pc m² / 4  |  PT = Pc(1 + m²/2)",
+      given: "PLSB = 12.5 W, m = 0.5",
+      work: "1. Pc(0.25) / 4 = 12.5  →  Pc = 200 W\n2. PT = 200 + 12.5 + 12.5 = 225 W",
+      answer: "225 W (Pc = 200 W)"
+    },
+    {
+      q: "Ex 6.2: An AM broadcast transmitter has a carrier power of 50 kW. What total power is produced with 80% modulation (in kW)?",
+      expected: 66, unit: "kW", tol: 0.2,
+      formula: "PT = Pc(1 + m²/2)",
+      given: "Pc = 50 kW, m = 0.8",
+      work: "1. PT = 50(1 + 0.64/2) = 50(1.32) = 66 kW",
+      answer: "66 kW"
+    },
+    {
+      q: "Ex 6.3: An AM transmitter is tuned to 50% modulation with Pc = 500 W. Find the audio (sideband) power Psbt (in W).",
+      expected: 62.5, unit: "W", tol: 0.2,
+      formula: "Psbt = Pc m² / 2  |  PT = Pc + Psbt",
+      given: "Pc = 500 W, m = 0.5",
+      work: "1. Psbt = 500(0.25) / 2 = 62.5 W\n2. Modulated total power PT = 500 + 62.5 = 562.5 W",
+      answer: "62.5 W (PT = 562.5 W)"
+    },
+    {
+      q: "Slide Prob 8: An antenna has Z = 40 Ω, unmodulated current Ic = 4.8 A, and modulation is 90%. Calculate PT (in W).",
+      expected: 1294.85, unit: "W", tol: 2,
+      formula: "Pc = Ic² R  |  PT = Pc(1 + m²/2)",
+      given: "Ic = 4.8 A, R = 40 Ω, m = 0.9",
+      work: "1. Pc = 4.8² × 40 = 921.6 W\n2. PT = 921.6(1 + 0.81/2) = 921.6 × 1.405 = 1294.85 W\n3. Sideband power = 1294.85 − 921.6 = 373.25 W",
+      answer: "1294.85 W (Pc = 921.6 W)"
+    }
+  ],
+  "m6-s2": [
+    {
+      q: "P6.9: A carrier of 50 V peak is modulated 60%. Find the peak voltage of the modulated carrier ET (in V).",
+      expected: 54.31, unit: "V", tol: 0.2,
+      formula: "ET = Ec √(1 + m²/2)",
+      given: "Ec = 50 V, m = 0.6",
+      work: "1. ET = 50 √(1 + 0.36/2) = 50 √1.18 = 54.31 V",
+      answer: "54.31 V"
+    },
+    {
+      q: "P6.4: An antenna current of 4 A (carrier only) rises to 4.6 A when modulated. Find the percent modulation (%M).",
+      expected: 80.3, unit: "%", tol: 0.4,
+      formula: "m = √[ 2 × ((IT / Ic)² − 1) ]",
+      given: "Ic = 4 A, IT = 4.6 A",
+      work: "1. (IT / Ic)² = (4.6 / 4)² = 1.3225\n2. m = √[2 × (1.3225 − 1)] = √0.645 = 0.8031\n3. %M = 80.3%",
+      answer: "80.3%"
+    },
+    {
+      q: "P6.5: An unmodulated carrier gives 6 A in an antenna. What is the antenna current IT at 100% modulation (in A)?",
+      expected: 7.35, unit: "A", tol: 0.05,
+      formula: "IT = Ic √(1 + m²/2)",
+      given: "Ic = 6 A, m = 1",
+      work: "1. IT = 6 √(1 + 1/2) = 6 √1.5 = 7.35 A",
+      answer: "7.35 A"
+    },
+    {
+      q: "P6.11: A 100-W carrier is modulated 80%. Find the average power PT and the Peak Envelope Power (PEP) in W.",
+      expected: 324, unit: "W", tol: 0.5,
+      formula: "PT = Pc(1 + m²/2)  |  PEP = Pc(1 + m)²",
+      given: "Pc = 100 W, m = 0.8",
+      work: "1. Average PT = 100(1 + 0.64/2) = 132 W\n2. PEP = 100(1 + 0.8)² = 100(3.24) = 324 W",
+      answer: "PEP = 324 W (Average PT = 132 W)"
+    }
+  ],
+  "m7-s2": [
+    {
+      q: "P7.2: A 50-W SSB transmitter is equivalent to a conventional AM transmitter (m = 1) with what carrier power Pc (in W)?",
+      expected: 200, unit: "W", tol: 0.5,
+      formula: "Pc = 4 × PSSB (4:1 advantage at m = 1)",
+      given: "PSSB = 50 W, m = 1",
+      work: "1. Pc = 4 × 50 = 200 W",
+      answer: "200 W"
+    },
+    {
+      q: "Ex 7.4: An SSB transmitter has a 24-V dc supply and reaches 9.3 A on voice peaks. What is the Peak Envelope Power (PEP) in W?",
+      expected: 223.2, unit: "W", tol: 0.5,
+      formula: "PEP = Vdc × Imax  |  Voice Pavg ≈ PEP/3 to PEP/4",
+      given: "Vdc = 24 V, Imax = 9.3 A",
+      work: "1. PEP = 24 × 9.3 = 223.2 W\n2. Average voice power ≈ 223.2/4 to 223.2/3 = 55.8 W to 74.4 W",
+      answer: "223.2 W"
+    },
+    {
+      q: "P7.9: The PEP of a voice SSB transmitter is 150 W. Estimate the minimum average power (PEP/4) in W.",
+      expected: 37.5, unit: "W", tol: 0.5,
+      formula: "Voice SSB Pavg ≈ PEP / 3 to PEP / 4",
+      given: "PEP = 150 W",
+      work: "1. Lower bound: 150 / 4 = 37.5 W\n2. Upper bound: 150 / 3 = 50 W",
+      answer: "37.5 W to 50 W"
+    }
+  ],
+  "m7-s3": [
+    {
+      q: "P7.4: Find the total power of an H3E (SSBFC) signal with Pc = 1 kW and m = 0.8 (in W).",
+      expected: 1160, unit: "W", tol: 1,
+      formula: "PT(H3E) = Pc + (Pc m² / 4)",
+      given: "Pc = 1000 W, m = 0.8",
+      work: "1. Sideband power = 1000(0.64) / 4 = 160 W\n2. PT = 1000 + 160 = 1160 W",
+      answer: "1160 W"
+    },
+    {
+      q: "P7.5: An R3E signal has a carrier reduced to 20% of Pc = 500 W, with m = 0.5. Find the total power (in W).",
+      expected: 131.25, unit: "W", tol: 0.2,
+      formula: "PT(R3E) = (% · Pc) + (Pc m² / 4)",
+      given: "Pc = 500 W, carrier = 20%, m = 0.5",
+      work: "1. Reduced carrier = 0.20 × 500 = 100 W\n2. Sideband = 500(0.25) / 4 = 31.25 W\n3. PT = 100 + 31.25 = 131.25 W",
+      answer: "131.25 W"
+    },
+    {
+      q: "P7.1: A conventional AM transmitter has Pc = 800 W and m = 0.6. Find the percent power saving of SSB compared with AM.",
+      expected: 92.37, unit: "%", tol: 0.2,
+      formula: "PT(AM) = Pc(1 + m²/2)  |  PT(SSB) = Pc m²/4  |  %PS = (PT(AM) − PT(SSB)) / PT(AM) × 100%",
+      given: "Pc = 800 W, m = 0.6",
+      work: "1. PT(AM) = 800(1 + 0.36/2) = 944 W\n2. PT(DSBSC) = 800(0.36)/2 = 144 W\n3. PT(SSB) = 800(0.36)/4 = 72 W\n4. %PS = (944 − 72) / 944 × 100% = 92.37%",
+      answer: "92.37% (AM = 944 W, DSBSC = 144 W, SSB = 72 W)"
+    }
+  ],
+  "m8-s1": [
+    {
+      q: "Ex 8.1: A transmitter radiates 9 kW unmodulated and 10.125 kW when modulated by one sine wave. If a second 40% tone is added simultaneously, find the new PT (in kW).",
+      expected: 10.845, unit: "kW", tol: 0.05,
+      formula: "PT = Pc(1 + m1²/2)  |  mT = √(m1² + m2²)  |  PT(new) = Pc(1 + mT²/2)",
+      given: "Pc = 9 kW, PT1 = 10.125 kW, m2 = 0.4",
+      work: "1. 10.125 / 9 = 1.125 = 1 + m1²/2  →  m1² = 0.25  →  m1 = 0.5\n2. mT = √(0.5² + 0.4²) = √0.41 = 0.6403\n3. PT(new) = 9(1 + 0.41/2) = 9(1.205) = 10.845 kW",
+      answer: "10.845 kW"
+    },
+    {
+      q: "P8.3: A carrier gives 5 A in an antenna unmodulated. With multi-tone modulation mT = 0.8, find the antenna current IT (in A).",
+      expected: 5.74, unit: "A", tol: 0.05,
+      formula: "IT = Ic √(1 + mT² / 2)",
+      given: "Ic = 5 A, mT = 0.8",
+      work: "1. IT = 5 √(1 + 0.64/2) = 5 √1.32 = 5.74 A",
+      answer: "5.74 A"
+    },
+    {
+      q: "P8.4: A 2-kW carrier is modulated by three equal tones of m = 0.5 each. Find the total transmitted power PT (in W).",
+      expected: 2750, unit: "W", tol: 5,
+      formula: "mT = m √n  |  PT = Pc(1 + mT² / 2)",
+      given: "Pc = 2000 W, n = 3, m = 0.5",
+      work: "1. mT = 0.5 × √3 = 0.866 (mT² = 0.75)\n2. PT = 2000(1 + 0.75/2) = 2000(1.375) = 2750 W",
+      answer: "2750 W (mT = 0.866)"
+    },
+    {
+      q: "P8.5: A transmitter radiates 1 kW unmodulated and 1.25 kW modulated by several tones. Find mT.",
+      expected: 0.707, unit: "", tol: 0.01,
+      formula: "PT / Pc = 1 + mT² / 2",
+      given: "Pc = 1 kW, PT = 1.25 kW",
+      work: "1. 1.25 / 1 = 1 + mT² / 2\n2. mT² / 2 = 0.25  →  mT² = 0.5\n3. mT = √0.5 = 0.707",
+      answer: "0.707 (70.7%)"
+    },
+    {
+      q: "P8.9: One tone gives m1 = 0.6. What is the largest m2 allowed so the carrier is not overmodulated?",
+      expected: 0.8, unit: "", tol: 0.01,
+      formula: "mT = √(m1² + m2²) ≤ 1  →  m2 ≤ √(1 − m1²)",
+      given: "m1 = 0.6, mT(max) = 1",
+      work: "1. m2 ≤ √(1 − 0.6²) = √(1 − 0.36) = √0.64 = 0.8",
+      answer: "0.8 (80%)"
+    },
+    {
+      q: "P8.11: A 400-W carrier has two tones with m1 = 0.6 and m2 = 0.8. Find the total power PT (in W).",
+      expected: 600, unit: "W", tol: 1,
+      formula: "Psbi = Pc mi² / 2  |  PT = Pc + Psb1 + Psb2",
+      given: "Pc = 400 W, m1 = 0.6, m2 = 0.8",
+      work: "1. Psb1 = 400(0.36)/2 = 72 W\n2. Psb2 = 400(0.64)/2 = 128 W\n3. Total sideband = 72 + 128 = 200 W\n4. PT = 400 + 200 = 600 W (mT = 1)",
+      answer: "600 W (Psb1 = 72 W, Psb2 = 128 W)"
+    }
+  ],
+  "m8-s2": [
+    {
+      q: "Slide Prob: A 20-MHz band is allocated for AM signals with max audio frequency 3 kHz. How many stations can broadcast simultaneously?",
+      expected: 3333, unit: "stations", tol: 1,
+      formula: "BW_station = 2 × fm(max)  |  Stations = Total Band / BW_station",
+      given: "Total Band = 20 MHz = 20,000 kHz, fm(max) = 3 kHz",
+      work: "1. BW per station = 2 × 3 kHz = 6 kHz\n2. Stations = 20,000 / 6 = 3333.33 → 3333 stations",
+      answer: "3333 stations"
+    }
+  ]
+};
+
+const EXTRA_TFS = [
+  { sec: "m5-s1", q: "Voice baseband signals are typically carried over twisted-pair cables, while binary data is carried over coaxial cable.", ans: false, why: "False. ECEN202 §5.1.2 lists voice on telephone wires, video on coaxial cable, and binary data on twisted-pair cables." },
+  { sec: "m5-s2", q: "A Marconi antenna relies on the Earth's ground to act like a mirror and supply the missing quarter-wave image.", ans: true, why: "True. That is why a vertical grounded λ/4 Marconi antenna behaves like a half-wave radiator." },
+  { sec: "m5-s2", q: "Wavelength-Division Multiplexing (WDM) is the optical-fiber equivalent of Frequency-Division Multiplexing (FDM).", ans: true, why: "True. WDM uses different light wavelengths (colors) instead of RF carrier frequencies." },
+  { sec: "m5-s3", q: "In the expanded AM wave equation, the minus sign on the upper sideband term −(Em/2)cos(ωc+ωm)t means its amplitude is negative.", ans: false, why: "False. The minus sign only indicates a 180° phase reversal, not a negative amplitude." },
+  { sec: "m5-s4", q: "At 100% modulation (m = 1), the minimum envelope voltage Vmin equals zero.", ans: true, why: "True. Vmin = Ec − Em = 0 when Em = Ec." },
+  { sec: "m5-s4", q: "If an oscilloscope reading shows (Vmax + Vmin)/2 does not equal the unmodulated carrier peak Ec, the reading is inconsistent or the carrier shifted.", ans: true, why: "True. A normal AM envelope must rise and fall equally about Ec." },
+  { sec: "m6-s1", q: "In AM, the power in each individual sideband (PLSB or PUSB) is equal to Pc m² / 2.", ans: false, why: "False. Each sideband is Pc m² / 4; the COMBINED sideband power Psbt is Pc m² / 2." },
+  { sec: "m6-s2", q: "Both modulated voltage ET and modulated current IT scale by the factor √(1 + m²/2) relative to their unmodulated values.", ans: true, why: "True. Power scales by (1 + m²/2), while voltage and current scale by √(1 + m²/2)." },
+  { sec: "m6-s3", q: "A simple unbiased transistor modulator requires intelligence power to be at most one-half the carrier power (Pc/2) for 100% modulation.", ans: true, why: "True. This agrees with Psbt = Pc m²/2 = Pc/2 at m = 1." },
+  { sec: "m7-s1", q: "In conventional AM, the upper sideband and lower sideband carry different parts of the intelligence signal.", ans: false, why: "False. The LSB is identical to the USB; both carry the exact same information." },
+  { sec: "m7-s2", q: "If an SSB receiver's reinserted carrier oscillator is off by 100 Hz, every voice frequency shifts by 100 Hz (the 'Donald Duck' effect).", ans: true, why: "True. Operators use the clarifier knob to fine-tune the reinserted carrier." },
+  { sec: "m7-s3", q: "Vestigial Sideband (VSB) has a narrower bandwidth than pure SSB.", ans: false, why: "False. VSB bandwidth (≈ 1.25 fm) is slightly wider than SSB (fm), though much narrower than AM/DSB (2fm)." },
+  { sec: "m7-s4", q: "The Weaver method of SSB generation avoids both a sharp sideband filter and a wideband 90° audio phase shifter.", ans: true, why: "True. It uses two quadrature paths, two oscillators (mid-audio LO1 and RF LO2), and simple low-pass filters." },
+  { sec: "m8-s1", q: "In simultaneous multi-tone AM, the unmodulated carrier power Pc remains unchanged regardless of how many tones are added.", ans: true, why: "True. Only the total sideband power increases (PsbT = Psb1 + Psb2 + ...)." },
+  { sec: "m8-s2", q: "In the US FCC standard, AM broadcast stations are spaced 10 kHz apart (compared to 9 kHz in the Philippines).", ans: true, why: "True. PH spacing is 9 kHz (audio ≤ 4.5 kHz); US FCC spacing is 10 kHz." },
+  { sec: "m8-s3", q: "To display a trapezoidal pattern on an oscilloscope, the modulating signal is applied to the vertical plates and the AM wave to the horizontal plates.", ans: false, why: "False. It's the opposite: AM wave → vertical plates; modulating signal → horizontal plates." }
+];
+
+const EXTRA_IDS = {
+  "m5-s2": [
+    { q: "The antenna type whose physical length is λ/4 (or an odd multiple) and is used below 2 MHz.", a: "Marconi antenna" },
+    { q: "The multiplexing method used in commercial AM and FM radio broadcasting where stations sit side by side in frequency.", a: "Frequency-Division Multiplexing (FDM)" }
+  ],
+  "m5-s3": [
+    { q: "The type of device (linear or nonlinear) required to generate sum and difference side frequencies for AM.", a: "Nonlinear device" },
+    { q: "The circuit placed after a nonlinear modulator to select fc − fm, fc, and fc + fm while rejecting DC and harmonics.", a: "Tuned resonant circuit" }
+  ],
+  "m5-s4": [
+    { q: "Adjacent-channel harmonic interference caused whenever modulation index m exceeds 1.", a: "Splatter" },
+    { q: "The maximum undistorted percent modulation possible in conventional AM (where Vmin just touches zero).", a: "100% (m = 1)" },
+    { q: "The two names for turning an RF carrier completely on and off to send Morse code.", a: "Continuous-Wave (CW) or On-Off Keying (OOK)" }
+  ],
+  "m6-s1": [
+    { q: "In AM word problems, what power quantity corresponds to the phrase 'high frequency'?", a: "Carrier power (Pc)" },
+    { q: "In AM word problems, what power quantity corresponds to the phrase 'modulated'?", a: "Total transmitted power (PT)" }
+  ],
+  "m6-s3": [
+    { q: "The high-efficiency amplifier class used in high-level AM broadcast transmitters.", a: "Class C amplifier" },
+    { q: "The AM modulation scheme used in short-range walkie-talkies, pagers, and wireless intercoms.", a: "Low-level modulation" }
+  ],
+  "m7-s2": [
+    { q: "The receiver control knob used to fine-tune the reinserted carrier frequency in voice SSB.", a: "Clarifier knob" },
+    { q: "Ionospheric phase cancellation of AM carrier and sidebands arriving at slightly different times (avoided by SSB).", a: "Selective fading" }
+  ],
+  "m7-s3": [
+    { q: "The AM form used for analog television video that transmits one full sideband, the carrier, and a partial other sideband.", a: "Vestigial Sideband (VSB / C3F)" },
+    { q: "The older ITU code for A3E, J3E, and C3F, respectively.", a: "A3 (A3E), A3J (J3E), A3C (C3F)" }
+  ],
+  "m8-s3": [
+    { q: "In a trapezoidal pattern, what shape indicates 0% modulation (no modulation)?", a: "A rectangle (A = B)" }
+  ]
+};
+
+TRUE_FALSE_BANK.push(...EXTRA_TFS);
+
+MODULES.forEach(m => {
+  m.sections.forEach(s => {
+    if (EXTRA_CALCS[s.id]) s.calculations.push(...EXTRA_CALCS[s.id]);
+    if (EXTRA_IDS[s.id]) s.identifications.push(...EXTRA_IDS[s.id]);
+    s.trueFalse = TRUE_FALSE_BANK.filter(tf => tf.sec === s.id);
+  });
+});
+
+const EXAM_ID_BANK = [
+  { q: "The process of altering a characteristic of a high-frequency carrier wave by impressing a low-frequency information signal onto it.", a: "Modulation", aliases: [] },
+  { q: "The process of recovering the modulating signal back from the modulated carrier.", a: "Demodulation", aliases: [] },
+  { q: "Collective term for FM and PM because both vary the angle of the carrier sine wave.", a: "Angular modulation", aliases: ["angular"] },
+  { q: "A vertical, grounded quarter-wave antenna used primarily below 2 MHz.", a: "Marconi antenna", aliases: ["marconi"] },
+  { q: "A horizontal half-wave dipole antenna.", a: "Hertz antenna", aliases: ["hertz", "hertzian antenna", "dipole"] },
+  { q: "Analog multiplexing method where each signal occupies its own frequency band separated by guard bands.", a: "FDM", aliases: ["frequency division multiplexing", "frequency-division multiplexing"] },
+  { q: "Digital multiplexing method where signals take turns using the whole channel for short time slots.", a: "TDM", aliases: ["time division multiplexing", "time-division multiplexing"] },
+  { q: "Unwanted harmonic sideband interference caused by overmodulation that spreads into adjacent channels.", a: "Splatter", aliases: [] },
+  { q: "Amplitude modulation using square waves or rectangular pulses in data communications.", a: "ASK", aliases: ["amplitude shift keying"] },
+  { q: "Continuous-wave transmission achieved by turning the carrier on and off, as in Morse code.", a: "OOK", aliases: ["on off keying", "on-off keying", "cw"] },
+  { q: "The ratio Em / Ec that measures how much the carrier amplitude is varied by the intelligence.", a: "Modulation index", aliases: ["m", "modulation factor", "modulation coefficient"] },
+  { q: "AM generation scheme where modulation occurs at the final stage, allowing efficient Class C amplification.", a: "High-level modulation", aliases: ["high level modulation", "high-level"] },
+  { q: "AM generation scheme where modulation occurs before the final stage, requiring linear Class A/AB/B amplifiers.", a: "Low-level modulation", aliases: ["low level modulation", "low-level"] },
+  { q: "Form of AM where the carrier is completely suppressed and both sidebands are transmitted.", a: "DSBSC", aliases: ["dsb", "double sideband suppressed carrier"] },
+  { q: "Low-level carrier sometimes transmitted with SSB or DSB to simplify receiver reinsertion.", a: "Pilot carrier", aliases: [] },
+  { q: "ITU emission designator for conventional Double Sideband Full Carrier AM telephony.", a: "A3E", aliases: ["a3"] },
+  { q: "ITU emission designator for Single Sideband Suppressed Carrier telephony.", a: "J3E", aliases: ["a3j"] },
+  { q: "ITU emission designator for Vestigial Sideband television video.", a: "C3F", aliases: ["a3c"] },
+  { q: "A DSBSC generator circuit using four matched diodes in a ring between two center-tapped transformers.", a: "Lattice balanced modulator", aliases: ["ring balanced modulator", "balanced modulator"] },
+  { q: "SSB generation method using +45°/−45° audio shifters and a 90° RF shifter to cancel one sideband.", a: "Phase-shift method", aliases: ["phase shift method", "phase shift"] },
+  { q: "SSB generation method using two quadrature paths, two oscillators (audio mid-band and RF), and low-pass filters.", a: "Weaver method", aliases: ["weaver"] },
+  { q: "Oscilloscope display produced by applying the modulated wave to vertical plates and modulating signal to horizontal plates.", a: "Trapezoidal pattern", aliases: ["trapezoid"] }
+];
+
+const EXAM_SOLVING_SETS = [
+  {
+    name: "Set A (60 pts: 5 + 10 + 5 + 10 + 30)",
+    problems: [
+      {
+        pts: 5,
+        title: "Problem 1 (5 pts — Module 5: Oscilloscope & Overmodulation)",
+        parts: [
+          { q: "An AM wave viewed on an oscilloscope has Vmax = 12 V and Vmin = 4 V. Compute the modulation index m.", expected: 0.5, unit: "", tol: 0.01, steps: "m = (12 − 4) / (12 + 4) = 8 / 16 = 0.5." }
+        ]
+      },
+      {
+        pts: 10,
+        title: "Problem 2 (10 pts — Module 6: AM Power & Efficiency, 5 pts each)",
+        parts: [
+          { q: "(a) A 12-V peak carrier feeds a 75-Ω load at m = 0.9. Find the total transmitted power PT (in W).", expected: 1.349, unit: "W", tol: 0.03, steps: "Pc = 12² / (2 × 75) = 0.96 W. PT = 0.96(1 + 0.9²/2) = 0.96 × 1.405 = 1.349 W." },
+          { q: "(b) Find the modulator efficiency η (in %) for this signal.", expected: 28.83, unit: "%", tol: 0.3, steps: "η = m² / (2 + m²) × 100 = 0.81 / 2.81 × 100 = 28.83%." }
+        ]
+      },
+      {
+        pts: 5,
+        title: "Problem 3 (5 pts — Module 7: SSB Peak Envelope Power)",
+        parts: [
+          { q: "An SSB transmitter produces 70.7 V peak across a 50-Ω resistive load. Find the Peak Envelope Power (PEP) in W.", expected: 50, unit: "W", tol: 0.5, steps: "Vrms = 0.7071 × 70.7 = 50 V. PEP = Vrms² / R = 50² / 50 = 50 W." }
+        ]
+      },
+      {
+        pts: 10,
+        title: "Problem 4 (10 pts — Module 8: Simultaneous Multi-Tone AM, 5 pts each)",
+        parts: [
+          { q: "(a) An 8-A unmodulated carrier current rises to 9 A when modulated by two tones. Find the total modulation index mT.", expected: 0.729, unit: "", tol: 0.02, steps: "mT = √[2((9/8)² − 1)] = √[2(1.2656 − 1)] = √0.531 = 0.729." },
+          { q: "(b) If the first tone has m1 = 0.5, find the modulation index m2 of the second tone.", expected: 0.53, unit: "", tol: 0.02, steps: "m2 = √(mT² − m1²) = √(0.531 − 0.25) = √0.281 = 0.530." }
+        ]
+      },
+      {
+        pts: 30,
+        title: "Problem 5 (30 pts — Comprehensive AM & Forms of AM Mega-Problem, 6 parts × 5 pts)",
+        intro: "A 400-W carrier at fc = 1 MHz into a 50-Ω antenna is modulated by a 5-kHz tone at 75% modulation (m = 0.75).",
+        parts: [
+          { q: "(a) Find the conventional AM bandwidth BW (in kHz).", expected: 10, unit: "kHz", tol: 0.1, steps: "BW = 2 × fm = 2 × 5 kHz = 10 kHz." },
+          { q: "(b) Find the total transmitted power PT for conventional AM / A3E (in W).", expected: 512.5, unit: "W", tol: 0.5, steps: "PT = 400(1 + 0.75²/2) = 400(1.28125) = 512.5 W." },
+          { q: "(c) Find the total transmitted power PT for DSBSC (in W).", expected: 112.5, unit: "W", tol: 0.5, steps: "PT = Pc m² / 2 = 400(0.5625) / 2 = 112.5 W." },
+          { q: "(d) Find the total transmitted power PT for SSBSC / J3E (in W).", expected: 56.25, unit: "W", tol: 0.2, steps: "PT = Pc m² / 4 = 400(0.5625) / 4 = 56.25 W." },
+          { q: "(e) Find the total transmitted power PT for SSBRC / R3E if the carrier is reduced to 10% of Pc (in W).", expected: 96.25, unit: "W", tol: 0.2, steps: "PT = 0.10(400) + 56.25 = 96.25 W." },
+          { q: "(f) Find the Peak Envelope Power (PEP) of the conventional A3E wave (in W).", expected: 1225, unit: "W", tol: 2, steps: "PEP(AM) = Pc(1 + m)² = 400(1 + 0.75)² = 400(3.0625) = 1225 W." }
+        ]
+      }
+    ]
+  },
+  {
+    name: "Set B (60 pts: 5 + 10 + 5 + 10 + 30)",
+    problems: [
+      {
+        pts: 5,
+        title: "Problem 1 (5 pts — Module 8: Trapezoidal Pattern)",
+        parts: [
+          { q: "A trapezoidal oscilloscope pattern has A = 8 divisions and B = 2 divisions. Find the percent modulation (%M).", expected: 60, unit: "%", tol: 0.5, steps: "m = (8 − 2) / (8 + 2) = 6 / 10 = 0.6 → %M = 60%." }
+        ]
+      },
+      {
+        pts: 10,
+        title: "Problem 2 (10 pts — Module 6: Carrier Recovery & Current, 5 pts each)",
+        parts: [
+          { q: "(a) An AM transmitter produces 5 kW total power at 60% modulation. Find the carrier power Pc (in kW).", expected: 4.237, unit: "kW", tol: 0.05, steps: "Pc = 5 / (1 + 0.6²/2) = 5 / 1.18 = 4.237 kW." },
+          { q: "(b) If an unmodulated carrier produces 6 A in an antenna, what is the antenna current IT at 100% modulation (in A)?", expected: 7.35, unit: "A", tol: 0.05, steps: "IT = 6 √(1 + 1²/2) = 6 √1.5 = 7.35 A." }
+        ]
+      },
+      {
+        pts: 5,
+        title: "Problem 3 (5 pts — Module 7: SSB Power Saving)",
+        parts: [
+          { q: "A conventional AM transmitter has Pc = 800 W and m = 0.6. Find the percent power saving (%PS) of SSB compared with AM.", expected: 92.37, unit: "%", tol: 0.3, steps: "AM PT = 800(1 + 0.36/2) = 944 W. SSB PT = 800(0.36)/4 = 72 W. %PS = (944 − 72)/944 × 100 = 92.37%." }
+        ]
+      },
+      {
+        pts: 10,
+        title: "Problem 4 (10 pts — Module 8: Equal Multi-Tone AM, 5 pts each)",
+        parts: [
+          { q: "(a) A 2-kW carrier is modulated by three equal tones of m = 0.5 each. Find the total modulation index mT.", expected: 0.866, unit: "", tol: 0.01, steps: "mT = m√n = 0.5 × √3 = 0.866." },
+          { q: "(b) Find the total transmitted power PT (in W) for those three equal tones.", expected: 2750, unit: "W", tol: 5, steps: "PT = 2000(1 + 0.866²/2) = 2000(1 + 0.75/2) = 2750 W." }
+        ]
+      },
+      {
+        pts: 30,
+        title: "Problem 5 (30 pts — Comprehensive AM Station & Forms Mega-Problem, 6 parts × 5 pts)",
+        intro: "An unmodulated 800-W carrier at 900 kHz feeds a 50-Ω load and is modulated by a 4-kHz tone at 80% modulation (m = 0.8).",
+        parts: [
+          { q: "(a) Find the upper sideband frequency fUSB (in kHz).", expected: 904, unit: "kHz", tol: 0.1, steps: "fUSB = fc + fm = 900 + 4 = 904 kHz." },
+          { q: "(b) Find the total sideband power Psbt in conventional AM (in W).", expected: 256, unit: "W", tol: 0.5, steps: "Psbt = Pc m² / 2 = 800(0.64) / 2 = 256 W." },
+          { q: "(c) Find the total transmitted power PT in conventional A3E AM (in W).", expected: 1056, unit: "W", tol: 1, steps: "PT = Pc + Psbt = 800 + 256 = 1056 W." },
+          { q: "(d) Find the total transmitted power PT in H3E / SSBFC (in W).", expected: 928, unit: "W", tol: 0.5, steps: "H3E PT = Pc + Pc m²/4 = 800 + 128 = 928 W." },
+          { q: "(e) Find the total transmitted power PT in C3F / VSB with a 20% vestige of the other sideband (in W).", expected: 953.6, unit: "W", tol: 0.5, steps: "C3F PT = 800 + 128 + 0.20(128) = 953.6 W." },
+          { q: "(f) Find the unmodulated carrier rms current Ic (in A) into the 50-Ω load.", expected: 4, unit: "A", tol: 0.05, steps: "Pc = Ic² R → Ic = √(800 / 50) = √16 = 4 A." }
+        ]
+      }
+    ]
+  }
+];
+
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildSourceRefHtml(modId) {
+  return `
+    <details class="source-ref" data-mod="${modId}">
+      <summary>Optional source reference (ECEN202_Modules1-8-2.pdf &amp; Supplementary Reviewer.pdf)</summary>
+      <div class="source-links">
+        <a href="https://drive.google.com/file/d/1j3r_q9_1I3I5DTVswpSiGOa1iPJbknFW/view?usp=drive_web" target="_blank" rel="noopener">Open original: ECEN202_Modules1-8-2.pdf</a>
+        <a href="https://drive.google.com/file/d/13_hFjXT203i6idnHPQZJhiGfOwriniYg/view?usp=drive_web" target="_blank" rel="noopener">Open original: Supplementary Reviewer.pdf</a>
+      </div>
+      <div class="iframe-grid">
+        <div class="iframe-wrap">
+          <div class="iframe-caption">ECEN202_Modules1-8-2.pdf (Modules 5–8 start on page 55)</div>
+          <iframe data-src="https://drive.google.com/file/d/1j3r_q9_1I3I5DTVswpSiGOa1iPJbknFW/preview" title="ECEN202 Modules 1-8"></iframe>
+        </div>
+        <div class="iframe-wrap">
+          <div class="iframe-caption">Supplementary Reviewer.pdf (Modules 5–8 start on page 21)</div>
+          <iframe data-src="https://drive.google.com/file/d/13_hFjXT203i6idnHPQZJhiGfOwriniYg/preview" title="Supplementary Reviewer"></iframe>
+        </div>
+      </div>
+    </details>
+  `;
+}
+
+function renderQuestionCards(sec) {
+  let html = "";
+  (sec.identifications || []).forEach(item => {
+    html += `
+      <div class="q-item q-id">
+        <div class="q-meta">Identification</div>
+        <p class="q-prompt">${item.q}</p>
+        <button type="button" class="toggle-id">Reveal answer</button>
+        <div class="id-answer"><span class="hl">${item.a}</span></div>
+      </div>
+    `;
+  });
+
+  (sec.trueFalse || []).forEach(tf => {
+    const payload = encodeURIComponent(JSON.stringify(tf));
+    html += `
+      <div class="q-item q-tf" data-tf="${payload}">
+        <div class="q-meta">True or False</div>
+        <p class="q-prompt">${tf.q}</p>
+        <div class="tf-row">
+          <button type="button" class="tf-btn" data-choice="true">True</button>
+          <button type="button" class="tf-btn" data-choice="false">False</button>
+          <span class="status-text"></span>
+        </div>
+        <div class="tf-explain">${tf.why}</div>
+      </div>
+    `;
+  });
+
+  (sec.enumerations || []).forEach(en => {
+    const orderNote = en.ordered ? "Order matters." : "Any order.";
+    const boxes = en.items.map((_, i) => `
+      <div class="enum-row">
+        <span class="enum-idx">${i + 1}.</span>
+        <input type="text" data-box="${i}" placeholder="Item ${i + 1}" autocomplete="off">
+        <span class="status-text"></span>
+        <button type="button" class="subtle override-btn" style="display:none">Mark as correct</button>
+      </div>
+    `).join("");
+    const payload = encodeURIComponent(JSON.stringify(en));
+    html += `
+      <div class="q-item q-enum" data-enum="${payload}">
+        <div class="q-meta">Enumeration (${en.items.length} items · ${orderNote})</div>
+        <p class="q-prompt">${en.q}</p>
+        <div class="enum-inputs">${boxes}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="primary check-enum">Check</button>
+          <button type="button" class="reveal-enum">Show full answer</button>
+        </div>
+        <div class="enum-reveal"></div>
+      </div>
+    `;
+  });
+
+  (sec.calculations || []).forEach(calc => {
+    const payload = encodeURIComponent(JSON.stringify(calc));
+    const hasNumeric = typeof calc.expected === "number";
+    html += `
+      <div class="q-item q-calc" data-calc="${payload}">
+        <div class="q-meta">Problem Solving</div>
+        <p class="q-prompt">${calc.q}</p>
+        <div class="calc-row">
+          ${hasNumeric ? `<input type="text" class="calc-input" placeholder="Optional check${calc.unit ? ' (' + calc.unit + ')' : ''}" autocomplete="off"><button type="button" class="primary check-calc">Check</button>` : ""}
+          <button type="button" class="toggle-formula">1. Formula Needed</button>
+          <button type="button" class="toggle-steps">2. Step-by-Step Solution</button>
+          <span class="status-text"></span>
+        </div>
+        <div class="calc-formula"><strong>Formula:</strong> ${formatCalcFormula(calc)}</div>
+        <div class="calc-solution">${formatCalcSolution(calc)}</div>
+      </div>
+    `;
+  });
+  return html;
+}
+
+function formatCalcFormula(c) {
+  if (c.formula) return c.formula;
+  const s = c.steps || "";
+  return s.split(/[.;→]/)[0].trim() || "Use module formula sheet";
+}
+
+function formatCalcSolution(c) {
+  if (c.work) {
+    return `<div class="sol-grid">
+      ${c.given ? `<div class="sol-label">Given</div><div class="sol-val">${c.given}</div>` : ""}
+      ${c.formula ? `<div class="sol-label">Formula</div><div class="sol-val">${c.formula}</div>` : ""}
+      <div class="sol-label">Solution</div><div class="sol-val">${c.work}</div>
+      <div class="sol-label">Answer</div><div class="sol-val sol-ans">${c.answer || (c.expected + " " + (c.unit || ""))}</div>
+    </div>`;
+  }
+  const lines = (c.steps || "").split(/\.\s+|\s*→\s*/).filter(Boolean).map((l, i) => `${i + 1}. ${l.trim()}`).join("\n");
+  return `<div class="sol-grid">
+    <div class="sol-label">Solution</div><div class="sol-val">${lines}</div>
+    <div class="sol-label">Answer</div><div class="sol-val sol-ans">${c.expected} ${c.unit || ""}</div>
+  </div>`;
+}
+
+let currentSolvingSetIdx = 0;
+
+function renderMockExamHtml() {
+  const idItems = shuffleArray(EXAM_ID_BANK).slice(0, 15);
+  const tfItems = shuffleArray(TRUE_FALSE_BANK).slice(0, 25);
+  const wordBankTerms = shuffleArray(idItems.map(x => x.a).concat(["Envelope detector", "Linear device", "Class C"]));
+  const solvingSet = EXAM_SOLVING_SETS[currentSolvingSetIdx];
+
+  const wordBankHtml = wordBankTerms.map(t => `<span class="word-bank-term">${t}</span>`).join("");
+
+  const part1Html = idItems.map((item, i) => {
+    const payload = encodeURIComponent(JSON.stringify({ label: item.a, aliases: item.aliases }));
+    return `
+      <div class="q-item exam-id" data-answer="${payload}">
+        <div class="q-meta">Part I · Item ${i + 1} (1 pt)</div>
+        <p class="q-prompt">${item.q}</p>
+        <div class="calc-row">
+          <input type="text" class="calc-input exam-id-input" placeholder="Type term from word bank" autocomplete="off">
+          <button type="button" class="primary check-exam-id">Check</button>
+          <button type="button" class="toggle-id">Reveal</button>
+          <span class="status-text"></span>
+        </div>
+        <div class="id-answer">${item.a}</div>
+      </div>
+    `;
+  }).join("");
+
+  const part2Html = tfItems.map((tf, i) => {
+    const payload = encodeURIComponent(JSON.stringify(tf));
+    return `
+      <div class="q-item q-tf exam-tf" data-tf="${payload}">
+        <div class="q-meta">Part II · Item ${i + 1} (1 pt)</div>
+        <p class="q-prompt">${tf.q}</p>
+        <div class="tf-row">
+          <button type="button" class="tf-btn" data-choice="true">True</button>
+          <button type="button" class="tf-btn" data-choice="false">False</button>
+          <span class="status-text"></span>
+        </div>
+        <div class="tf-explain">${tf.why}</div>
+      </div>
+    `;
+  }).join("");
+
+  const part3Html = solvingSet.problems.map(prob => {
+    const ptsPerPart = prob.pts / prob.parts.length;
+    const partsHtml = prob.parts.map(p => {
+      const payload = encodeURIComponent(JSON.stringify({ ...p, pts: ptsPerPart }));
+      return `
+        <div class="subpart-row q-calc exam-calc" data-calc="${payload}">
+          <p class="q-prompt">${p.q} <span style="color:var(--muted);font-size:0.85rem">[${ptsPerPart} pts]</span></p>
+          <div class="calc-row">
+            <input type="text" class="calc-input" placeholder="Numeric answer${p.unit ? ' (' + p.unit + ')' : ''}" autocomplete="off">
+            <button type="button" class="primary check-calc">Check</button>
+            <button type="button" class="toggle-formula">Formula</button>
+            <button type="button" class="toggle-steps">Step-by-Step</button>
+            <span class="status-text"></span>
+          </div>
+          <div class="calc-formula"><strong>Formula:</strong> ${formatCalcFormula(p)}</div>
+          <div class="calc-solution">${formatCalcSolution(p)}</div>
+        </div>
+      `;
+    }).join("");
+    return `
+      <div class="q-item">
+        <div class="q-meta">${prob.title}</div>
+        ${prob.intro ? `<p style="margin:4px 0 8px"><strong>Given:</strong> ${prob.intro}</p>` : ""}
+        ${partsHtml}
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <h2 class="module-title">Mock Exam Simulator (100 Points)</h2>
+    <div class="recap-box">
+      <div class="recap-label">Exact Quiz Format</div>
+      <strong>Part I:</strong> 15 Identification (with Given Terms Word Bank) &nbsp;·&nbsp;
+      <strong>Part II:</strong> 25 True or False &nbsp;·&nbsp;
+      <strong>Part III:</strong> 60 Points Solving (5 + 10 + 5 + 10 + 30).
+    </div>
+    <div class="exam-scoreboard" id="examScoreboard">
+      <div>
+        <span>Part I: <strong id="scoreP1">0</strong>/15</span> &nbsp;·&nbsp;
+        <span>Part II: <strong id="scoreP2">0</strong>/25</span> &nbsp;·&nbsp;
+        <span>Part III: <strong id="scoreP3">0</strong>/60</span>
+      </div>
+      <div class="exam-score-total">Total: <span id="scoreTotal">0</span> / 100</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" id="newExamBtn">New Randomized Exam</button>
+        <button type="button" id="switchSolvingBtn">Switch Solving (${solvingSet.name.slice(0,5)})</button>
+      </div>
+    </div>
+
+    <h3>Part I: Identification (15 items · 1 pt each)</h3>
+    <div class="word-bank">
+      <strong>Given Terms (Word Bank):</strong>
+      <div class="word-bank-list">${wordBankHtml}</div>
+    </div>
+    <div class="q-list">${part1Html}</div>
+
+    <h3 style="margin-top:28px">Part II: True or False (25 items · 1 pt each)</h3>
+    <div class="q-list">${part2Html}</div>
+
+    <h3 style="margin-top:28px">Part III: Problem Solving (60 points — ${solvingSet.name})</h3>
+    <div class="q-list">${part3Html}</div>
+  `;
+}
+
+function updateExamScoreboard() {
+  const panel = document.getElementById("panel-exam");
+  if (!panel) return;
+  let p1 = 0, p2 = 0, p3 = 0;
+  panel.querySelectorAll(".exam-id .exam-id-input.is-ok").forEach(() => p1 += 1);
+  panel.querySelectorAll(".exam-tf .tf-btn.is-ok").forEach(() => p2 += 1);
+  panel.querySelectorAll(".exam-calc").forEach(row => {
+    if (row.querySelector(".calc-input.is-ok")) {
+      const data = JSON.parse(decodeURIComponent(row.dataset.calc));
+      p3 += (data.pts || 0);
+    }
+  });
+  const el1 = document.getElementById("scoreP1");
+  const el2 = document.getElementById("scoreP2");
+  const el3 = document.getElementById("scoreP3");
+  const elT = document.getElementById("scoreTotal");
+  if (el1) el1.textContent = p1;
+  if (el2) el2.textContent = p2;
+  if (el3) el3.textContent = p3;
+  if (elT) elT.textContent = p1 + p2 + p3;
+}
+
+function renderAll() {
+  const root = document.getElementById("appRoot");
+  let out = "";
+
+  MODULES.forEach((mod, mIdx) => {
+    const recapItems = mod.recap.map(r => `<li>${r}</li>`).join("");
+    let sectionsHtml = "";
+    mod.sections.forEach(sec => {
+      const explainsHtml = sec.explains.map(ex => `
+        <div class="explain-item">
+          <div class="explain-phrase">${ex.phrase}</div>
+          <div class="explain-grid">
+            <p><span class="explain-key">Plain words:</span>${ex.meaning}</p>
+            <p><span class="explain-key">Why it matters:</span>${ex.matters}</p>
+            <p><span class="explain-key">Exam trap:</span>${ex.trap}</p>
+          </div>
+        </div>
+      `).join("");
+
+      sectionsHtml += `
+        <section class="topic" id="${sec.id}">
+          <div class="topic-header">
+            <h2>${sec.title}</h2>
+          </div>
+
+          <div class="sub-view sub-learn">
+            <div class="block-bar">
+              <span class="block-tag">1. Learn</span>
+              <button type="button" class="subtle collapse-btn">Collapse</button>
+            </div>
+            <div class="collapsible-body learn-card learn-content">${sec.learnHtml}</div>
+          </div>
+
+          <div class="sub-view sub-explain">
+            <div class="block-bar">
+              <span class="block-tag">2. Explain It</span>
+              <button type="button" class="subtle collapse-btn">Collapse</button>
+            </div>
+            <div class="collapsible-body">${explainsHtml}</div>
+          </div>
+
+          <div class="sub-view sub-practice active">
+            <div class="block-bar">
+              <span class="block-tag">3. Practice</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button type="button" class="shuffle-section">Shuffle this section</button>
+                <button type="button" class="subtle show-sec-id">Show all ID</button>
+                <button type="button" class="subtle hide-sec-id">Hide all ID</button>
+              </div>
+            </div>
+            <div class="q-list">${renderQuestionCards(sec)}</div>
+          </div>
+        </section>
+      `;
+    });
+
+    out += `
+      <div class="module-panel ${mIdx === 0 ? "active" : ""}" id="panel-${mod.id}">
+        <h2 class="module-title">${mod.title}</h2>
+        <div class="sub-tabs" role="tablist">
+          <button type="button" class="sub-tab-btn active" data-view="practice">Practice Cards</button>
+          <button type="button" class="sub-tab-btn" data-view="learn">Notes (Learn)</button>
+          <button type="button" class="sub-tab-btn" data-view="explain">Explain It</button>
+          <button type="button" class="sub-tab-btn" data-view="all">All Together</button>
+        </div>
+        ${buildSourceRefHtml(mod.id)}
+        <div class="recap-box">
+          <div class="recap-label">5-Line Module Recap</div>
+          <ul style="margin:4px 0 0;padding-left:18px">${recapItems}</ul>
+        </div>
+        <div class="page-controls">
+          <button type="button" class="shuffle-page">Shuffle whole page</button>
+          <button type="button" class="show-page-id">Show all ID answers</button>
+          <button type="button" class="hide-page-id">Hide all ID answers</button>
+        </div>
+        ${sectionsHtml}
+      </div>
+    `;
+  });
+
+  // Master Formula & Mixed Drill Tab
+  const allCalcs = MODULES.flatMap(m => m.sections.flatMap(s => s.calculations));
+  const allEnums = MODULES.flatMap(m => m.sections.flatMap(s => s.enumerations));
+  const allIds = MODULES.flatMap(m => m.sections.flatMap(s => s.identifications));
+  const masterSection = {
+    identifications: allIds,
+    trueFalse: TRUE_FALSE_BANK,
+    enumerations: allEnums,
+    calculations: allCalcs
+  };
+
+  out += `
+    <div class="module-panel" id="panel-master">
+      <h2 class="module-title">Master Formula Sheet &amp; Mixed Quiz Drill (Modules 5–8)</h2>
+      <div class="recap-box">
+        <div class="recap-label">Quick Reference</div>
+        Every formula and exam trap from Modules 5–8 in one place, followed by a mixed drill of all Identification, True/False, Enumeration, and Calculation questions.
+      </div>
+      <div class="formula-strip">
+        <div class="formula-grid">
+          <div class="formula-row"><span class="formula-name">Mod 5 — Carrier &amp; AM Wave</span>$e_c(t)=E_c\\sin(2\\pi f_c t)$ &nbsp;|&nbsp; $e_{AM}=(E_c+e_m)\\sin\\omega_c t$</div>
+          <div class="formula-row"><span class="formula-name">Mod 5 — Modulation Index</span>$m=\\frac{E_m}{E_c}=\\frac{V_{\\max}-V_{\\min}}{V_{\\max}+V_{\\min}}$ ($m\\le 1$)</div>
+          <div class="formula-row"><span class="formula-name">Mod 5 — Sideband &amp; Bandwidth</span>$V_{sb}=\\frac{mE_c}{2}=\\frac{E_m}{2}$ &nbsp;|&nbsp; $BW=2f_{m(\\max)}$</div>
+          <div class="formula-row"><span class="formula-name">Mod 5 — Antennas</span>$\\lambda=\\frac{c}{f}$ &nbsp;|&nbsp; Marconi $\\frac{\\lambda}{4}$, Hertz $\\frac{\\lambda}{2}$</div>
+
+          <div class="formula-row"><span class="formula-name">Mod 6 — Carrier &amp; Sideband Power</span>$P_c=\\frac{E_c^2}{2R}=I_c^2R$ &nbsp;|&nbsp; $P_{LSB}=P_{USB}=\\frac{P_cm^2}{4}$</div>
+          <div class="formula-row"><span class="formula-name">Mod 6 — Total Power &amp; Efficiency</span>$P_T=P_c\\left(1+\\frac{m^2}{2}\\right)$ &nbsp;|&nbsp; $\\eta=\\frac{m^2}{2+m^2}$ (max $33.33\\%$)</div>
+          <div class="formula-row"><span class="formula-name">Mod 6 — Voltage &amp; Current</span>$E_T=E_c\\sqrt{1+\\frac{m^2}{2}}$ &nbsp;|&nbsp; $I_T=I_c\\sqrt{1+\\frac{m^2}{2}}$</div>
+          <div class="formula-row"><span class="formula-name">Mod 6 — Current to $m$ &amp; PEP</span>$m=\\sqrt{2\\left[\\left(\\frac{I_T}{I_c}\\right)^2-1\\right]}$ &nbsp;|&nbsp; $PEP_{AM}=P_c(1+m)^2$</div>
+
+          <div class="formula-row"><span class="formula-name">Mod 7 — DSBSC &amp; SSBSC (J3E)</span>$P_{DSB}=\\frac{P_cm^2}{2}$ ($2f_m$) &nbsp;|&nbsp; $P_{J3E}=\\frac{P_cm^2}{4}$ ($f_m$)</div>
+          <div class="formula-row"><span class="formula-name">Mod 7 — H3E, R3E &amp; C3F</span>$H3E: P_c+\\frac{P_cm^2}{4}$ &nbsp;|&nbsp; $R3E: \\%P_c+\\frac{P_cm^2}{4}$ &nbsp;|&nbsp; $C3F: P_c+P_{sb}+\\text{vestige}$</div>
+          <div class="formula-row"><span class="formula-name">Mod 7 — SSB 4:1 &amp; PEP</span>$P_c=4P_{SSB}$ ($83.33\\%$ saved) &nbsp;|&nbsp; $PEP=\\frac{V_{\\text{rms}}^2}{R}=V_{dc}I_{\\max}$</div>
+
+          <div class="formula-row"><span class="formula-name">Mod 8 — Multi-Tone Index</span>$m_T=\\sqrt{m_1^2+m_2^2+\\dots+m_n^2}\\le 1$ &nbsp;|&nbsp; Equal: $m\\sqrt{n}$</div>
+          <div class="formula-row"><span class="formula-name">Mod 8 — Multi-Tone Power &amp; BW</span>$P_T=P_c\\left(1+\\frac{m_T^2}{2}\\right)$ &nbsp;|&nbsp; $BW=2f_{m(\\text{highest})}$</div>
+          <div class="formula-row"><span class="formula-name">Mod 8 — Trapezoid</span>$m=\\frac{A-B}{A+B}$ ($B=0\\to 100\\%$, curved $\\to$ nonlinear, tail $\\to m>1$)</div>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead><tr><th>Exam Trap / Decision</th><th>Correct Rule</th></tr></thead>
+        <tbody>
+          <tr><td>RMS vs. Peak vs. Peak-to-Peak</td><td>$V_p = \\sqrt{2}\\,V_{\\text{rms}}$, $V_{p\\text{-}p} = 2V_p$. Use $E_p^2/(2R)$ for peak, $E_{\\text{rms}}^2/R$ for rms.</td></tr>
+          <tr><td>Power vs. Voltage/Current scaling</td><td>Power uses $(1 + m^2/2)$; Current &amp; Voltage use $\\sqrt{1 + m^2/2}$.</td></tr>
+          <tr><td>Overmodulation on scope</td><td>Do NOT use $(V_{\\max}-V_{\\min})/(V_{\\max}+V_{\\min})$ if envelope crosses zero; use $E_m = V_{\\max} - E_c$.</td></tr>
+          <tr><td>Multi-tone index</td><td>Never add $m_1 + m_2$ directly; always use $\\sqrt{m_1^2 + m_2^2}$.</td></tr>
+          <tr><td>Bandwidth comparison</td><td>AM = $2f_m$, DSBSC = $2f_m$, SSB = $f_m$, VSB $\\approx 1.25f_m$ (independent of $f_c$).</td></tr>
+        </tbody>
+      </table>
+
+      <div class="page-controls">
+        <button type="button" class="primary" id="toggleRapidFireBtn">Rapid-Fire Recall (1-by-1)</button>
+        <button type="button" id="filterFlaggedBtn">Flagged / Missed Only (0)</button>
+        <button type="button" class="shuffle-page">Shuffle all mixed questions</button>
+        <button type="button" class="show-page-id">Show all ID answers</button>
+        <button type="button" class="hide-page-id">Hide all ID answers</button>
+      </div>
+
+      <div class="flashcard-box hidden" id="rapidFireBox">
+        <div class="q-meta">
+          <span id="rfMeta">Rapid-Fire Recall</span>
+          <span id="rfRemaining">Remaining: 0</span>
+        </div>
+        <div class="flashcard-q" id="rfQuestion"></div>
+        <div class="flashcard-a" id="rfAnswer"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="primary" id="rfFlipBtn">Flip / Reveal (Space)</button>
+          <button type="button" id="rfGotItBtn">Got it</button>
+          <button type="button" id="rfAgainBtn">Drill again</button>
+          <button type="button" class="subtle" id="rfRestartBtn">Restart deck</button>
+        </div>
+      </div>
+
+      <div class="sub-tabs" id="masterTypeTabs" role="tablist">
+        <button type="button" class="type-filter-btn active" data-type="all">All (${allIds.length + TRUE_FALSE_BANK.length + allEnums.length + allCalcs.length})</button>
+        <button type="button" class="type-filter-btn" data-type="q-id">Identification (${allIds.length})</button>
+        <button type="button" class="type-filter-btn" data-type="q-tf">True / False (${TRUE_FALSE_BANK.length})</button>
+        <button type="button" class="type-filter-btn" data-type="q-enum">Enumeration (${allEnums.length})</button>
+        <button type="button" class="type-filter-btn" data-type="q-calc">Problem Solving (${allCalcs.length})</button>
+      </div>
+
+      <div class="q-list" id="masterDrillList">${renderQuestionCards(masterSection)}</div>
+    </div>
+
+    <div class="module-panel" id="panel-exam">${renderMockExamHtml()}</div>
+  `;
+
+  root.innerHTML = out;
+  renderMath();
+}
+
+function renderMath() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.getElementById("appRoot"), {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+// ============================================================================
+// INTERACTIVITY & EVENT DELEGATION
+// ============================================================================
+renderAll();
+window.addEventListener("load", renderMath);
+
+// Tab switching
+document.getElementById("mainTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-tab]");
+  if (!btn) return;
+  document.querySelectorAll("#mainTabs button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".module-panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Lazy-load Drive iframes only when opened
+document.getElementById("appRoot").addEventListener("toggle", (e) => {
+  if (e.target.matches("details.source-ref") && e.target.open) {
+    e.target.querySelectorAll("iframe[data-src]").forEach(fr => {
+      if (!fr.src) fr.src = fr.dataset.src;
+    });
+  }
+}, true);
+
+// Main click handler
+document.getElementById("appRoot").addEventListener("click", (e) => {
+  const t = e.target;
+
+  // Module Sub-Tabs (Practice Cards | Notes | Explain It | All Together)
+  if (t.matches(".sub-tab-btn")) {
+    const panel = t.closest(".module-panel");
+    const view = t.dataset.view;
+    panel.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.remove("active"));
+    t.classList.add("active");
+    panel.querySelectorAll(".sub-view").forEach(v => {
+      if (view === "all") {
+        v.classList.add("active");
+      } else {
+        v.classList.toggle("active", v.classList.contains("sub-" + view));
+      }
+    });
+    return;
+  }
+
+  // New randomized mock exam
+  if (t.id === "newExamBtn") {
+    document.getElementById("panel-exam").innerHTML = renderMockExamHtml();
+    renderMath();
+    return;
+  }
+
+  // Switch solving set in mock exam
+  if (t.id === "switchSolvingBtn") {
+    currentSolvingSetIdx = (currentSolvingSetIdx + 1) % EXAM_SOLVING_SETS.length;
+    document.getElementById("panel-exam").innerHTML = renderMockExamHtml();
+    renderMath();
+    return;
+  }
+
+  // Collapse individual Learn / Explain It block
+  if (t.matches(".collapse-btn")) {
+    const body = t.closest(".block-bar").nextElementSibling;
+    const isCollapsed = body.classList.toggle("collapsed");
+    t.textContent = isCollapsed ? "Expand" : "Collapse";
+    return;
+  }
+
+  // Collapse/expand all Learn & Explain It on current page
+  if (t.matches(".toggle-study-blocks")) {
+    const panel = t.closest(".module-panel");
+    const bodies = panel.querySelectorAll(".collapsible-body");
+    const anyOpen = Array.from(bodies).some(b => !b.classList.contains("collapsed"));
+    bodies.forEach(b => b.classList.toggle("collapsed", anyOpen));
+    panel.querySelectorAll(".collapse-btn").forEach(b => b.textContent = anyOpen ? "Expand" : "Collapse");
+    t.textContent = anyOpen ? "Expand all Learn & Explain It" : "Collapse all Learn & Explain It";
+    return;
+  }
+
+  // Tap-to-reveal Identification
+  if (t.matches(".toggle-id")) {
+    const card = t.closest(".q-item");
+    const ans = card.querySelector(".id-answer");
+    const shown = ans.classList.toggle("visible");
+    t.textContent = shown ? "Hide answer" : "Reveal answer";
+    return;
+  }
+
+  // Check Mock Exam typed Identification
+  if (t.matches(".check-exam-id")) {
+    const card = t.closest(".exam-id");
+    const data = JSON.parse(decodeURIComponent(card.dataset.answer));
+    const inp = card.querySelector(".exam-id-input");
+    const st = card.querySelector(".status-text");
+    inp.classList.remove("is-ok", "is-bad");
+    if (matchesItem(inp.value, data)) {
+      inp.classList.add("is-ok");
+      st.textContent = "Correct";
+      st.className = "status-text status-ok";
+    } else {
+      inp.classList.add("is-bad");
+      st.textContent = "Missed";
+      st.className = "status-text status-bad";
+    }
+    updateExamScoreboard();
+    return;
+  }
+
+  // True or False button click
+  if (t.matches(".tf-btn")) {
+    const card = t.closest(".q-tf");
+    const data = JSON.parse(decodeURIComponent(card.dataset.tf));
+    const picked = t.dataset.choice === "true";
+    const buttons = card.querySelectorAll(".tf-btn");
+    const st = card.querySelector(".status-text");
+    const exp = card.querySelector(".tf-explain");
+    buttons.forEach(b => b.classList.remove("is-ok", "is-bad"));
+
+    if (picked === data.ans) {
+      t.classList.add("is-ok");
+      st.textContent = "Correct";
+      st.className = "status-text status-ok";
+    } else {
+      t.classList.add("is-bad");
+      st.textContent = "Incorrect";
+      st.className = "status-text status-bad";
+    }
+    exp.classList.add("visible");
+    updateExamScoreboard();
+    return;
+  }
+
+  // Show/Hide all ID in section
+  if (t.matches(".show-sec-id") || t.matches(".hide-sec-id")) {
+    const show = t.matches(".show-sec-id");
+    const sec = t.closest("section.topic");
+    sec.querySelectorAll(".id-answer").forEach(a => a.classList.toggle("visible", show));
+    sec.querySelectorAll(".toggle-id").forEach(b => b.textContent = show ? "Hide answer" : "Reveal answer");
+    return;
+  }
+
+  // Show/Hide all ID on page
+  if (t.matches(".show-page-id") || t.matches(".hide-page-id")) {
+    const show = t.matches(".show-page-id");
+    const panel = t.closest(".module-panel");
+    panel.querySelectorAll(".id-answer").forEach(a => a.classList.toggle("visible", show));
+    panel.querySelectorAll(".toggle-id").forEach(b => b.textContent = show ? "Hide answer" : "Reveal answer");
+    return;
+  }
+
+  // Shuffle single section
+  if (t.matches(".shuffle-section")) {
+    const list = t.closest("section.topic").querySelector(".q-list");
+    shuffleNodes(list);
+    return;
+  }
+
+  // Shuffle whole page
+  if (t.matches(".shuffle-page")) {
+    const panel = t.closest(".module-panel");
+    panel.querySelectorAll(".q-list").forEach(list => shuffleNodes(list));
+    return;
+  }
+
+  // Check Enumeration
+  if (t.matches(".check-enum")) {
+    const card = t.closest(".q-enum");
+    const data = JSON.parse(decodeURIComponent(card.dataset.enum));
+    const rows = Array.from(card.querySelectorAll(".enum-row"));
+    const used = new Set();
+
+    rows.forEach((row, idx) => {
+      const inp = row.querySelector("input");
+      const st = row.querySelector(".status-text");
+      const ov = row.querySelector(".override-btn");
+      inp.classList.remove("is-ok", "is-bad");
+
+      let ok = false;
+      if (data.ordered) {
+        ok = matchesItem(inp.value, data.items[idx]);
+      } else {
+        for (let j = 0; j < data.items.length; j++) {
+          if (!used.has(j) && matchesItem(inp.value, data.items[j])) {
+            ok = true;
+            used.add(j);
+            break;
+          }
+        }
+      }
+
+      if (ok) {
+        inp.classList.add("is-ok");
+        st.textContent = "Correct";
+        st.className = "status-text status-ok";
+        ov.style.display = "none";
+      } else {
+        inp.classList.add("is-bad");
+        st.textContent = "Missed";
+        st.className = "status-text status-bad";
+        ov.style.display = "inline-block";
+      }
+    });
+
+    const rev = card.querySelector(".enum-reveal");
+    rev.innerHTML = "<strong>Answer key:</strong> " + data.items.map((it, i) => `${i + 1}) ${it.label}`).join(" · ");
+    rev.classList.add("visible");
+    return;
+  }
+
+  // Reveal Enumeration without checking
+  if (t.matches(".reveal-enum")) {
+    const card = t.closest(".q-enum");
+    const data = JSON.parse(decodeURIComponent(card.dataset.enum));
+    const rev = card.querySelector(".enum-reveal");
+    rev.innerHTML = "<strong>Answer key:</strong> " + data.items.map((it, i) => `${i + 1}) ${it.label}`).join(" · ");
+    rev.classList.toggle("visible");
+    return;
+  }
+
+  // Override Enumeration item
+  if (t.matches(".override-btn")) {
+    const row = t.closest(".enum-row");
+    const inp = row.querySelector("input");
+    const st = row.querySelector(".status-text");
+    inp.classList.remove("is-bad");
+    inp.classList.add("is-ok");
+    st.textContent = "Marked correct";
+    st.className = "status-text status-ok";
+    t.style.display = "none";
+    return;
+  }
+
+  // Check Calculation
+  if (t.matches(".check-calc")) {
+    const card = t.closest(".q-calc");
+    const data = JSON.parse(decodeURIComponent(card.dataset.calc));
+    const inp = card.querySelector(".calc-input");
+    const st = card.querySelector(".status-text");
+    const match = inp.value.replace(/,/g, "").match(/-?\d+(\.\d+)?/);
+    inp.classList.remove("is-ok", "is-bad");
+
+    if (match && Math.abs(parseFloat(match[0]) - data.expected) <= data.tol) {
+      inp.classList.add("is-ok");
+      st.textContent = "Correct";
+      st.className = "status-text status-ok";
+    } else {
+      inp.classList.add("is-bad");
+      st.textContent = "Try again or show steps";
+      st.className = "status-text status-bad";
+    }
+    updateExamScoreboard();
+    return;
+  }
+
+  // Show Formula Needed
+  if (t.matches(".toggle-formula")) {
+    const f = t.closest(".q-calc").querySelector(".calc-formula");
+    const vis = f.classList.toggle("visible");
+    if (t.textContent.startsWith("1.")) {
+      t.textContent = vis ? "Hide Formula" : "1. Formula Needed";
+    } else {
+      t.textContent = vis ? "Hide Formula" : "Formula";
+    }
+    return;
+  }
+
+  // Show Calculation steps
+  if (t.matches(".toggle-steps")) {
+    const sol = t.closest(".q-calc").querySelector(".calc-solution");
+    const vis = sol.classList.toggle("visible");
+    if (t.textContent.startsWith("2.") || t.textContent.startsWith("Hide Step")) {
+      t.textContent = vis ? "Hide Step-by-Step" : "2. Step-by-Step Solution";
+    } else {
+      t.textContent = vis ? "Hide Steps" : "Step-by-Step";
+    }
+    return;
+  }
+
+  // Clickable Word Bank term in Mock Exam Part I
+  if (t.matches(".word-bank-term")) {
+    const panel = document.getElementById("panel-exam");
+    const inputs = Array.from(panel.querySelectorAll(".exam-id-input"));
+    let target = (lastExamInput && inputs.includes(lastExamInput)) ? lastExamInput : inputs.find(inp => !inp.value.trim());
+    if (!target) target = inputs[0];
+    if (target) {
+      target.value = t.textContent;
+      target.focus();
+      syncWordBankUsed();
+      const nextEmpty = inputs.find(inp => !inp.value.trim());
+      lastExamInput = nextEmpty || null;
+    }
+    return;
+  }
+
+  // Flag / Unflag question card
+  if (t.matches(".flag-btn")) {
+    t.classList.toggle("flagged");
+    t.textContent = t.classList.contains("flagged") ? "Flagged" : "Flag";
+    saveFlaggedState();
+    updateFlagCount();
+    return;
+  }
+
+  // Toggle Rapid-Fire Recall
+  if (t.id === "toggleRapidFireBtn") {
+    const box = document.getElementById("rapidFireBox");
+    const hidden = box.classList.toggle("hidden");
+    if (!hidden && rfDeck.length === 0) initRapidFireDeck();
+    return;
+  }
+
+  // Rapid-Fire controls
+  if (t.id === "rfFlipBtn") {
+    document.getElementById("rfAnswer").classList.toggle("visible");
+    return;
+  }
+  if (t.id === "rfGotItBtn") {
+    rfDeck.shift();
+    renderRapidFireCard();
+    return;
+  }
+  if (t.id === "rfAgainBtn") {
+    const cur = rfDeck.shift();
+    if (cur) rfDeck.splice(Math.min(3, rfDeck.length), 0, cur);
+    renderRapidFireCard();
+    return;
+  }
+  if (t.id === "rfRestartBtn") {
+    initRapidFireDeck();
+    return;
+  }
+
+  // Filter Flagged / Missed Only in Master Drill
+  if (t.id === "filterFlaggedBtn") {
+    showFlaggedOnly = !showFlaggedOnly;
+    applyFlaggedFilter();
+    return;
+  }
+
+  // Type Filter in Master Drill
+  if (t.matches(".type-filter-btn")) {
+    document.querySelectorAll("#masterTypeTabs .type-filter-btn").forEach(b => b.classList.remove("active"));
+    t.classList.add("active");
+    masterTypeFilter = t.dataset.type;
+    applyFlaggedFilter();
+    return;
+  }
+});
+
+// Track focused Part I exam input & sync Word Bank used state
+let lastExamInput = null;
+document.getElementById("appRoot").addEventListener("focusin", (e) => {
+  if (e.target.matches(".exam-id-input")) lastExamInput = e.target;
+});
+document.getElementById("appRoot").addEventListener("input", (e) => {
+  if (e.target.matches(".exam-id-input")) syncWordBankUsed();
+});
+function syncWordBankUsed() {
+  const panel = document.getElementById("panel-exam");
+  if (!panel) return;
+  const typed = new Set(Array.from(panel.querySelectorAll(".exam-id-input")).map(i => normalizeText(i.value)).filter(Boolean));
+  panel.querySelectorAll(".word-bank-term").forEach(term => {
+    term.classList.toggle("used", typed.has(normalizeText(term.textContent)));
+  });
+}
+
+// Inject Flag buttons & restore persisted flagged items from localStorage
+const FLAGGED_KEY = "ecen202-flagged-v1";
+function getCardKey(card) {
+  const p = card.querySelector(".q-prompt");
+  return p ? normalizeText(p.textContent).slice(0, 90) : "";
+}
+function loadFlaggedSet() {
+  try { return new Set(JSON.parse(localStorage.getItem(FLAGGED_KEY) || "[]")); }
+  catch { return new Set(); }
+}
+function saveFlaggedState() {
+  const set = new Set();
+  document.querySelectorAll(".q-list .q-item").forEach(card => {
+    const fb = card.querySelector(".flag-btn");
+    if (fb && fb.classList.contains("flagged")) {
+      const k = getCardKey(card);
+      if (k) set.add(k);
+    }
+  });
+  localStorage.setItem(FLAGGED_KEY, JSON.stringify(Array.from(set)));
+}
+
+const savedFlagged = loadFlaggedSet();
+document.querySelectorAll(".q-list .q-item:not(.exam-id):not(.exam-tf)").forEach(card => {
+  const meta = card.querySelector(".q-meta");
+  if (meta && !meta.querySelector(".flag-btn")) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "flag-btn";
+    const k = getCardKey(card);
+    if (k && savedFlagged.has(k)) {
+      btn.classList.add("flagged");
+      btn.textContent = "Flagged";
+    } else {
+      btn.textContent = "Flag";
+    }
+    meta.appendChild(btn);
+  }
+});
+
+let showFlaggedOnly = false;
+let masterTypeFilter = "all";
+function updateFlagCount() {
+  const count = document.querySelectorAll("#masterDrillList .flag-btn.flagged").length;
+  const btn = document.getElementById("filterFlaggedBtn");
+  if (btn) btn.textContent = showFlaggedOnly ? `Show All Questions (${count} flagged)` : `Flagged / Missed Only (${count})`;
+}
+updateFlagCount();
+
+function applyFlaggedFilter() {
+  document.querySelectorAll("#masterDrillList .q-item").forEach(card => {
+    const isFlagged = card.querySelector(".flag-btn.flagged");
+    const typeMatch = masterTypeFilter === "all" || card.classList.contains(masterTypeFilter);
+    const flagMatch = !showFlaggedOnly || isFlagged;
+    card.style.display = (typeMatch && flagMatch) ? "" : "none";
+  });
+  updateFlagCount();
+}
+
+// Auto-flag missed items in Master Drill & save to localStorage
+document.getElementById("appRoot").addEventListener("click", (e) => {
+  const card = e.target.closest("#masterDrillList .q-item");
+  if (!card) return;
+  if (e.target.matches(".tf-btn.is-bad") || (e.target.matches(".check-calc") && card.querySelector(".calc-input.is-bad"))) {
+    const fb = card.querySelector(".flag-btn");
+    if (fb && !fb.classList.contains("flagged")) {
+      fb.classList.add("flagged");
+      fb.textContent = "Flagged";
+      saveFlaggedState();
+      updateFlagCount();
+    }
+  }
+});
+
+// Rapid-Fire Recall (Gizmo/Anki-style 1-by-1 loop)
+let rfDeck = [];
+function initRapidFireDeck() {
+  const ids = MODULES.flatMap(m => m.sections.flatMap(s => s.identifications.map(x => ({ type: "Identification", q: x.q, a: x.a }))));
+  const tfs = TRUE_FALSE_BANK.map(x => ({ type: "True or False", q: x.q, a: (x.ans ? "TRUE — " : "FALSE — ") + x.why }));
+  rfDeck = shuffleArray([...ids, ...tfs]);
+  renderRapidFireCard();
+}
+
+function renderRapidFireCard() {
+  const qEl = document.getElementById("rfQuestion");
+  const aEl = document.getElementById("rfAnswer");
+  const mEl = document.getElementById("rfMeta");
+  const rEl = document.getElementById("rfRemaining");
+  if (!qEl) return;
+  aEl.classList.remove("visible");
+  rEl.textContent = `Remaining: ${rfDeck.length}`;
+  if (rfDeck.length === 0) {
+    mEl.textContent = "Deck Complete";
+    qEl.textContent = "You cleared all cards in the Rapid-Fire deck. Click 'Restart deck' to drill again.";
+    aEl.textContent = "";
+    return;
+  }
+  const cur = rfDeck[0];
+  mEl.textContent = `Rapid-Fire · ${cur.type}`;
+  qEl.textContent = cur.q;
+  aEl.textContent = cur.a;
+}
+
+document.addEventListener("keydown", (e) => {
+  const box = document.getElementById("rapidFireBox");
+  const masterActive = document.getElementById("panel-master")?.classList.contains("active");
+  if (e.code === "Space" && masterActive && box && !box.classList.contains("hidden") && document.activeElement.tagName !== "INPUT") {
+    e.preventDefault();
+    document.getElementById("rfAnswer").classList.toggle("visible");
+  }
+});
+
+// Print Cram Sheet
+document.getElementById("printCramBtn").addEventListener("click", () => {
+  window.print();
+});
+
+// Theme toggle
+const themeBtn = document.getElementById("themeToggle");
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  themeBtn.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+  localStorage.setItem("ecen202-theme", theme);
+}
+const savedTheme = localStorage.getItem("ecen202-theme") ||
+  (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+applyTheme(savedTheme);
+themeBtn.addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  applyTheme(cur === "dark" ? "light" : "dark");
+});
+</script>
+</body>
+</html>
