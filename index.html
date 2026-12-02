@@ -1982,281 +1982,281 @@ const EXTRA_CALCS = {
     {
       q: "P5.6 (b): Find the quarter-wave (Marconi) antenna length in km for a 4-kHz audio tone sent directly without modulation.",
       expected: 18.75, unit: "km", tol: 0.1,
-      formula: "λ = c / f  ;  L = λ / 4",
-      given: "c = 3 × 10⁸ m/s, f = 4 kHz = 4,000 Hz",
-      work: "1. λ = (3 × 10⁸) / 4,000 = 75,000 m = 75 km\n2. L = λ / 4 = 75 km / 4 = 18.75 km",
-      answer: "18.75 km (impractical — proves why modulation is needed)"
+      formula: "$\\lambda = \\frac{c}{f}$ &nbsp;|&nbsp; $L = \\frac{\\lambda}{4}$",
+      given: "$c = 3 \\times 10^8\\text{ m/s}$, &nbsp; $f = 4\\text{ kHz} = 4{,}000\\text{ Hz}$",
+      work: "1. First find the full wavelength $\\lambda$ using the speed of light:\n   $\\lambda = \\frac{3 \\times 10^8}{4{,}000} = 75{,}000\\text{ m} = 75\\text{ km}$\n2. A Marconi antenna is a quarter-wavelength ($\\lambda/4$), so divide by 4:\n   $L = \\frac{75\\text{ km}}{4} = 18.75\\text{ km}$ (impractical — proves why modulation is needed!)",
+      answer: "$18.75\\text{ km}$"
     }
   ],
   "m5-s3": [
     {
       q: "ECE Board Exam Apr 2004: An AM signal has fc = 150 MHz, fm = 3 MHz, Ec = 40 V peak, and Em = 30 V peak. Calculate the peak voltage of the lower sideband frequency.",
       expected: 15, unit: "V", tol: 0.1,
-      formula: "VLSB = Em / 2 = (m · Ec) / 2",
-      given: "Ec = 40 V peak, Em = 30 V peak",
-      work: "1. VLSB = Em / 2 = 30 / 2 = 15 V\n   (Check: m = 30 / 40 = 0.75; mEc / 2 = 0.75 × 40 / 2 = 15 V)",
-      answer: "15 V"
+      formula: "$V_{LSB} = \\frac{E_m}{2} = \\frac{mE_c}{2}$",
+      given: "$E_c = 40\\text{ V peak}$, &nbsp; $E_m = 30\\text{ V peak}$",
+      work: "1. Each sideband (USB and LSB) carries half the modulating peak voltage $E_m$:\n   $V_{LSB} = \\frac{E_m}{2} = \\frac{30}{2} = 15\\text{ V}$\n2. (Alternative check using $m$): $m = \\frac{30}{40} = 0.75$, so $\\frac{mE_c}{2} = \\frac{0.75 \\times 40}{2} = 15\\text{ V}$",
+      answer: "$15\\text{ V}$"
     },
     {
       q: "P5.3: A 1-MHz carrier is modulated by speech from 300 Hz to 3.4 kHz. Find the LSB range, USB range, and bandwidth (in kHz).",
       expected: 6.8, unit: "kHz", tol: 0.05,
-      formula: "LSB = fc − fm  |  USB = fc + fm  |  BW = 2 × fm(max)",
-      given: "fc = 1000 kHz, fm = 0.3 kHz to 3.4 kHz",
-      work: "1. LSB = (1000 − 3.4) to (1000 − 0.3) = 996.6 kHz to 999.7 kHz\n2. USB = (1000 + 0.3) to (1000 + 3.4) = 1000.3 kHz to 1003.4 kHz\n3. BW = 2 × 3.4 kHz = 6.8 kHz",
-      answer: "6.8 kHz"
+      formula: "$LSB = f_c - f_m$ &nbsp;|&nbsp; $USB = f_c + f_m$ &nbsp;|&nbsp; $BW = 2f_{m(\\max)}$",
+      given: "$f_c = 1{,}000\\text{ kHz}$, &nbsp; $f_m = 0.3\\text{ kHz}$ to $3.4\\text{ kHz}$",
+      work: "1. Subtract the speech range from $f_c$ to get the Lower Sideband (LSB):\n   $LSB = (1000 - 3.4)\\text{ to }(1000 - 0.3) = 996.6\\text{ to }999.7\\text{ kHz}$\n2. Add the speech range to $f_c$ to get the Upper Sideband (USB):\n   $USB = (1000 + 0.3)\\text{ to }(1000 + 3.4) = 1000.3\\text{ to }1003.4\\text{ kHz}$\n3. Bandwidth is twice the highest modulating frequency ($3.4\\text{ kHz}$):\n   $BW = 2 \\times 3.4\\text{ kHz} = 6.8\\text{ kHz}$",
+      answer: "$6.8\\text{ kHz}$"
     },
     {
       q: "P5.5 (Equation Writing): A carrier of 5 V rms and 1 MHz is modulated by a 1-kHz tone of 2 V rms. Find m and write the expanded AM wave equation.",
       expected: 0.4, unit: "", tol: 0.01,
-      formula: "Vp = √2 · Vrms  |  m = Em / Ec  |  eAM = Ec sin(ωct) + (Em/2)cos(ωc−ωm)t − (Em/2)cos(ωc+ωm)t",
-      given: "Ec(rms) = 5 V, Em(rms) = 2 V, fc = 1 MHz, fm = 1 kHz",
-      work: "1. Ec = 5√2 = 7.07 V peak  |  Em = 2√2 = 2.83 V peak\n2. m = 2.83 / 7.07 = 0.4\n3. Sideband peak = Em / 2 = 2.83 / 2 = 1.414 V\n4. LSB = 999 kHz, USB = 1001 kHz",
-      answer: "m = 0.4; eAM(t) = 7.07 sin 2π(10⁶)t + 1.414 cos 2π(999 kHz)t − 1.414 cos 2π(1001 kHz)t"
+      formula: "$V_p = \\sqrt{2}\\,V_{\\text{rms}}$ &nbsp;|&nbsp; $m = \\frac{E_m}{E_c}$ &nbsp;|&nbsp; $e_{AM} = E_c\\sin\\omega_c t + \\frac{E_m}{2}\\cos(\\omega_c-\\omega_m)t - \\frac{E_m}{2}\\cos(\\omega_c+\\omega_m)t$",
+      given: "$E_{c(\\text{rms})} = 5\\text{ V}$, &nbsp; $E_{m(\\text{rms})} = 2\\text{ V}$, &nbsp; $f_c = 1\\text{ MHz}$, &nbsp; $f_m = 1\\text{ kHz}$",
+      work: "1. Standard AM equations use PEAK voltages, so convert both RMS values by multiplying by $\\sqrt{2}$:\n   $E_c = 5\\sqrt{2} = 7.07\\text{ V peak}$, &nbsp; $E_m = 2\\sqrt{2} = 2.83\\text{ V peak}$\n2. Compute modulation index $m$:\n   $m = \\frac{2.83}{7.07} = 0.4$\n3. Find each sideband's peak amplitude ($E_m / 2$) and frequencies ($f_c \\pm f_m$):\n   $V_{sb} = \\frac{2.83}{2} = 1.414\\text{ V}$, &nbsp; $f_{LSB} = 999\\text{ kHz}$, &nbsp; $f_{USB} = 1001\\text{ kHz}$",
+      answer: "$m = 0.4$; &nbsp; $e_{AM}(t) = 7.07\\sin 2\\pi(10^6)t + 1.414\\cos 2\\pi(999\\text{ kHz})t - 1.414\\cos 2\\pi(1001\\text{ kHz})t$"
     },
     {
       q: "P5.9 (Equation Writing): Write the AM equation for Ec = 10 V, Em = 4 V, fc = 500 kHz, fm = 2 kHz.",
-      formula: "eAM(t) = Ec sin(2πfct) + (mEc/2)cos 2π(fc−fm)t − (mEc/2)cos 2π(fc+fm)t",
-      given: "Ec = 10 V, Em = 4 V, fc = 500 kHz, fm = 2 kHz",
-      work: "1. m = 4 / 10 = 0.4\n2. Sideband amplitude = Em / 2 = 4 / 2 = 2 V\n3. fc − fm = 498 kHz  |  fc + fm = 502 kHz",
-      answer: "eAM(t) = 10 sin 2π(500 kHz)t + 2 cos 2π(498 kHz)t − 2 cos 2π(502 kHz)t"
+      formula: "$e_{AM}(t) = E_c\\sin(2\\pi f_c t) + \\frac{E_m}{2}\\cos 2\\pi(f_c - f_m)t - \\frac{E_m}{2}\\cos 2\\pi(f_c + f_m)t$",
+      given: "$E_c = 10\\text{ V}$, &nbsp; $E_m = 4\\text{ V}$, &nbsp; $f_c = 500\\text{ kHz}$, &nbsp; $f_m = 2\\text{ kHz}$",
+      work: "1. Find sideband peak amplitude (half of $E_m$):\n   $V_{sb} = \\frac{E_m}{2} = \\frac{4}{2} = 2\\text{ V}$\n2. Find sideband frequencies:\n   $f_{LSB} = 500 - 2 = 498\\text{ kHz}$, &nbsp; $f_{USB} = 500 + 2 = 502\\text{ kHz}$\n3. Plug $E_c$, $V_{sb}$, $f_c$, $f_{LSB}$, and $f_{USB}$ into the expanded AM equation.",
+      answer: "$e_{AM}(t) = 10\\sin 2\\pi(500\\text{ kHz})t + 2\\cos 2\\pi(498\\text{ kHz})t - 2\\cos 2\\pi(502\\text{ kHz})t$"
     },
     {
       q: "Ex 5.5: A 500-kHz, 20-Vp carrier is modulated by a 10-kHz signal causing ±7.5 Vp change in the output wave. Find %M.",
       expected: 37.5, unit: "%", tol: 0.2,
-      formula: "m = Em / Ec  |  %M = 100 × m",
-      given: "Ec = 20 Vp, Em = 7.5 Vp",
-      work: "1. m = 7.5 / 20 = 0.375\n2. %M = 37.5%\n3. Side frequencies: 490 kHz and 510 kHz, each 3.75 Vp",
-      answer: "37.5% (side frequencies 490 & 510 kHz at 3.75 Vp)"
+      formula: "$m = \\frac{E_m}{E_c}$ &nbsp;|&nbsp; $\\%M = 100 \\times m$",
+      given: "$E_c = 20\\text{ V}_p$, &nbsp; $E_m = 7.5\\text{ V}_p$ (the $\\pm$ change is $E_m$)",
+      work: "1. Divide the peak variation $E_m$ by carrier peak $E_c$:\n   $m = \\frac{7.5}{20} = 0.375$\n2. Multiply by 100 to convert to percent modulation:\n   $\\%M = 0.375 \\times 100\\% = 37.5\\%$\n3. (Side frequencies: $500 \\pm 10 = 490$ &amp; $510\\text{ kHz}$, each $\\frac{7.5}{2} = 3.75\\text{ V}_p$)",
+      answer: "$37.5\\%$"
     }
   ],
   "m5-s4": [
     {
       q: "P5.1: A carrier of 15 V peak is modulated by a 6-V peak signal. Find m, %M, Vmax, Vmin, and each side-frequency voltage.",
       expected: 0.4, unit: "", tol: 0.01,
-      formula: "m = Em/Ec  |  Vmax = Ec + Em  |  Vmin = Ec − Em  |  Vsb = mEc/2",
-      given: "Ec = 15 V, Em = 6 V",
-      work: "1. m = 6 / 15 = 0.4 (%M = 40%)\n2. Vmax = 15 + 6 = 21 V\n3. Vmin = 15 − 6 = 9 V\n4. Each side frequency = 0.4(15)/2 = 3 V",
-      answer: "m = 0.4 (40%), Vmax = 21 V, Vmin = 9 V, Vsb = 3 V"
+      formula: "$m = \\frac{E_m}{E_c}$ &nbsp;|&nbsp; $V_{\\max} = E_c + E_m$ &nbsp;|&nbsp; $V_{\\min} = E_c - E_m$ &nbsp;|&nbsp; $V_{sb} = \\frac{mE_c}{2}$",
+      given: "$E_c = 15\\text{ V}$, &nbsp; $E_m = 6\\text{ V}$",
+      work: "1. Modulation index $m$:\n   $m = \\frac{6}{15} = 0.4$ ($\\%M = 40\\%$)\n2. Envelope max and min (carrier swings $\\pm E_m$ around $E_c$):\n   $V_{\\max} = 15 + 6 = 21\\text{ V}$, &nbsp; $V_{\\min} = 15 - 6 = 9\\text{ V}$\n3. Each side frequency amplitude:\n   $V_{sb} = \\frac{0.4 \\times 15}{2} = 3\\text{ V}$",
+      answer: "$m = 0.4$ ($40\\%$), $V_{\\max}=21\\text{ V}$, $V_{\\min}=9\\text{ V}$, $V_{sb}=3\\text{ V}$"
     },
     {
       q: "P5.11: The highest peak of an AM wave is 120 V and the modulating signal is 40 V peak. Find Ec.",
       expected: 80, unit: "V", tol: 0.5,
-      formula: "Vmax = Ec + Em  →  Ec = Vmax − Em  |  m = Em / Ec",
-      given: "Vmax = 120 V, Em = 40 V",
-      work: "1. Ec = 120 − 40 = 80 V\n2. m = 40 / 80 = 0.5 (50%)\n3. Vmin = 80 − 40 = 40 V",
-      answer: "Ec = 80 V (m = 0.5, Vmin = 40 V)"
+      formula: "$V_{\\max} = E_c + E_m \\;\\rightarrow\\; E_c = V_{\\max} - E_m$",
+      given: "$V_{\\max} = 120\\text{ V}$, &nbsp; $E_m = 40\\text{ V}$",
+      work: "1. Since $V_{\\max}$ is the carrier plus modulating peak, subtract $E_m$ to get $E_c$:\n   $E_c = 120 - 40 = 80\\text{ V}$\n2. Check $m$ and $V_{\\min}$:\n   $m = \\frac{40}{80} = 0.5$, &nbsp; $V_{\\min} = 80 - 40 = 40\\text{ V}$",
+      answer: "$E_c = 80\\text{ V}$"
     },
     {
       q: "Slide Prob 8: Calculate m if the maximum peak voltage of a modulated wave is 150 V and the modulating signal voltage is 50 V peak.",
       expected: 0.5, unit: "", tol: 0.01,
-      formula: "Ec = Vmax − Em  |  m = Em / Ec",
-      given: "Vmax = 150 V, Em = 50 V",
-      work: "1. Ec = 150 − 50 = 100 V\n2. m = 50 / 100 = 0.5",
-      answer: "m = 0.5 (50%)"
+      formula: "$E_c = V_{\\max} - E_m$ &nbsp;|&nbsp; $m = \\frac{E_m}{E_c}$",
+      given: "$V_{\\max} = 150\\text{ V}$, &nbsp; $E_m = 50\\text{ V}$",
+      work: "1. First recover the unmodulated carrier peak $E_c$:\n   $E_c = 150 - 50 = 100\\text{ V}$\n2. Divide $E_m$ by $E_c$:\n   $m = \\frac{50}{100} = 0.5$",
+      answer: "$m = 0.5$ ($50\\%$)"
     }
   ],
   "m6-s1": [
     {
       q: "P6.1: A 250-W carrier is modulated 70%. Find the modulator efficiency η (in %).",
       expected: 19.68, unit: "%", tol: 0.2,
-      formula: "PT = Pc(1 + m²/2)  |  Psbt = Pc m²/2  |  η = m² / (2 + m²) × 100%",
-      given: "Pc = 250 W, m = 0.70",
-      work: "1. PT = 250(1 + 0.49/2) = 311.25 W\n2. Each sideband = 250(0.49)/4 = 30.625 W  |  Psbt = 61.25 W\n3. η = (61.25 / 311.25) × 100% = 19.68%",
-      answer: "19.68% (PT = 311.25 W, Psbt = 61.25 W)"
+      formula: "$P_T = P_c\\left(1 + \\frac{m^2}{2}\\right)$ &nbsp;|&nbsp; $P_{sbt} = \\frac{P_c m^2}{2}$ &nbsp;|&nbsp; $\\eta = \\frac{m^2}{2 + m^2} \\times 100\\%$",
+      given: "$P_c = 250\\text{ W}$, &nbsp; $m = 70\\% = 0.70$",
+      work: "1. Compute total transmitted power $P_T$:\n   $P_T = 250\\left(1 + \\frac{0.70^2}{2}\\right) = 250(1 + 0.245) = 311.25\\text{ W}$\n2. Compute total sideband (useful information) power $P_{sbt}$:\n   $P_{sbt} = \\frac{250(0.49)}{2} = 61.25\\text{ W}$\n3. Efficiency is the fraction of total power in the sidebands:\n   $\\eta = \\frac{61.25}{311.25} \\times 100\\% = 19.68\\%$",
+      answer: "$19.68\\%$ ($P_T = 311.25\\text{ W}$, $P_{sbt} = 61.25\\text{ W}$)"
     },
     {
       q: "P6.6: At 100% modulation, the two sidebands together carry 500 W. Find the total transmitted power PT (in W).",
       expected: 1500, unit: "W", tol: 1,
-      formula: "Psbt = Pc m² / 2  |  PT = Pc + Psbt",
-      given: "Psbt = 500 W, m = 1",
-      work: "1. 500 = Pc(1)² / 2  →  Pc = 1000 W\n2. PT = 1000 + 500 = 1500 W\n3. η = 500 / 1500 = 33.33%",
-      answer: "1500 W (Pc = 1000 W, η = 33.33%)"
+      formula: "$P_{sbt} = \\frac{P_c m^2}{2}$ &nbsp;|&nbsp; $P_T = P_c + P_{sbt}$",
+      given: "$P_{sbt} = 500\\text{ W}$, &nbsp; $m = 100\\% = 1$",
+      work: "1. Use the total sideband formula to solve for carrier power $P_c$:\n   $500 = \\frac{P_c(1)^2}{2} \\;\\rightarrow\\; P_c = 500 \\times 2 = 1000\\text{ W}$\n2. Add carrier power and sideband power to get $P_T$:\n   $P_T = 1000 + 500 = 1500\\text{ W}$",
+      answer: "$1500\\text{ W}$"
     },
     {
       q: "P6.8: At m = 0.5, what percentage of the total AM power is in the carrier?",
       expected: 88.89, unit: "%", tol: 0.2,
-      formula: "Pc / PT = 1 / (1 + m²/2)",
-      given: "m = 0.5",
-      work: "1. 1 + m²/2 = 1 + 0.25/2 = 1.125\n2. Pc / PT = 1 / 1.125 = 0.8889 = 88.89%",
-      answer: "88.89%"
+      formula: "$\\frac{P_c}{P_T} = \\frac{1}{1 + \\frac{m^2}{2}}$",
+      given: "$m = 0.5$",
+      work: "1. Compute the denominator $1 + \\frac{m^2}{2}$:\n   $1 + \\frac{0.5^2}{2} = 1 + \\frac{0.25}{2} = 1.125$\n2. Divide 1 by $1.125$ and convert to percent:\n   $\\frac{P_c}{P_T} = \\frac{1}{1.125} = 0.8889 = 88.89\\%$",
+      answer: "$88.89\\%$"
     },
     {
       q: "P6.10: At m = 0.5, each sideband carries 12.5 W. Find the total transmitted power PT (in W).",
       expected: 225, unit: "W", tol: 0.5,
-      formula: "PLSB = Pc m² / 4  |  PT = Pc(1 + m²/2)",
-      given: "PLSB = 12.5 W, m = 0.5",
-      work: "1. Pc(0.25) / 4 = 12.5  →  Pc = 200 W\n2. PT = 200 + 12.5 + 12.5 = 225 W",
-      answer: "225 W (Pc = 200 W)"
+      formula: "$P_{LSB} = \\frac{P_c m^2}{4}$ &nbsp;|&nbsp; $P_T = P_c + P_{LSB} + P_{USB}$",
+      given: "$P_{LSB} = 12.5\\text{ W}$, &nbsp; $m = 0.5$",
+      work: "1. Use one-sideband formula to find $P_c$:\n   $12.5 = \\frac{P_c(0.5)^2}{4} = \\frac{0.25 P_c}{4} \\;\\rightarrow\\; P_c = \\frac{12.5 \\times 4}{0.25} = 200\\text{ W}$\n2. Both sidebands are equal ($12.5\\text{ W}$ each), so add everything:\n   $P_T = 200 + 12.5 + 12.5 = 225\\text{ W}$",
+      answer: "$225\\text{ W}$"
     },
     {
       q: "Ex 6.2: An AM broadcast transmitter has a carrier power of 50 kW. What total power is produced with 80% modulation (in kW)?",
       expected: 66, unit: "kW", tol: 0.2,
-      formula: "PT = Pc(1 + m²/2)",
-      given: "Pc = 50 kW, m = 0.8",
-      work: "1. PT = 50(1 + 0.64/2) = 50(1.32) = 66 kW",
-      answer: "66 kW"
+      formula: "$P_T = P_c\\left(1 + \\frac{m^2}{2}\\right)$",
+      given: "$P_c = 50\\text{ kW}$, &nbsp; $m = 80\\% = 0.80$",
+      work: "1. Compute $\\frac{m^2}{2}$:\n   $\\frac{0.80^2}{2} = \\frac{0.64}{2} = 0.32$\n2. Multiply $P_c$ by $(1 + 0.32)$:\n   $P_T = 50 \\times 1.32 = 66\\text{ kW}$",
+      answer: "$66\\text{ kW}$"
     },
     {
       q: "Ex 6.3: An AM transmitter is tuned to 50% modulation with Pc = 500 W. Find the audio (sideband) power Psbt (in W).",
       expected: 62.5, unit: "W", tol: 0.2,
-      formula: "Psbt = Pc m² / 2  |  PT = Pc + Psbt",
-      given: "Pc = 500 W, m = 0.5",
-      work: "1. Psbt = 500(0.25) / 2 = 62.5 W\n2. Modulated total power PT = 500 + 62.5 = 562.5 W",
-      answer: "62.5 W (PT = 562.5 W)"
+      formula: "$P_{sbt} = \\frac{P_c m^2}{2}$",
+      given: "$P_c = 500\\text{ W}$, &nbsp; $m = 50\\% = 0.50$",
+      work: "1. 'Audio' or 'information' power always means total sideband power $P_{sbt}$:\n   $P_{sbt} = \\frac{500 \\times 0.50^2}{2} = \\frac{500 \\times 0.25}{2} = 62.5\\text{ W}$",
+      answer: "$62.5\\text{ W}$"
     },
     {
       q: "Slide Prob 8: An antenna has Z = 40 Ω, unmodulated current Ic = 4.8 A, and modulation is 90%. Calculate PT (in W).",
       expected: 1294.85, unit: "W", tol: 2,
-      formula: "Pc = Ic² R  |  PT = Pc(1 + m²/2)",
-      given: "Ic = 4.8 A, R = 40 Ω, m = 0.9",
-      work: "1. Pc = 4.8² × 40 = 921.6 W\n2. PT = 921.6(1 + 0.81/2) = 921.6 × 1.405 = 1294.85 W\n3. Sideband power = 1294.85 − 921.6 = 373.25 W",
-      answer: "1294.85 W (Pc = 921.6 W)"
+      formula: "$P_c = I_c^2 R$ &nbsp;|&nbsp; $P_T = P_c\\left(1 + \\frac{m^2}{2}\\right)$",
+      given: "$I_c = 4.8\\text{ A}$, &nbsp; $R = 40\\,\\Omega$, &nbsp; $m = 90\\% = 0.90$",
+      work: "1. First find unmodulated carrier power $P_c$ from $I_c$ and $R$:\n   $P_c = (4.8)^2 \\times 40 = 23.04 \\times 40 = 921.6\\text{ W}$\n2. Compute the modulation power factor:\n   $1 + \\frac{0.90^2}{2} = 1 + \\frac{0.81}{2} = 1.405$\n3. Multiply to get $P_T$:\n   $P_T = 921.6 \\times 1.405 = 1294.85\\text{ W}$",
+      answer: "$1294.85\\text{ W}$"
     }
   ],
   "m6-s2": [
     {
       q: "P6.9: A carrier of 50 V peak is modulated 60%. Find the peak voltage of the modulated carrier ET (in V).",
       expected: 54.31, unit: "V", tol: 0.2,
-      formula: "ET = Ec √(1 + m²/2)",
-      given: "Ec = 50 V, m = 0.6",
-      work: "1. ET = 50 √(1 + 0.36/2) = 50 √1.18 = 54.31 V",
-      answer: "54.31 V"
+      formula: "$E_T = E_c\\sqrt{1 + \\frac{m^2}{2}}$",
+      given: "$E_c = 50\\text{ V peak}$, &nbsp; $m = 60\\% = 0.60$",
+      work: "1. Compute $1 + \\frac{m^2}{2}$ (note: voltage/current use the square root!):\n   $1 + \\frac{0.60^2}{2} = 1 + \\frac{0.36}{2} = 1.18$\n2. Take the square root and multiply by $E_c$:\n   $E_T = 50\\sqrt{1.18} = 50(1.0863) = 54.31\\text{ V}$",
+      answer: "$54.31\\text{ V}$"
     },
     {
       q: "P6.4: An antenna current of 4 A (carrier only) rises to 4.6 A when modulated. Find the percent modulation (%M).",
       expected: 80.3, unit: "%", tol: 0.4,
-      formula: "m = √[ 2 × ((IT / Ic)² − 1) ]",
-      given: "Ic = 4 A, IT = 4.6 A",
-      work: "1. (IT / Ic)² = (4.6 / 4)² = 1.3225\n2. m = √[2 × (1.3225 − 1)] = √0.645 = 0.8031\n3. %M = 80.3%",
-      answer: "80.3%"
+      formula: "$m = \\sqrt{2\\left[\\left(\\frac{I_T}{I_c}\\right)^2 - 1\\right]}$ &nbsp;|&nbsp; $\\%M = m \\times 100\\%$",
+      given: "$I_c = 4\\text{ A}$, &nbsp; $I_T = 4.6\\text{ A}$",
+      work: "1. Compute the current ratio squared:\n   $\\left(\\frac{4.6}{4}\\right)^2 = (1.15)^2 = 1.3225$\n2. Subtract 1 and multiply by 2:\n   $2(1.3225 - 1) = 2(0.3225) = 0.645$\n3. Take square root and convert to percent:\n   $m = \\sqrt{0.645} = 0.8031 \\rightarrow 80.3\\%$",
+      answer: "$80.3\\%$"
     },
     {
       q: "P6.5: An unmodulated carrier gives 6 A in an antenna. What is the antenna current IT at 100% modulation (in A)?",
       expected: 7.35, unit: "A", tol: 0.05,
-      formula: "IT = Ic √(1 + m²/2)",
-      given: "Ic = 6 A, m = 1",
-      work: "1. IT = 6 √(1 + 1/2) = 6 √1.5 = 7.35 A",
-      answer: "7.35 A"
+      formula: "$I_T = I_c\\sqrt{1 + \\frac{m^2}{2}}$",
+      given: "$I_c = 6\\text{ A}$, &nbsp; $m = 100\\% = 1$",
+      work: "1. Compute $1 + \\frac{m^2}{2}$:\n   $1 + \\frac{1^2}{2} = 1.5$\n2. Take square root and multiply by $I_c$:\n   $I_T = 6\\sqrt{1.5} = 6(1.2247) = 7.35\\text{ A}$",
+      answer: "$7.35\\text{ A}$"
     },
     {
       q: "P6.11: A 100-W carrier is modulated 80%. Find the average power PT and the Peak Envelope Power (PEP) in W.",
       expected: 324, unit: "W", tol: 0.5,
-      formula: "PT = Pc(1 + m²/2)  |  PEP = Pc(1 + m)²",
-      given: "Pc = 100 W, m = 0.8",
-      work: "1. Average PT = 100(1 + 0.64/2) = 132 W\n2. PEP = 100(1 + 0.8)² = 100(3.24) = 324 W",
-      answer: "PEP = 324 W (Average PT = 132 W)"
+      formula: "$P_T = P_c\\left(1 + \\frac{m^2}{2}\\right)$ &nbsp;|&nbsp; $PEP = P_c(1 + m)^2$",
+      given: "$P_c = 100\\text{ W}$, &nbsp; $m = 80\\% = 0.80$",
+      work: "1. Average power $P_T$:\n   $P_T = 100\\left(1 + \\frac{0.8^2}{2}\\right) = 100(1.32) = 132\\text{ W}$\n2. Peak Envelope Power $PEP$ (power at highest envelope crest):\n   $PEP = 100(1 + 0.8)^2 = 100(1.8)^2 = 100(3.24) = 324\\text{ W}$",
+      answer: "$PEP = 324\\text{ W}$ ($P_T = 132\\text{ W}$)"
     }
   ],
   "m7-s2": [
     {
       q: "P7.2: A 50-W SSB transmitter is equivalent to a conventional AM transmitter (m = 1) with what carrier power Pc (in W)?",
       expected: 200, unit: "W", tol: 0.5,
-      formula: "Pc = 4 × PSSB (4:1 advantage at m = 1)",
-      given: "PSSB = 50 W, m = 1",
-      work: "1. Pc = 4 × 50 = 200 W",
-      answer: "200 W"
+      formula: "$P_c = 4 \\times P_{SSB}$ (4:1 power advantage at $m = 1$)",
+      given: "$P_{SSB} = 50\\text{ W}$, &nbsp; $m = 1$",
+      work: "1. At $m = 1$, one AM sideband has power $P_c / 4$. To match $50\\text{ W}$ in one sideband, an AM carrier must be $4\\times$ larger:\n   $P_c = 4 \\times 50 = 200\\text{ W}$",
+      answer: "$200\\text{ W}$"
     },
     {
       q: "Ex 7.4: An SSB transmitter has a 24-V dc supply and reaches 9.3 A on voice peaks. What is the Peak Envelope Power (PEP) in W?",
       expected: 223.2, unit: "W", tol: 0.5,
-      formula: "PEP = Vdc × Imax  |  Voice Pavg ≈ PEP/3 to PEP/4",
-      given: "Vdc = 24 V, Imax = 9.3 A",
-      work: "1. PEP = 24 × 9.3 = 223.2 W\n2. Average voice power ≈ 223.2/4 to 223.2/3 = 55.8 W to 74.4 W",
-      answer: "223.2 W"
+      formula: "$PEP = V_{dc} \\times I_{\\max}$",
+      given: "$V_{dc} = 24\\text{ V}$, &nbsp; $I_{\\max} = 9.3\\text{ A}$",
+      work: "1. Multiply DC supply voltage by peak voice current:\n   $PEP = 24 \\times 9.3 = 223.2\\text{ W}$\n2. (Rule of thumb: average voice power is $PEP/4$ to $PEP/3 = 55.8\\text{ to }74.4\\text{ W}$)",
+      answer: "$223.2\\text{ W}$"
     },
     {
       q: "P7.9: The PEP of a voice SSB transmitter is 150 W. Estimate the minimum average power (PEP/4) in W.",
       expected: 37.5, unit: "W", tol: 0.5,
-      formula: "Voice SSB Pavg ≈ PEP / 3 to PEP / 4",
-      given: "PEP = 150 W",
-      work: "1. Lower bound: 150 / 4 = 37.5 W\n2. Upper bound: 150 / 3 = 50 W",
-      answer: "37.5 W to 50 W"
+      formula: "$P_{\\text{avg(voice)}} \\approx \\frac{PEP}{4} \\text{ to } \\frac{PEP}{3}$",
+      given: "$PEP = 150\\text{ W}$",
+      work: "1. Divide PEP by 4 for the lower bound of voice average power:\n   $P_{\\text{avg(min)}} = \\frac{150}{4} = 37.5\\text{ W}$ (upper bound: $\\frac{150}{3} = 50\\text{ W}$)",
+      answer: "$37.5\\text{ W}$ (range $37.5\\text{–}50\\text{ W}$)"
     }
   ],
   "m7-s3": [
     {
       q: "P7.4: Find the total power of an H3E (SSBFC) signal with Pc = 1 kW and m = 0.8 (in W).",
       expected: 1160, unit: "W", tol: 1,
-      formula: "PT(H3E) = Pc + (Pc m² / 4)",
-      given: "Pc = 1000 W, m = 0.8",
-      work: "1. Sideband power = 1000(0.64) / 4 = 160 W\n2. PT = 1000 + 160 = 1160 W",
-      answer: "1160 W"
+      formula: "$P_{T(H3E)} = P_c + \\frac{P_c m^2}{4}$",
+      given: "$P_c = 1\\text{ kW} = 1{,}000\\text{ W}$, &nbsp; $m = 0.8$",
+      work: "1. H3E transmits the FULL carrier plus ONE sideband. First find one sideband's power:\n   $P_{sb} = \\frac{1000(0.8)^2}{4} = \\frac{1000(0.64)}{4} = 160\\text{ W}$\n2. Add the full carrier power:\n   $P_T = 1000 + 160 = 1160\\text{ W}$",
+      answer: "$1160\\text{ W}$"
     },
     {
       q: "P7.5: An R3E signal has a carrier reduced to 20% of Pc = 500 W, with m = 0.5. Find the total power (in W).",
       expected: 131.25, unit: "W", tol: 0.2,
-      formula: "PT(R3E) = (% · Pc) + (Pc m² / 4)",
-      given: "Pc = 500 W, carrier = 20%, m = 0.5",
-      work: "1. Reduced carrier = 0.20 × 500 = 100 W\n2. Sideband = 500(0.25) / 4 = 31.25 W\n3. PT = 100 + 31.25 = 131.25 W",
-      answer: "131.25 W"
+      formula: "$P_{T(R3E)} = (\\% \\cdot P_c) + \\frac{P_c m^2}{4}$",
+      given: "$P_c = 500\\text{ W}$, &nbsp; $\\text{carrier} = 20\\%$, &nbsp; $m = 0.5$",
+      work: "1. Find the reduced carrier power ($20\\%$ of $500\\text{ W}$):\n   $P_{c(\\text{red})} = 0.20 \\times 500 = 100\\text{ W}$\n2. Find one sideband's power:\n   $P_{sb} = \\frac{500(0.5)^2}{4} = \\frac{500(0.25)}{4} = 31.25\\text{ W}$\n3. Add them together:\n   $P_T = 100 + 31.25 = 131.25\\text{ W}$",
+      answer: "$131.25\\text{ W}$"
     },
     {
       q: "P7.1: A conventional AM transmitter has Pc = 800 W and m = 0.6. Find the percent power saving of SSB compared with AM.",
       expected: 92.37, unit: "%", tol: 0.2,
-      formula: "PT(AM) = Pc(1 + m²/2)  |  PT(SSB) = Pc m²/4  |  %PS = (PT(AM) − PT(SSB)) / PT(AM) × 100%",
-      given: "Pc = 800 W, m = 0.6",
-      work: "1. PT(AM) = 800(1 + 0.36/2) = 944 W\n2. PT(DSBSC) = 800(0.36)/2 = 144 W\n3. PT(SSB) = 800(0.36)/4 = 72 W\n4. %PS = (944 − 72) / 944 × 100% = 92.37%",
-      answer: "92.37% (AM = 944 W, DSBSC = 144 W, SSB = 72 W)"
+      formula: "$P_{T(\\text{AM})} = P_c\\left(1 + \\frac{m^2}{2}\\right)$ &nbsp;|&nbsp; $P_{SSB} = \\frac{P_c m^2}{4}$ &nbsp;|&nbsp; $\\%PS = \\frac{P_{T(\\text{AM})} - P_{SSB}}{P_{T(\\text{AM})}} \\times 100\\%$",
+      given: "$P_c = 800\\text{ W}$, &nbsp; $m = 0.6$",
+      work: "1. Find conventional AM total power:\n   $P_{T(\\text{AM})} = 800\\left(1 + \\frac{0.6^2}{2}\\right) = 800(1.18) = 944\\text{ W}$\n2. Find SSB (one sideband only) power:\n   $P_{SSB} = \\frac{800(0.36)}{4} = 72\\text{ W}$\n3. Compute percent power saved:\n   $\\%PS = \\frac{944 - 72}{944} \\times 100\\% = \\frac{872}{944} \\times 100\\% = 92.37\\%$",
+      answer: "$92.37\\%$"
     }
   ],
   "m8-s1": [
     {
       q: "Ex 8.1: A transmitter radiates 9 kW unmodulated and 10.125 kW when modulated by one sine wave. If a second 40% tone is added simultaneously, find the new PT (in kW).",
       expected: 10.845, unit: "kW", tol: 0.05,
-      formula: "PT = Pc(1 + m1²/2)  |  mT = √(m1² + m2²)  |  PT(new) = Pc(1 + mT²/2)",
-      given: "Pc = 9 kW, PT1 = 10.125 kW, m2 = 0.4",
-      work: "1. 10.125 / 9 = 1.125 = 1 + m1²/2  →  m1² = 0.25  →  m1 = 0.5\n2. mT = √(0.5² + 0.4²) = √0.41 = 0.6403\n3. PT(new) = 9(1 + 0.41/2) = 9(1.205) = 10.845 kW",
-      answer: "10.845 kW"
+      formula: "$P_T = P_c\\left(1 + \\frac{m_1^2}{2}\\right)$ &nbsp;|&nbsp; $m_T = \\sqrt{m_1^2 + m_2^2}$ &nbsp;|&nbsp; $P_{T(\\text{new})} = P_c\\left(1 + \\frac{m_T^2}{2}\\right)$",
+      given: "$P_c = 9\\text{ kW}$, &nbsp; $P_{T1} = 10.125\\text{ kW}$, &nbsp; $m_2 = 40\\% = 0.4$",
+      work: "1. First find $m_1$ from the single-tone power ratio:\n   $\\frac{10.125}{9} = 1.125 = 1 + \\frac{m_1^2}{2} \\;\\rightarrow\\; \\frac{m_1^2}{2} = 0.125 \\;\\rightarrow\\; m_1^2 = 0.25 \\;\\rightarrow\\; m_1 = 0.5$\n2. Combine $m_1$ and $m_2$ using root-sum-of-squares:\n   $m_T^2 = 0.5^2 + 0.4^2 = 0.25 + 0.16 = 0.41$\n3. Compute the new total power $P_{T(\\text{new})}$:\n   $P_{T(\\text{new})} = 9\\left(1 + \\frac{0.41}{2}\\right) = 9(1.205) = 10.845\\text{ kW}$",
+      answer: "$10.845\\text{ kW}$"
     },
     {
       q: "P8.3: A carrier gives 5 A in an antenna unmodulated. With multi-tone modulation mT = 0.8, find the antenna current IT (in A).",
       expected: 5.74, unit: "A", tol: 0.05,
-      formula: "IT = Ic √(1 + mT² / 2)",
-      given: "Ic = 5 A, mT = 0.8",
-      work: "1. IT = 5 √(1 + 0.64/2) = 5 √1.32 = 5.74 A",
-      answer: "5.74 A"
+      formula: "$I_T = I_c\\sqrt{1 + \\frac{m_T^2}{2}}$",
+      given: "$I_c = 5\\text{ A}$, &nbsp; $m_T = 0.8$",
+      work: "1. Compute $1 + \\frac{m_T^2}{2}$:\n   $1 + \\frac{0.8^2}{2} = 1 + \\frac{0.64}{2} = 1.32$\n2. Take square root and multiply by $I_c$:\n   $I_T = 5\\sqrt{1.32} = 5(1.1489) = 5.74\\text{ A}$",
+      answer: "$5.74\\text{ A}$"
     },
     {
       q: "P8.4: A 2-kW carrier is modulated by three equal tones of m = 0.5 each. Find the total transmitted power PT (in W).",
       expected: 2750, unit: "W", tol: 5,
-      formula: "mT = m √n  |  PT = Pc(1 + mT² / 2)",
-      given: "Pc = 2000 W, n = 3, m = 0.5",
-      work: "1. mT = 0.5 × √3 = 0.866 (mT² = 0.75)\n2. PT = 2000(1 + 0.75/2) = 2000(1.375) = 2750 W",
-      answer: "2750 W (mT = 0.866)"
+      formula: "$m_T = m\\sqrt{n}$ &nbsp;|&nbsp; $P_T = P_c\\left(1 + \\frac{m_T^2}{2}\\right)$",
+      given: "$P_c = 2\\text{ kW} = 2{,}000\\text{ W}$, &nbsp; $n = 3$, &nbsp; $m = 0.5$",
+      work: "1. Find $m_T$ for 3 equal tones:\n   $m_T = 0.5\\sqrt{3} = 0.866 \\;\\rightarrow\\; m_T^2 = 3(0.5)^2 = 0.75$\n2. Substitute $m_T^2$ into the total power formula:\n   $P_T = 2000\\left(1 + \\frac{0.75}{2}\\right) = 2000(1.375) = 2750\\text{ W}$",
+      answer: "$2750\\text{ W}$"
     },
     {
       q: "P8.5: A transmitter radiates 1 kW unmodulated and 1.25 kW modulated by several tones. Find mT.",
       expected: 0.707, unit: "", tol: 0.01,
-      formula: "PT / Pc = 1 + mT² / 2",
-      given: "Pc = 1 kW, PT = 1.25 kW",
-      work: "1. 1.25 / 1 = 1 + mT² / 2\n2. mT² / 2 = 0.25  →  mT² = 0.5\n3. mT = √0.5 = 0.707",
-      answer: "0.707 (70.7%)"
+      formula: "$\\frac{P_T}{P_c} = 1 + \\frac{m_T^2}{2}$",
+      given: "$P_c = 1\\text{ kW}$, &nbsp; $P_T = 1.25\\text{ kW}$",
+      work: "1. Set up the power ratio:\n   $\\frac{1.25}{1} = 1 + \\frac{m_T^2}{2} \\;\\rightarrow\\; \\frac{m_T^2}{2} = 0.25$\n2. Multiply by 2 and take square root:\n   $m_T^2 = 0.5 \\;\\rightarrow\\; m_T = \\sqrt{0.5} = 0.707$",
+      answer: "$0.707$ ($70.7\\%$)"
     },
     {
       q: "P8.9: One tone gives m1 = 0.6. What is the largest m2 allowed so the carrier is not overmodulated?",
       expected: 0.8, unit: "", tol: 0.01,
-      formula: "mT = √(m1² + m2²) ≤ 1  →  m2 ≤ √(1 − m1²)",
-      given: "m1 = 0.6, mT(max) = 1",
-      work: "1. m2 ≤ √(1 − 0.6²) = √(1 − 0.36) = √0.64 = 0.8",
-      answer: "0.8 (80%)"
+      formula: "$m_T = \\sqrt{m_1^2 + m_2^2} \\le 1 \\;\\rightarrow\\; m_2 \\le \\sqrt{1 - m_1^2}$",
+      given: "$m_1 = 0.6$, &nbsp; $m_{T(\\max)} = 1$",
+      work: "1. To avoid overmodulation, $m_T$ cannot exceed 1:\n   $m_2 \\le \\sqrt{1 - 0.6^2} = \\sqrt{1 - 0.36} = \\sqrt{0.64} = 0.8$",
+      answer: "$0.8$ ($80\\%$)"
     },
     {
       q: "P8.11: A 400-W carrier has two tones with m1 = 0.6 and m2 = 0.8. Find the total power PT (in W).",
       expected: 600, unit: "W", tol: 1,
-      formula: "Psbi = Pc mi² / 2  |  PT = Pc + Psb1 + Psb2",
-      given: "Pc = 400 W, m1 = 0.6, m2 = 0.8",
-      work: "1. Psb1 = 400(0.36)/2 = 72 W\n2. Psb2 = 400(0.64)/2 = 128 W\n3. Total sideband = 72 + 128 = 200 W\n4. PT = 400 + 200 = 600 W (mT = 1)",
-      answer: "600 W (Psb1 = 72 W, Psb2 = 128 W)"
+      formula: "$P_{sbi} = \\frac{P_c m_i^2}{2}$ &nbsp;|&nbsp; $P_T = P_c + P_{sb1} + P_{sb2}$",
+      given: "$P_c = 400\\text{ W}$, &nbsp; $m_1 = 0.6$, &nbsp; $m_2 = 0.8$",
+      work: "1. Find sideband power of tone 1:\n   $P_{sb1} = \\frac{400(0.6)^2}{2} = \\frac{400(0.36)}{2} = 72\\text{ W}$\n2. Find sideband power of tone 2:\n   $P_{sb2} = \\frac{400(0.8)^2}{2} = \\frac{400(0.64)}{2} = 128\\text{ W}$\n3. Sum carrier + both tones' sidebands:\n   $P_T = 400 + 72 + 128 = 600\\text{ W}$",
+      answer: "$600\\text{ W}$"
     }
   ],
   "m8-s2": [
     {
       q: "Slide Prob: A 20-MHz band is allocated for AM signals with max audio frequency 3 kHz. How many stations can broadcast simultaneously?",
       expected: 3333, unit: "stations", tol: 1,
-      formula: "BW_station = 2 × fm(max)  |  Stations = Total Band / BW_station",
-      given: "Total Band = 20 MHz = 20,000 kHz, fm(max) = 3 kHz",
-      work: "1. BW per station = 2 × 3 kHz = 6 kHz\n2. Stations = 20,000 / 6 = 3333.33 → 3333 stations",
-      answer: "3333 stations"
+      formula: "$BW_{\\text{station}} = 2f_{m(\\max)}$ &nbsp;|&nbsp; $N = \\frac{\\text{Total Band}}{BW_{\\text{station}}}$",
+      given: "$\\text{Total Band} = 20\\text{ MHz} = 20{,}000\\text{ kHz}$, &nbsp; $f_{m(\\max)} = 3\\text{ kHz}$",
+      work: "1. Find the bandwidth needed for one AM station:\n   $BW_{\\text{station}} = 2 \\times 3\\text{ kHz} = 6\\text{ kHz}$\n2. Divide total allocated band (in kHz) by $6\\text{ kHz}$:\n   $N = \\frac{20{,}000\\text{ kHz}}{6\\text{ kHz}} = 3333.33 \\rightarrow 3333\\text{ stations}$ (round down so stations don't overlap)",
+      answer: "$3333\\text{ stations}$"
     }
   ]
 };
