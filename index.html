@@ -577,6 +577,122 @@
   .sub-view { display: none; }
   .sub-view.active { display: block; }
 
+  .scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3.5px;
+    width: 0%;
+    background: var(--ok);
+    z-index: 100;
+    transition: width 0.1s ease-out;
+  }
+
+  .side-rail {
+    display: none;
+  }
+  @media (min-width: 1180px) {
+    .side-rail {
+      display: block;
+      position: fixed;
+      right: 22px;
+      top: 120px;
+      width: 185px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      z-index: 30;
+    }
+    .side-rail-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .side-rail a {
+      display: block;
+      padding: 4px 6px;
+      border-radius: 5px;
+      color: var(--muted);
+      text-decoration: none;
+      line-height: 1.35;
+      margin-bottom: 3px;
+      font-weight: 500;
+    }
+    .side-rail a:hover, .side-rail a.active {
+      background: var(--surface-2);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .side-rail-bar {
+      height: 5px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .side-rail-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      transition: width 0.15s ease;
+    }
+  }
+
+  .mastery-bar-wrap {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+  .mastery-bar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .mastery-track {
+    height: 7px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .mastery-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--ok);
+    transition: width 0.2s ease;
+  }
+  .done-pill {
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 6px;
+    background: var(--hl-bg);
+    color: var(--hl-ink);
+    font-weight: 700;
+    margin-left: 6px;
+  }
+  .sec-done-pill {
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--hl-bg);
+    color: var(--hl-ink);
+    font-weight: 700;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
   footer.site-footer {
     margin-top: 40px;
     padding-top: 16px;
@@ -599,6 +715,7 @@
   }
 
   @media print {
+    .scroll-progress-bar, .side-rail, .mastery-bar-wrap,
     nav.tabs, .sub-tabs, .header-actions, .page-controls, details.source-ref,
     .block-bar button, .q-list, .flashcard-box, .exam-scoreboard, footer.site-footer {
       display: none !important;
@@ -611,6 +728,8 @@
 </style>
 </head>
 <body>
+<div class="scroll-progress-bar" id="scrollProgressBar"></div>
+<aside class="side-rail" id="sideProgressRail" aria-label="Section progress"></aside>
 <div class="shell">
   <header class="site-header">
     <div>
@@ -2685,6 +2804,13 @@ function renderAll() {
           <button type="button" class="show-page-id">Show all ID answers</button>
           <button type="button" class="hide-page-id">Hide all ID answers</button>
         </div>
+        <div class="mastery-bar-wrap" data-mod-mastery="${mod.id}">
+          <div class="mastery-bar-head">
+            <span>Cards Reviewed</span>
+            <span class="mastery-text">0 / 0 (0%)</span>
+          </div>
+          <div class="mastery-track"><div class="mastery-fill"></div></div>
+        </div>
         ${sectionsHtml}
       </div>
     `;
@@ -3291,6 +3417,137 @@ applyTheme(savedTheme);
 themeBtn.addEventListener("click", () => {
   const cur = document.documentElement.getAttribute("data-theme");
   applyTheme(cur === "dark" ? "light" : "dark");
+});
+
+// Scroll Progress Bar + Desktop Side Section Rail
+function buildSideRail() {
+  const rail = document.getElementById("sideProgressRail");
+  const activePanel = document.querySelector(".module-panel.active");
+  if (!rail || !activePanel) return;
+  const sections = Array.from(activePanel.querySelectorAll("section.topic"));
+  if (!sections.length) {
+    rail.style.display = "none";
+    return;
+  }
+  rail.style.display = "";
+  const links = sections.map(s => {
+    const title = s.querySelector(".topic-header h2")?.textContent || s.id;
+    return `<a href="#${s.id}" data-target="${s.id}">${title}</a>`;
+  }).join("");
+  rail.innerHTML = `
+    <div class="side-rail-title"><span>Sections</span><span id="railPct">0%</span></div>
+    ${links}
+    <div class="side-rail-bar"><div class="side-rail-fill" id="railFill"></div></div>
+  `;
+}
+
+function updateScrollProgress() {
+  const docEl = document.documentElement;
+  const scrollTop = window.scrollY || docEl.scrollTop || 0;
+  const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+  const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+  const bar = document.getElementById("scrollProgressBar");
+  if (bar) bar.style.width = pct + "%";
+  const rFill = document.getElementById("railFill");
+  const rPct = document.getElementById("railPct");
+  if (rFill) rFill.style.width = pct + "%";
+  if (rPct) rPct.textContent = pct + "%";
+
+  const activePanel = document.querySelector(".module-panel.active");
+  if (!activePanel) return;
+  const sections = Array.from(activePanel.querySelectorAll("section.topic"));
+  let currentId = sections[0]?.id;
+  for (const s of sections) {
+    if (s.getBoundingClientRect().top <= 160) currentId = s.id;
+  }
+  document.querySelectorAll("#sideProgressRail a").forEach(a => {
+    a.classList.toggle("active", a.dataset.target === currentId);
+  });
+}
+
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+document.getElementById("mainTabs").addEventListener("click", () => {
+  setTimeout(() => { buildSideRail(); updateScrollProgress(); }, 30);
+});
+buildSideRail();
+updateScrollProgress();
+
+// Card Mastery Progress Tracker (persisted in localStorage)
+const DONE_KEY = "ecen202-done-v1";
+function loadDoneSet() {
+  try { return new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]")); }
+  catch { return new Set(); }
+}
+const doneSet = loadDoneSet();
+function saveDoneSet() {
+  localStorage.setItem(DONE_KEY, JSON.stringify(Array.from(doneSet)));
+}
+
+function applyDoneBadge(card) {
+  if (card.classList.contains("is-done")) return;
+  card.classList.add("is-done");
+  const meta = card.querySelector(".q-meta");
+  if (meta && !meta.querySelector(".done-pill")) {
+    const pill = document.createElement("span");
+    pill.className = "done-pill";
+    pill.textContent = "Done";
+    const firstSpan = meta.firstChild;
+    if (firstSpan && firstSpan.nodeType === 3) {
+      meta.insertBefore(pill, meta.querySelector(".flag-btn"));
+    } else {
+      meta.appendChild(pill);
+    }
+  }
+}
+
+document.querySelectorAll(".q-list .q-item:not(.exam-id):not(.exam-tf)").forEach(card => {
+  const k = getCardKey(card);
+  if (k && doneSet.has(k)) applyDoneBadge(card);
+});
+
+function updateMasteryBars() {
+  document.querySelectorAll(".mastery-bar-wrap").forEach(wrap => {
+    const modId = wrap.dataset.modMastery;
+    const panel = document.getElementById("panel-" + modId);
+    if (!panel) return;
+    const cards = Array.from(panel.querySelectorAll(".q-list .q-item"));
+    const doneCount = cards.filter(c => c.classList.contains("is-done")).length;
+    const total = cards.length || 1;
+    const pct = Math.round((doneCount / total) * 100);
+    wrap.querySelector(".mastery-text").textContent = `${doneCount} / ${total} (${pct}%)`;
+    wrap.querySelector(".mastery-fill").style.width = pct + "%";
+  });
+
+  document.querySelectorAll("section.topic").forEach(sec => {
+    const cards = Array.from(sec.querySelectorAll(".q-list .q-item"));
+    const allDone = cards.length > 0 && cards.every(c => c.classList.contains("is-done"));
+    const h2 = sec.querySelector(".topic-header h2");
+    if (!h2) return;
+    let badge = h2.querySelector(".sec-done-pill");
+    if (allDone && !badge) {
+      badge = document.createElement("span");
+      badge.className = "sec-done-pill";
+      badge.textContent = "Completed";
+      h2.appendChild(badge);
+    }
+  });
+}
+updateMasteryBars();
+
+document.getElementById("appRoot").addEventListener("click", (e) => {
+  const t = e.target;
+  if (t.matches(".toggle-id, .tf-btn, .check-enum, .reveal-enum, .check-calc, .toggle-formula, .toggle-steps")) {
+    const card = t.closest(".q-item:not(.exam-id):not(.exam-tf)");
+    if (card) {
+      const k = getCardKey(card);
+      if (k) {
+        doneSet.add(k);
+        saveDoneSet();
+      }
+      applyDoneBadge(card);
+      updateMasteryBars();
+    }
+  }
 });
 </script>
 </body>
