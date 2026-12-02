@@ -589,61 +589,182 @@
   }
 
   .side-rail {
+    position: fixed;
+    right: 14px;
+    bottom: 58px;
+    width: 224px;
+    max-height: 70vh;
+    overflow-y: auto;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    z-index: 45;
     display: none;
+  }
+  .side-rail.is-open {
+    display: block;
   }
   @media (min-width: 1180px) {
     .side-rail {
-      display: block;
-      position: fixed;
-      right: 22px;
-      top: 120px;
-      width: 185px;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      right: 20px;
+      top: 112px;
+      bottom: auto;
+      width: 210px;
+      max-height: calc(100vh - 140px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       z-index: 30;
     }
-    .side-rail-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
+  }
+  .side-rail-toggle {
+    position: fixed;
+    right: 14px;
+    bottom: 16px;
+    z-index: 46;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+  }
+  .side-rail-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+  .side-rail-toggle .toggle-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ok);
+    flex-shrink: 0;
+  }
+  @media (min-width: 1180px) {
+    .side-rail-toggle {
+      top: 112px;
+      bottom: auto;
+      right: 20px;
     }
-    .side-rail a {
-      display: block;
-      padding: 4px 6px;
-      border-radius: 5px;
-      color: var(--muted);
-      text-decoration: none;
-      line-height: 1.35;
-      margin-bottom: 3px;
-      font-weight: 500;
+    .side-rail.is-open + .side-rail-toggle {
+      display: none;
     }
-    .side-rail a:hover, .side-rail a.active {
-      background: var(--surface-2);
-      color: var(--ink);
-      font-weight: 600;
-    }
-    .side-rail-bar {
-      height: 5px;
-      background: var(--surface-2);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .side-rail-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--ok);
-      transition: width 0.15s ease;
-    }
+  }
+  .side-rail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .side-rail-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .rail-hide-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  .rail-hide-btn:hover {
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .rail-cards-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 9px;
+    margin-bottom: 10px;
+  }
+  .rail-cards-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+  .rail-cards-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    gap: 6px;
+  }
+  .rail-reset-btn, .reset-progress-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--bad);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rail-reset-btn:hover, .reset-progress-btn:hover {
+    background: var(--bad-bg);
+    border-color: var(--bad);
+  }
+  .side-rail a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    border-radius: 5px;
+    color: var(--muted);
+    text-decoration: none;
+    line-height: 1.3;
+    margin-bottom: 3px;
+    font-weight: 500;
+  }
+  .side-rail a:hover, .side-rail a.active {
+    background: var(--surface-2);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .rail-sec-count {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .rail-sec-count.is-complete {
+    color: var(--ok);
+  }
+  .side-rail-bar {
+    height: 5px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .side-rail-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--ok);
+    transition: width 0.15s ease;
   }
 
   .mastery-bar-wrap {
@@ -657,9 +778,15 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-size: 12.5px;
     font-weight: 600;
     margin-bottom: 6px;
+  }
+  .mastery-bar-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
   .mastery-track {
     height: 7px;
@@ -715,7 +842,7 @@
   }
 
   @media print {
-    .scroll-progress-bar, .side-rail, .mastery-bar-wrap,
+    .scroll-progress-bar, .side-rail, .side-rail-toggle, .mastery-bar-wrap,
     nav.tabs, .sub-tabs, .header-actions, .page-controls, details.source-ref,
     .block-bar button, .q-list, .flashcard-box, .exam-scoreboard, footer.site-footer {
       display: none !important;
@@ -730,6 +857,7 @@
 <body>
 <div class="scroll-progress-bar" id="scrollProgressBar"></div>
 <aside class="side-rail" id="sideProgressRail" aria-label="Section progress"></aside>
+<button type="button" class="side-rail-toggle" id="sideRailToggle" aria-label="Toggle side progress panel"><span class="toggle-dot"></span><span id="sideRailToggleText">Progress</span></button>
 <div class="shell">
   <header class="site-header">
     <div>
@@ -2783,8 +2911,11 @@ function renderAll() {
         </div>
         <div class="mastery-bar-wrap" data-mod-mastery="${mod.id}">
           <div class="mastery-bar-head">
-            <span>Cards Reviewed</span>
-            <span class="mastery-text">0 / 0 (0%)</span>
+            <span>Cards Answered</span>
+            <span class="mastery-bar-right">
+              <span class="mastery-text">0 / 0 (0%)</span>
+              <button type="button" class="reset-progress-btn" title="Restart all card progress">Restart</button>
+            </span>
           </div>
           <div class="mastery-track"><div class="mastery-fill"></div></div>
         </div>
@@ -3396,61 +3527,9 @@ themeBtn.addEventListener("click", () => {
   applyTheme(cur === "dark" ? "light" : "dark");
 });
 
-// Scroll Progress Bar + Desktop Side Section Rail
-function buildSideRail() {
-  const rail = document.getElementById("sideProgressRail");
-  const activePanel = document.querySelector(".module-panel.active");
-  if (!rail || !activePanel) return;
-  const sections = Array.from(activePanel.querySelectorAll("section.topic"));
-  if (!sections.length) {
-    rail.style.display = "none";
-    return;
-  }
-  rail.style.display = "";
-  const links = sections.map(s => {
-    const title = s.querySelector(".topic-header h2")?.textContent || s.id;
-    return `<a href="#${s.id}" data-target="${s.id}">${title}</a>`;
-  }).join("");
-  rail.innerHTML = `
-    <div class="side-rail-title"><span>Sections</span><span id="railPct">0%</span></div>
-    ${links}
-    <div class="side-rail-bar"><div class="side-rail-fill" id="railFill"></div></div>
-  `;
-}
-
-function updateScrollProgress() {
-  const docEl = document.documentElement;
-  const scrollTop = window.scrollY || docEl.scrollTop || 0;
-  const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
-  const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
-  const bar = document.getElementById("scrollProgressBar");
-  if (bar) bar.style.width = pct + "%";
-  const rFill = document.getElementById("railFill");
-  const rPct = document.getElementById("railPct");
-  if (rFill) rFill.style.width = pct + "%";
-  if (rPct) rPct.textContent = pct + "%";
-
-  const activePanel = document.querySelector(".module-panel.active");
-  if (!activePanel) return;
-  const sections = Array.from(activePanel.querySelectorAll("section.topic"));
-  let currentId = sections[0]?.id;
-  for (const s of sections) {
-    if (s.getBoundingClientRect().top <= 160) currentId = s.id;
-  }
-  document.querySelectorAll("#sideProgressRail a").forEach(a => {
-    a.classList.toggle("active", a.dataset.target === currentId);
-  });
-}
-
-window.addEventListener("scroll", updateScrollProgress, { passive: true });
-document.getElementById("mainTabs").addEventListener("click", () => {
-  setTimeout(() => { buildSideRail(); updateScrollProgress(); }, 30);
-});
-buildSideRail();
-updateScrollProgress();
-
 // Card Mastery Progress Tracker (persisted in localStorage)
 const DONE_KEY = "ecen202-done-v1";
+const RAIL_KEY = "ecen202-rail-open-v1";
 function loadDoneSet() {
   try { return new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]")); }
   catch { return new Set(); }
@@ -3482,6 +3561,110 @@ document.querySelectorAll(".q-list .q-item:not(.exam-id):not(.exam-tf)").forEach
   if (k && doneSet.has(k)) applyDoneBadge(card);
 });
 
+function getRailStats() {
+  const activePanel = document.querySelector(".module-panel.active");
+  let cards = activePanel
+    ? Array.from(activePanel.querySelectorAll(".q-list .q-item:not(.exam-id):not(.exam-tf)"))
+    : [];
+  let scopeLabel = "Cards Answered";
+  if (!cards.length) {
+    cards = Array.from(document.querySelectorAll("#appRoot .q-list .q-item:not(.exam-id):not(.exam-tf)"));
+    scopeLabel = "All Modules";
+  }
+  const doneCount = cards.filter(c => c.classList.contains("is-done")).length;
+  const total = cards.length || 0;
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+  return { scopeLabel, doneCount, total, pct };
+}
+
+function setSideRailOpen(isOpen) {
+  const rail = document.getElementById("sideProgressRail");
+  const toggleBtn = document.getElementById("sideRailToggle");
+  if (!rail || !toggleBtn) return;
+  rail.classList.toggle("is-open", isOpen);
+  toggleBtn.setAttribute("aria-expanded", String(isOpen));
+  try { localStorage.setItem(RAIL_KEY, isOpen ? "1" : "0"); } catch {}
+}
+
+function initSideRailState() {
+  let saved = null;
+  try { saved = localStorage.getItem(RAIL_KEY); } catch {}
+  const defaultOpen = window.innerWidth >= 1180;
+  setSideRailOpen(saved === null ? defaultOpen : saved === "1");
+}
+
+// Scroll Progress Bar + Side Progress Rail
+function buildSideRail() {
+  const rail = document.getElementById("sideProgressRail");
+  const activePanel = document.querySelector(".module-panel.active");
+  if (!rail || !activePanel) return;
+
+  const { scopeLabel, doneCount, total, pct } = getRailStats();
+  const sections = Array.from(activePanel.querySelectorAll("section.topic"));
+  const links = sections.map(s => {
+    const h2 = s.querySelector(".topic-header h2");
+    let title = s.id;
+    if (h2) {
+      const clone = h2.cloneNode(true);
+      clone.querySelectorAll(".sec-done-pill").forEach(el => el.remove());
+      title = clone.textContent.trim() || s.id;
+    }
+    const secCards = Array.from(s.querySelectorAll(".q-list .q-item:not(.exam-id):not(.exam-tf)"));
+    const secDone = secCards.filter(c => c.classList.contains("is-done")).length;
+    const secTotal = secCards.length;
+    const completeCls = secTotal > 0 && secDone === secTotal ? " is-complete" : "";
+    const countHtml = secTotal ? `<span class="rail-sec-count${completeCls}">${secDone}/${secTotal}</span>` : "";
+    return `<a href="#${s.id}" data-target="${s.id}"><span>${title}</span>${countHtml}</a>`;
+  }).join("");
+
+  rail.innerHTML = `
+    <div class="side-rail-head">
+      <div class="side-rail-title"><span>Progress</span></div>
+      <button type="button" class="rail-hide-btn" id="railHideBtn" title="Hide side progress">Hide</button>
+    </div>
+    <div class="rail-cards-box">
+      <div class="rail-cards-row">
+        <span>${scopeLabel}</span>
+        <span id="railCardsText">${doneCount} / ${total} (${pct}%)</span>
+      </div>
+      <div class="side-rail-bar"><div class="side-rail-fill" id="railCardsFill" style="width:${pct}%"></div></div>
+      <div class="rail-cards-actions">
+        <span class="muted" style="font-size:10.5px">Scroll: <strong id="railPct">0%</strong></span>
+        <button type="button" class="rail-reset-btn" id="railResetBtn" title="Restart all card progress">Restart</button>
+      </div>
+      <div class="side-rail-bar"><div class="side-rail-fill" id="railFill"></div></div>
+    </div>
+    ${links ? `<div class="side-rail-title" style="margin-bottom:4px"><span>Sections</span></div>${links}` : ""}
+  `;
+
+  const toggleText = document.getElementById("sideRailToggleText");
+  if (toggleText) toggleText.textContent = `Cards ${doneCount}/${total}`;
+}
+
+function updateScrollProgress() {
+  const docEl = document.documentElement;
+  const scrollTop = window.scrollY || docEl.scrollTop || 0;
+  const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+  const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+  const bar = document.getElementById("scrollProgressBar");
+  if (bar) bar.style.width = pct + "%";
+  const rFill = document.getElementById("railFill");
+  const rPct = document.getElementById("railPct");
+  if (rFill) rFill.style.width = pct + "%";
+  if (rPct) rPct.textContent = pct + "%";
+
+  const activePanel = document.querySelector(".module-panel.active");
+  if (!activePanel) return;
+  const sections = Array.from(activePanel.querySelectorAll("section.topic"));
+  let currentId = sections[0]?.id;
+  for (const s of sections) {
+    if (s.getBoundingClientRect().top <= 160) currentId = s.id;
+  }
+  document.querySelectorAll("#sideProgressRail a").forEach(a => {
+    a.classList.toggle("active", a.dataset.target === currentId);
+  });
+}
+
 function updateMasteryBars() {
   document.querySelectorAll(".mastery-bar-wrap").forEach(wrap => {
     const modId = wrap.dataset.modMastery;
@@ -3506,13 +3689,72 @@ function updateMasteryBars() {
       badge.className = "sec-done-pill";
       badge.textContent = "Completed";
       h2.appendChild(badge);
+    } else if (!allDone && badge) {
+      badge.remove();
     }
   });
+
+  buildSideRail();
+  updateScrollProgress();
 }
+
+function restartAllProgress() {
+  if (!confirm("Restart all card progress? This clears all 'Done' markers and resets progress bars to 0%.")) {
+    return;
+  }
+  doneSet.clear();
+  saveDoneSet();
+
+  document.querySelectorAll(".q-item.is-done").forEach(card => {
+    card.classList.remove("is-done");
+    card.querySelectorAll(".done-pill").forEach(p => p.remove());
+  });
+
+  document.querySelectorAll(".q-item:not(.exam-id):not(.exam-tf)").forEach(card => {
+    card.querySelectorAll(".id-answer.visible").forEach(el => el.classList.remove("visible"));
+    card.querySelectorAll(".toggle-id").forEach(btn => { btn.textContent = "Reveal answer"; });
+    card.querySelectorAll(".tf-btn").forEach(btn => btn.classList.remove("is-ok", "is-bad"));
+    card.querySelectorAll(".tf-explain.visible").forEach(el => el.classList.remove("visible"));
+    card.querySelectorAll(".status-text").forEach(st => {
+      st.textContent = "";
+      st.className = "status-text";
+    });
+    card.querySelectorAll("input.is-ok, input.is-bad").forEach(inp => inp.classList.remove("is-ok", "is-bad"));
+  });
+
+  updateMasteryBars();
+}
+
+document.getElementById("sideRailToggle").addEventListener("click", () => {
+  const rail = document.getElementById("sideProgressRail");
+  setSideRailOpen(!rail.classList.contains("is-open"));
+});
+
+document.getElementById("sideProgressRail").addEventListener("click", (e) => {
+  if (e.target.closest("#railHideBtn")) {
+    setSideRailOpen(false);
+    return;
+  }
+  if (e.target.closest("#railResetBtn")) {
+    restartAllProgress();
+    return;
+  }
+});
+
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+document.getElementById("mainTabs").addEventListener("click", () => {
+  setTimeout(() => { buildSideRail(); updateScrollProgress(); }, 30);
+});
+
+initSideRailState();
 updateMasteryBars();
 
 document.getElementById("appRoot").addEventListener("click", (e) => {
   const t = e.target;
+  if (t.closest(".reset-progress-btn")) {
+    restartAllProgress();
+    return;
+  }
   if (t.matches(".toggle-id, .tf-btn, .check-enum, .reveal-enum, .check-calc, .toggle-formula, .toggle-steps")) {
     const card = t.closest(".q-item:not(.exam-id):not(.exam-tf)");
     if (card) {
