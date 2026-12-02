@@ -935,6 +935,15 @@ const MODULES = [
             <li><strong>TDM (Time-Division Multiplexing):</strong> Digital; signals take turns using the whole channel for short time slots (e.g., telephone system).</li>
             <li><strong>WDM (Wavelength-Division Multiplexing):</strong> Analog; same idea as FDM using different wavelengths (colors) of light in optical fiber.</li>
           </ul>
+          <p><strong>Key Frequency Ranges (Voice, Broadcasting, AM &amp; FM):</strong></p>
+          <table class="data-table">
+            <thead><tr><th>Signal / Service</th><th>Frequency Range / Band</th><th>Channel Spacing / Notes</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Voice Frequency (VF)</strong></td><td>$300 - 3{,}000\\text{ Hz}$ (telephone speech: $300\\text{ Hz} - 3.4\\text{ kHz}$)</td><td>$BW \\approx 3.1\\text{ kHz}$</td></tr>
+              <tr><td><strong>AM Broadcasting</strong></td><td>$535 - 1{,}605\\text{ kHz}$ (inside <strong>MF</strong>: $300\\text{ kHz} - 3\\text{ MHz}$)</td><td>PH: $9\\text{ kHz}$ spacing (audio $\\le 4.5\\text{ kHz}$); US FCC: $10\\text{ kHz}$</td></tr>
+              <tr><td><strong>FM Broadcasting</strong></td><td>Inside <strong>VHF</strong> ($30 - 300\\text{ MHz}$; e.g., $88.3, 89.1, 89.9\\text{ MHz}$)</td><td>Metro Manila: $0.8\\text{ MHz}$ spacing (~$200\\text{ kHz}$ channel BW)</td></tr>
+            </tbody>
+          </table>
         `,
         explains: [
           {
@@ -957,7 +966,10 @@ const MODULES = [
           { q: "A digital multiplexing method where signals take turns using the entire channel for short time intervals (used in telephone systems).", a: "Time-Division Multiplexing (TDM)" },
           { q: "An analog multiplexing method equivalent to FDM that uses different wavelengths (colors) of light in an optical fiber.", a: "Wavelength-Division Multiplexing (WDM)" },
           { q: "The process at the destination that separates multiplexed signals back into individual output lines.", a: "Demultiplexing (demuxing)" },
-          { q: "The frequency spacing between AM broadcast stations in the Philippines, and the resulting maximum audio frequency per station.", a: "9 kHz spacing; 4.5 kHz maximum audio frequency" }
+          { q: "The frequency spacing between AM broadcast stations in the Philippines, and the resulting maximum audio frequency per station.", a: "9 kHz spacing; 4.5 kHz maximum audio frequency" },
+          { q: "The standard Voice Frequency (VF) band, and the typical telephone speech audio range.", a: "VF: 300–3,000 Hz; Telephone speech: 300 Hz–3.4 kHz" },
+          { q: "The commercial AM broadcast band and its radio spectrum band.", a: "535–1,605 kHz (Medium Frequency / MF: 300 kHz–3 MHz)" },
+          { q: "The radio spectrum band used for FM broadcasting, and the Metro Manila station spacing.", a: "VHF (30–300 MHz); 0.8 MHz spacing (~200 kHz channel BW)" }
         ],
         enumerations: [
           {
@@ -1499,11 +1511,13 @@ const MODULES = [
           }
         ],
         identifications: [
-          { q: "ITU emission designator for conventional Double Sideband Full Carrier AM telephony.", a: "A3E (older: A3)" },
-          { q: "ITU emission designator for Single Sideband Suppressed Carrier telephony.", a: "J3E (older: A3J)" },
-          { q: "ITU emission designator for Single Sideband Reduced Carrier (pilot carrier / compatible sideband).", a: "R3E (older: A3A)" },
-          { q: "ITU emission designator for Single Sideband Full Carrier.", a: "H3E (older: A3H)" },
-          { q: "ITU emission designator for Vestigial Sideband television video.", a: "C3F (older: A3C)" },
+          { q: "ITU emission designator for DSBFC (Double Sideband Full Carrier AM telephony).", a: "A3E (DSBFC; older: A3)" },
+          { q: "What AM transmission form does the ITU designator A3E represent?", a: "DSBFC (Double Sideband Full Carrier)" },
+          { q: "ITU emission designator for SSBSC (Single Sideband Suppressed Carrier telephony).", a: "J3E (SSBSC; older: A3J)" },
+          { q: "What AM transmission form does the ITU designator J3E represent?", a: "SSBSC (Single Sideband Suppressed Carrier)" },
+          { q: "ITU emission designator for Single Sideband Reduced Carrier (SSBRC / pilot carrier / compatible sideband).", a: "R3E (older: A3A)" },
+          { q: "ITU emission designator for Single Sideband Full Carrier (SSBFC).", a: "H3E (older: A3H)" },
+          { q: "ITU emission designator for Vestigial Sideband (VSB) television video.", a: "C3F (older: A3C)" },
           { q: "ITU emission designator for Independent (Twin) Sideband telephony.", a: "B8E" }
         ],
         enumerations: [
