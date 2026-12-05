@@ -871,7 +871,273 @@
     color: var(--muted);
   }
 
+
+  /* ===== Modern Gamified Study App (Gizmo / Duolingo Style) ===== */
+  :root {
+    --m1: #0284c7; --m2: #4f46e5; --m3: #d97706; --m4: #0d9488;
+    --m5: #e11d48; --m6: #7c3aed; --m7: #059669; --m8: #0891b2;
+  }
+  [data-theme="dark"] {
+    --m1: #38bdf8; --m2: #818cf8; --m3: #fbbf24; --m4: #2dd4bf;
+    --m5: #fb7185; --m6: #a78bfa; --m7: #34d399; --m8: #22d3ee;
+  }
+
+  /* 3D Tactile Pressable Buttons */
+  button:not(.tab-pill):not(.sub-tab-btn):not(.rail-hide-btn):not(.hero-chip),
+  .btn {
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: transform 0.08s ease, border-bottom-width 0.08s ease, background 0.14s ease, border-color 0.14s ease;
+  }
+  button:not(.tab-pill):not(.sub-tab-btn):not(.rail-hide-btn):not(.hero-chip):active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+  }
+  button.primary, .shuffle-section, .shuffle-page {
+    background: #16a34a;
+    color: #ffffff;
+    border-color: #15803d;
+    border-bottom-color: #14532d;
+  }
+  button.primary:hover, .shuffle-section:hover, .shuffle-page:hover {
+    background: #15803d;
+    border-color: #166534;
+    border-bottom-color: #14532d;
+    opacity: 1;
+  }
+  [data-theme="dark"] button.primary,
+  [data-theme="dark"] .shuffle-section,
+  [data-theme="dark"] .shuffle-page {
+    background: #22c55e;
+    color: #052e16;
+    border-color: #16a34a;
+    border-bottom-color: #15803d;
+  }
+
+  /* Gamified Hero Banner */
+  .hero-banner {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .hero-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-title {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .hero-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-weight: 600;
+  }
+  .hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    font-family: var(--mono);
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .stat-pill.xp-pill {
+    background: var(--warn-bg);
+    color: var(--warn);
+    border-color: transparent;
+  }
+  .stat-pill.mastery-pill {
+    background: var(--hl-bg);
+    color: var(--hl-ink);
+    border-color: transparent;
+  }
+  .hero-track {
+    height: 11px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+  }
+  .hero-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #16a34a, #0d9488);
+    border-radius: 999px;
+    transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hero-chips {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .hero-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 4px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.14s ease, background 0.14s ease;
+  }
+  .hero-chip:hover {
+    background: var(--surface-2);
+    transform: translateY(-1px);
+  }
+  .hero-chip.is-active {
+    border-color: var(--chip-color, var(--ok));
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--chip-color, var(--ok));
+  }
+  .hero-chip-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .hero-chip-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--chip-color, var(--ok));
+  }
+  .hero-chip-pct {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+  .hero-chip.is-done .hero-chip-pct {
+    color: var(--ok);
+    font-weight: 800;
+  }
+
+  /* Rounded Pill Navigation Tabs */
+  nav.tabs {
+    padding: 8px 0 10px;
+    gap: 6px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  nav.tabs button {
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    padding: 6px 12px;
+    margin-bottom: 0;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  nav.tabs button:hover {
+    background: var(--surface-2);
+    border-color: var(--border);
+  }
+  nav.tabs button.active {
+    background: var(--ink);
+    color: var(--card);
+    border-color: var(--ink);
+  }
+  nav.tabs button[data-tab="master"],
+  nav.tabs button[data-tab="exam"] {
+    border-radius: 999px;
+    padding: 6px 13px;
+    border: 1.5px solid var(--ok);
+  }
+  nav.tabs button[data-tab="master"].active,
+  nav.tabs button[data-tab="exam"].active {
+    background: var(--ok);
+    color: #ffffff;
+    border-color: var(--ok);
+  }
+  [data-theme="dark"] nav.tabs button[data-tab="master"].active,
+  [data-theme="dark"] nav.tabs button[data-tab="exam"].active {
+    color: #052e16;
+  }
+
+  /* Module-specific accent strip on module title & mastery bar */
+  #panel-mod1 { --mod-accent: var(--m1); }
+  #panel-mod2 { --mod-accent: var(--m2); }
+  #panel-mod3 { --mod-accent: var(--m3); }
+  #panel-mod4 { --mod-accent: var(--m4); }
+  #panel-mod5 { --mod-accent: var(--m5); }
+  #panel-mod6 { --mod-accent: var(--m6); }
+  #panel-mod7 { --mod-accent: var(--m7); }
+  #panel-mod8 { --mod-accent: var(--m8); }
+  .module-panel .module-title {
+    padding-left: 12px;
+    border-left: 5px solid var(--mod-accent, var(--ok));
+  }
+  .module-panel .mastery-fill {
+    background: var(--mod-accent, var(--ok));
+  }
+
+  /* Toast & Confetti */
+  .xp-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--ink);
+    color: var(--card);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    font-family: var(--mono);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 90;
+  }
+  .xp-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 95;
+  }
+
   @media (max-width: 640px) {
+    .hero-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hero-banner { padding: 12px 13px; }
     .shell { padding: 14px 12px 56px; }
     h1.site-title { font-size: 1.28rem; }
     .iframe-wrap iframe { height: 260px; }
@@ -885,7 +1151,7 @@
   }
 
   @media print {
-    .scroll-progress-bar, .side-rail, .side-rail-toggle, .mastery-bar-wrap,
+    .scroll-progress-bar, .side-rail, .side-rail-toggle, .mastery-bar-wrap, .hero-banner, .xp-toast, #confettiCanvas,
     nav.tabs, .sub-tabs, .header-actions, .page-controls, details.source-ref,
     .block-bar button, .q-list, .flashcard-box, .exam-scoreboard, footer.site-footer {
       display: none !important;
@@ -899,6 +1165,8 @@
 </head>
 <body>
 <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+<canvas id="confettiCanvas"></canvas>
+<div class="xp-toast" id="xpToast"></div>
 <aside class="side-rail" id="sideProgressRail" aria-label="Section progress"></aside>
 <button type="button" class="side-rail-toggle" id="sideRailToggle" aria-label="Toggle side progress panel"><span class="toggle-dot"></span><span id="sideRailToggleText">Progress</span></button>
 <div class="shell">
@@ -912,6 +1180,21 @@
       <button type="button" id="themeToggle" aria-label="Toggle light or dark theme">Dark mode</button>
     </div>
   </header>
+
+  <section class="hero-banner" id="heroBanner" aria-label="Midterm Mastery Overview">
+    <div class="hero-top">
+      <div class="hero-title-group">
+        <h2 class="hero-title">Midterm Mastery</h2>
+        <span class="hero-sub" id="heroCardsCount">0 / 0 cards</span>
+      </div>
+      <div class="hero-stats">
+        <span class="stat-pill xp-pill" id="heroXpPill">⚡ 0 XP</span>
+        <span class="stat-pill mastery-pill" id="heroPctPill">0%</span>
+      </div>
+    </div>
+    <div class="hero-track"><div class="hero-fill" id="heroMasteryFill"></div></div>
+    <div class="hero-chips" id="heroChips"></div>
+  </section>
 
   <nav class="tabs" id="mainTabs" role="tablist">
     <button type="button" role="tab" class="active" data-tab="mod1">1 · Intro</button>
@@ -4703,6 +4986,102 @@ function updateScrollProgress() {
   });
 }
 
+
+const MOD_COLORS = {
+  mod1: "var(--m1)", mod2: "var(--m2)", mod3: "var(--m3)", mod4: "var(--m4)",
+  mod5: "var(--m5)", mod6: "var(--m6)", mod7: "var(--m7)", mod8: "var(--m8)"
+};
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("xpToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById("confettiCanvas");
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ["#16a34a", "#0284c7", "#d97706", "#e11d48", "#7c3aed", "#0d9488"];
+  const pieces = Array.from({ length: 34 }, () => ({
+    x: canvas.width * (0.2 + Math.random() * 0.6),
+    y: canvas.height * 0.28,
+    vx: (Math.random() - 0.5) * 9,
+    vy: -Math.random() * 7 - 3,
+    r: 4 + Math.random() * 4,
+    c: colors[Math.floor(Math.random() * colors.length)],
+    life: 1
+  }));
+  function frame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    for (const p of pieces) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.32;
+      p.life -= 0.018;
+      if (p.life > 0) {
+        alive = true;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.c;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (alive) requestAnimationFrame(frame);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(frame);
+}
+
+function updateHeroBanner() {
+  const allCards = Array.from(document.querySelectorAll("#appRoot .module-panel[id^='panel-mod'] .q-list .q-item"));
+  const total = allCards.length || 1;
+  const done = allCards.filter(c => c.classList.contains("is-done")).length;
+  const pct = Math.round((done / total) * 100);
+
+  const cntEl = document.getElementById("heroCardsCount");
+  const xpEl = document.getElementById("heroXpPill");
+  const pctEl = document.getElementById("heroPctPill");
+  const fillEl = document.getElementById("heroMasteryFill");
+  if (cntEl) cntEl.textContent = `${done} / ${total} cards`;
+  if (xpEl) xpEl.textContent = `⚡ ${done * 10} XP`;
+  if (pctEl) pctEl.textContent = `${pct}%`;
+  if (fillEl) fillEl.style.width = `${pct}%`;
+
+  const chipsWrap = document.getElementById("heroChips");
+  const activeTab = document.querySelector("#mainTabs button.active")?.dataset.tab;
+  if (chipsWrap) {
+    chipsWrap.innerHTML = MODULES.map((m, idx) => {
+      const panel = document.getElementById("panel-" + m.id);
+      const mc = panel ? Array.from(panel.querySelectorAll(".q-list .q-item")) : [];
+      const md = mc.filter(c => c.classList.contains("is-done")).length;
+      const mp = mc.length ? Math.round((md / mc.length) * 100) : 0;
+      const activeCls = activeTab === m.id ? " is-active" : "";
+      const doneCls = mp === 100 ? " is-done" : "";
+      return `<button type="button" class="hero-chip${activeCls}${doneCls}" data-jump="${m.id}" style="--chip-color:${MOD_COLORS[m.id] || 'var(--ok)'}">
+        <span class="hero-chip-top"><span class="hero-chip-dot"></span>M${idx + 1}</span>
+        <span class="hero-chip-pct">${mp}%</span>
+      </button>`;
+    }).join("");
+  }
+}
+
+document.getElementById("heroChips").addEventListener("click", (e) => {
+  const chip = e.target.closest("button[data-jump]");
+  if (!chip) return;
+  const tabBtn = document.querySelector(`#mainTabs button[data-tab="${chip.dataset.jump}"]`);
+  if (tabBtn) tabBtn.click();
+});
+
 function updateMasteryBars() {
   document.querySelectorAll(".mastery-bar-wrap").forEach(wrap => {
     const modId = wrap.dataset.modMastery;
@@ -4727,11 +5106,16 @@ function updateMasteryBars() {
       badge.className = "sec-done-pill";
       badge.textContent = "Completed";
       h2.appendChild(badge);
+      if (window.__masteryReady) {
+        launchConfetti();
+        showToast("🎉 Section Complete!");
+      }
     } else if (!allDone && badge) {
       badge.remove();
     }
   });
 
+  updateHeroBanner();
   buildSideRail();
   updateScrollProgress();
 }
@@ -4781,11 +5165,12 @@ document.getElementById("sideProgressRail").addEventListener("click", (e) => {
 
 window.addEventListener("scroll", updateScrollProgress, { passive: true });
 document.getElementById("mainTabs").addEventListener("click", () => {
-  setTimeout(() => { buildSideRail(); updateScrollProgress(); }, 30);
+  setTimeout(() => { updateHeroBanner(); buildSideRail(); updateScrollProgress(); }, 30);
 });
 
 initSideRailState();
 updateMasteryBars();
+window.__masteryReady = true;
 
 document.getElementById("appRoot").addEventListener("click", (e) => {
   const t = e.target;
@@ -4797,11 +5182,13 @@ document.getElementById("appRoot").addEventListener("click", (e) => {
     const card = t.closest(".q-item:not(.exam-id):not(.exam-tf)");
     if (card) {
       const k = getCardKey(card);
+      const isNew = k && !doneSet.has(k);
       if (k) {
         doneSet.add(k);
         saveDoneSet();
       }
       applyDoneBadge(card);
+      if (isNew) showToast("⚡ +10 XP");
       updateMasteryBars();
     }
   }
