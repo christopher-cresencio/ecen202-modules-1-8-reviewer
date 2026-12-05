@@ -861,8 +861,8 @@
 <div class="shell">
   <header class="site-header">
     <div>
-      <p class="course-kicker">ECEN 202 · Electronic Communication Systems · Quiz Coverage: Modules 5–8</p>
-      <h1 class="site-title">AM Theory, Calculations, Forms &amp; Simultaneous AM</h1>
+      <p class="course-kicker">ECEN 202 · Electronic Communication Systems · Midterm Coverage: Modules 1–8</p>
+      <h1 class="site-title">Electronic Communication Systems (Modules 1–8)</h1>
     </div>
     <div class="header-actions">
       <button type="button" id="printCramBtn" title="Print or Save as PDF Cram Sheet">Print Cram Sheet</button>
@@ -871,10 +871,14 @@
   </header>
 
   <nav class="tabs" id="mainTabs" role="tablist">
-    <button type="button" role="tab" class="active" data-tab="mod5">Mod 5 · AM Theory</button>
-    <button type="button" role="tab" data-tab="mod6">Mod 6 · Calculations</button>
-    <button type="button" role="tab" data-tab="mod7">Mod 7 · Forms of AM</button>
-    <button type="button" role="tab" data-tab="mod8">Mod 8 · Simultaneous</button>
+    <button type="button" role="tab" class="active" data-tab="mod1">1 · Intro</button>
+    <button type="button" role="tab" data-tab="mod2">2 · Gain/dB</button>
+    <button type="button" role="tab" data-tab="mod3">3 · Noise</button>
+    <button type="button" role="tab" data-tab="mod4">4 · SNR</button>
+    <button type="button" role="tab" data-tab="mod5">5 · AM</button>
+    <button type="button" role="tab" data-tab="mod6">6 · AM Calc</button>
+    <button type="button" role="tab" data-tab="mod7">7 · Forms</button>
+    <button type="button" role="tab" data-tab="mod8">8 · Sim AM</button>
     <button type="button" role="tab" data-tab="master">Master Drill</button>
     <button type="button" role="tab" data-tab="exam">Mock Exam</button>
   </nav>
@@ -882,7 +886,7 @@
   <main id="appRoot"></main>
 
   <footer class="site-footer">
-    Self-contained reviewer synthesized strictly from <strong>ECEN202_Modules1-8-2.pdf</strong> (pp. 55–89) and <strong>Supplementary Reviewer.pdf</strong> (pp. 21–48). Modules 1–4 and trailing broadband/noise recap pages are excluded as out of scope.
+    Self-contained reviewer synthesized strictly from <strong>ECEN202_Modules1-8-2.pdf</strong> (pp. 1–89) and <strong>Supplementary Reviewer.pdf</strong> (pp. 1–50).
   </footer>
 </div>
 
@@ -1091,6 +1095,748 @@ const SVGS = {
 // COURSE DATA (STRICTLY FROM ECEN202_Modules1-8-2.pdf & Supplementary Reviewer.pdf)
 // ============================================================================
 const MODULES = [
+  {
+    id: "mod1",
+    title: "Module 1: Introduction to Communication",
+    recap: [
+      "A communication system has three core blocks: Transmitter (prepares/modulates signal), Channel (wire or wireless medium), and Receiver (recovers original message).",
+      "Channel impairments differ by cause and fix: Noise (random energy -> narrower BW/filter), Interference (human-made signals -> filter), Distortion (waveform change -> equalizer), Attenuation (loss -> amplifier).",
+      "Transmission modes: Simplex (one-way, e.g. AM/TV broadcast), Half-duplex (two-way alternately, e.g. walkie-talkie), Full-duplex (two-way simultaneously, e.g. cellular phone).",
+      "Wavelength λ = c/f (c = 3×10⁸ m/s) shrinks as frequency rises; low audio frequencies (e.g. 1 kHz -> 75 km quarter-wave) cannot be radiated directly without modulation.",
+      "Radio spectrum bands (ELF to EHF) each span one decade (30 Hz to 300 GHz), and signal bandwidth BW = f₂ − f₁ measures occupied spectrum."
+    ],
+    sections: [
+      {
+        id: "m1-s1",
+        title: "1.1–1.3 System Blocks, Media & Transmission Modes",
+        learnHtml: `
+          <p><strong>Communication</strong> is the process of sending and/or receiving messages between two or more points via electronic, electromagnetic, or radio waves. Every system has three basic blocks: <strong>Transmitter</strong> (converts message into a signal suited to the medium), <strong>Communication Channel</strong> (physical medium), and <strong>Receiver</strong> (recovers the original message).</p>
+          <p><strong>Channel Media:</strong></p>
+          <ul>
+            <li><strong>Wire (guided):</strong> Twisted pair, coaxial cable, optical fiber — signal is confined near the conductor/fiber.</li>
+            <li><strong>Wireless (unguided):</strong> Ground wave, skywave, space/line-of-sight, satellite link — radiated through free space.</li>
+          </ul>
+          <p><strong>Directional Modes:</strong> <strong>Simplex</strong> (one-way only: AM/FM/TV broadcast), <strong>Half-duplex</strong> (two-way alternately: walkie-talkie / push-to-talk), <strong>Full-duplex</strong> (two-way simultaneously: telephone, cellular).</p>
+        `,
+        explains: [
+          {
+            phrase: "Why simplex, half-duplex, and full-duplex require different channel resources",
+            meaning: "Simplex needs only one path in one direction; half-duplex shares one path by taking turns (push-to-talk); full-duplex needs two separate frequency bands, time slots, or physical paths to talk and listen simultaneously.",
+            matters: "Explains why walkie-talkies cut off the other person while transmitting, whereas cell phones use separate uplink/downlink bands.",
+            trap: "Two-way radio (walkie-talkie) is NOT full-duplex—only one party can transmit at a time."
+          }
+        ],
+        identifications: [
+          { q: "Why can a 1-kHz voice or audio signal NOT simply be fed directly into a practical antenna for wireless broadcast?", a: "Its wavelength is 300 km, requiring an impractically huge quarter-wave antenna (75 km)" },
+          { q: "A user on a walkie-talkie cannot hear the other person while holding down the push-to-talk button. Which transmission mode causes this?", a: "Half-duplex" },
+          { q: "Which block of a communication system is responsible for matching and converting the baseband message into a signal suitable for the channel?", a: "Transmitter" },
+          { q: "Why does a coaxial cable or optical fiber suffer far less external interference than a skywave link?", a: "It is a wire (guided) medium that confines the signal within the cable rather than radiating into open space" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 3 basic blocks of an electronic communication system.",
+            ordered: true,
+            items: [
+              { label: "Transmitter", aliases: ["tx"] },
+              { label: "Communication Channel", aliases: ["channel", "medium"] },
+              { label: "Receiver", aliases: ["rx"] }
+            ]
+          },
+          {
+            q: "Classify these 5 media as wire or wireless: (1) Coaxial cable, (2) Skywave, (3) Optical fiber, (4) Twisted pair, (5) Satellite link.",
+            ordered: true,
+            items: [
+              { label: "Wire", aliases: ["guided"] },
+              { label: "Wireless", aliases: ["unguided"] },
+              { label: "Wire", aliases: ["guided"] },
+              { label: "Wire", aliases: ["guided"] },
+              { label: "Wireless", aliases: ["unguided"] }
+            ]
+          }
+        ],
+        calculations: []
+      },
+      {
+        id: "m1-s2",
+        title: "1.4 Channel Impairments & Remedies",
+        learnHtml: `
+          <p>As a signal travels through a channel, four distinct impairments degrade it—and each has a specific engineering remedy:</p>
+          <table class="data-table">
+            <thead><tr><th>Impairment</th><th>Physical Cause</th><th>Primary Remedy</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Attenuation</strong></td><td>Amplitude/power loss along distance in the medium</td><td><strong>Amplifier / Repeater</strong></td></tr>
+              <tr><td><strong>Distortion</strong></td><td>Waveform shape change from imperfect frequency/phase response or nonlinearity</td><td><strong>Equalizer</strong> (or linear circuit)</td></tr>
+              <tr><td><strong>Interference</strong></td><td>Extraneous human-made signals (e.g., 60-Hz power hum, adjacent stations)</td><td><strong>Filter</strong></td></tr>
+              <tr><td><strong>Noise</strong></td><td>Random, unavoidable energy from nature/thermal agitation</td><td><strong>Filter</strong> &amp; narrower bandwidth</td></tr>
+            </tbody>
+          </table>
+        `,
+        explains: [
+          {
+            phrase: "Distortion vs. Noise vs. Interference",
+            meaning: "Noise is random and present even with no signal; interference is an unwanted human-made signal; distortion only exists when a signal is present and its waveform shape is altered by the channel or circuit.",
+            matters: "Exam questions often describe a symptom (e.g. 'rounded-off pulses' or '60-Hz hum') and ask for the impairment and fix.",
+            trap: "An amplifier fixes attenuation, NOT noise or distortion—amplifying a noisy signal amplifies the noise too!"
+          }
+        ],
+        identifications: [
+          { q: "Digital pulses arrive at the receiver with rounded-off edges because high-frequency harmonics were delayed or attenuated differently. Name the impairment and its usual remedy.", a: "Distortion; Equalizer" },
+          { q: "Why does simply adding an amplifier at the receiver NOT cure a signal buried in random hiss (noise)?", a: "An amplifier boosts both the signal and the noise together; you must filter and narrow the bandwidth" },
+          { q: "A 60-Hz hum from nearby AC power lines couples into an audio line. Is this noise or interference, and what is the remedy?", a: "Interference (extraneous human-made signal); Filter (notch or high-pass)" },
+          { q: "A signal arrives very weak 50 km from the transmitter, though its waveform shape is intact. Name the impairment and its remedy.", a: "Attenuation; Amplifier (or repeater)" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 4 major channel impairments in electronic communications.",
+            ordered: false,
+            items: [
+              { label: "Noise", aliases: [] },
+              { label: "Interference", aliases: [] },
+              { label: "Distortion", aliases: [] },
+              { label: "Attenuation", aliases: [] }
+            ]
+          }
+        ],
+        calculations: []
+      },
+      {
+        id: "m1-s3",
+        title: "1.5–1.8 Spectrum, Wavelength, Bandwidth & Milestones",
+        learnHtml: `
+          <p><strong>Wavelength &amp; Frequency:</strong> $\\lambda = \\frac{c}{f}$ where $c = 3 \\times 10^8\\text{ m/s}$. Because $\\lambda \\propto 1/f$, higher frequencies have shorter wavelengths and need smaller antennas ($L = \\lambda/4$ Marconi, $L = \\lambda/2$ Hertz).</p>
+          <p><strong>Bandwidth:</strong> $BW = f_2 - f_1$ (independent of where the channel sits in the spectrum).</p>
+          <table class="data-table">
+            <thead><tr><th>Band</th><th>Frequency Range</th><th>Typical Uses</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ELF / VF / VLF</strong></td><td>30 Hz – 30 kHz</td><td>Power/submarine (ELF), voice 300–3000 Hz (VF), navigation (VLF)</td></tr>
+              <tr><td><strong>LF / MF</strong></td><td>30 kHz – 3 MHz</td><td>Aeronautical/maritime (LF), AM broadcast 535–1605 kHz (MF)</td></tr>
+              <tr><td><strong>HF</strong></td><td>3 – 30 MHz</td><td>Shortwave, amateur radio, skywave propagation</td></tr>
+              <tr><td><strong>VHF</strong></td><td>30 – 300 MHz</td><td>FM broadcast (88–108 MHz), VHF TV, aviation</td></tr>
+              <tr><td><strong>UHF</strong></td><td>300 MHz – 3 GHz</td><td>UHF TV, cellular, Wi-Fi 2.4 GHz, GPS</td></tr>
+              <tr><td><strong>SHF / EHF</strong></td><td>3 – 300 GHz</td><td>Wi-Fi 5.8 GHz, radar, satellite (SHF); 28 GHz+ mmWave (EHF)</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Historical Order:</strong> Telegraph (1837) &rarr; Telephone (1876) &rarr; Discovery of radio waves (1887) &rarr; Vacuum tubes/radio (1904–1906) &rarr; Transistor (1948) &rarr; IC (1959) &rarr; Satellites/Internet (1958+).</p>
+        `,
+        explains: [
+          {
+            phrase: "Each radio band spans one decade (×10 in frequency)",
+            meaning: "Every band starts at 3×10ⁿ Hz and ends at 3×10ⁿ⁺¹ Hz (e.g., MF: 300 kHz–3 MHz; VHF: 30–300 MHz; UHF: 300 MHz–3 GHz).",
+            matters: "Lets you identify any frequency's band immediately without memorizing a giant table.",
+            trap: "1000 kHz = 1 MHz, which sits inside MF (300 kHz–3 MHz), NOT HF!"
+          }
+        ],
+        identifications: [
+          { q: "Why does moving a wireless link from 100 kHz to 100 MHz shrink the required antenna size by a factor of 1,000?", a: "Because λ = c/f (wavelength is inversely proportional to frequency), so 1000× higher frequency gives 1000× shorter wavelength" },
+          { q: "An FM station occupies 107.7–107.9 MHz while a VHF TV channel occupies 54–60 MHz. Which uses more spectrum, and why doesn't carrier frequency determine bandwidth?", a: "TV channel (6 MHz vs 200 kHz); bandwidth depends on f₂ − f₁ (the span), not the center frequency" },
+          { q: "Arrange in chronological order: transistor, telephone, discovery of radio waves, telegraph.", a: "Telegraph (1837), telephone (1876), discovery of radio waves (1887), transistor (1948)" },
+          { q: "Which EM bands correspond to (a) 2.4 GHz Wi-Fi, (b) 5.8 GHz Wi-Fi, (c) 98.5 MHz FM, and (d) 1000 kHz AM?", a: "(a) UHF, (b) SHF, (c) VHF, (d) MF" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 4 historical eras of electronic communications in chronological order.",
+            ordered: true,
+            items: [
+              { label: "Wire (telegraph, telephone)", aliases: ["wire"] },
+              { label: "Wireless (radio waves)", aliases: ["wireless"] },
+              { label: "Electronics (vacuum tubes, transistors, ICs)", aliases: ["electronics"] },
+              { label: "Networks (satellites, cellular, Internet)", aliases: ["networks"] }
+            ]
+          }
+        ],
+        calculations: [
+          {
+            q: "P1.1: An AM station transmits at 600 kHz. Find its wavelength λ (in m).",
+            expected: 500, unit: "m", tol: 1,
+            formula: "$\\lambda = \\frac{c}{f}$ &nbsp;|&nbsp; $L_{\\lambda/4} = \\frac{\\lambda}{4}$, $L_{\\lambda/2} = \\frac{\\lambda}{2}$",
+            given: "$c = 3 \\times 10^8\\text{ m/s}$, &nbsp; $f = 600\\text{ kHz} = 600 \\times 10^3\\text{ Hz}$",
+            work: "1. Divide speed of light by frequency:\n   $\\lambda = \\frac{3 \\times 10^8}{600 \\times 10^3} = 500\\text{ m}$\n2. Quarter-wave (Marconi): $500 / 4 = 125\\text{ m}$; Half-wave (Hertz): $500 / 2 = 250\\text{ m}$.",
+            answer: "$\\lambda = 500\\text{ m}$ ($L_{\\lambda/4}=125\\text{ m}$, $L_{\\lambda/2}=250\\text{ m}$)"
+          },
+          {
+            q: "P1.2: A signal has a wavelength of 2 m. Find its frequency (in MHz).",
+            expected: 150, unit: "MHz", tol: 0.5,
+            formula: "$f = \\frac{c}{\\lambda}$",
+            given: "$c = 3 \\times 10^8\\text{ m/s}$, &nbsp; $\\lambda = 2\\text{ m}$",
+            work: "1. Divide speed of light by wavelength:\n   $f = \\frac{3 \\times 10^8}{2} = 1.5 \\times 10^8\\text{ Hz} = 150\\text{ MHz}$\n2. Since 30–300 MHz is VHF, 150 MHz is in the VHF band.",
+            answer: "$150\\text{ MHz}$ (VHF band)"
+          },
+          {
+            q: "P1.3(a): Find the bandwidth of an FM channel spanning 107.7 MHz to 107.9 MHz (in kHz).",
+            expected: 200, unit: "kHz", tol: 1,
+            formula: "$BW = f_2 - f_1$",
+            given: "$f_2 = 107.9\\text{ MHz}$, &nbsp; $f_1 = 107.7\\text{ MHz}$",
+            work: "1. Subtract lower edge from upper edge:\n   $BW = 107.9 - 107.7 = 0.2\\text{ MHz}$\n2. Convert MHz to kHz ($\\times 1000$):\n   $BW = 200\\text{ kHz}$",
+            answer: "$200\\text{ kHz}$"
+          },
+          {
+            q: "P1.3(b): Find the bandwidth of a TV channel spanning 54 MHz to 60 MHz (in MHz).",
+            expected: 6, unit: "MHz", tol: 0.05,
+            formula: "$BW = f_2 - f_1$",
+            given: "$f_2 = 60\\text{ MHz}$, &nbsp; $f_1 = 54\\text{ MHz}$",
+            work: "1. Subtract lower edge from upper edge:\n   $BW = 60 - 54 = 6\\text{ MHz}$",
+            answer: "$6\\text{ MHz}$"
+          },
+          {
+            q: "P1.5: Find the wavelength of a 28-GHz mmWave signal in millimetres (mm).",
+            expected: 10.7, unit: "mm", tol: 0.2,
+            formula: "$\\lambda = \\frac{c}{f}$",
+            given: "$c = 3 \\times 10^8\\text{ m/s}$, &nbsp; $f = 28\\text{ GHz} = 28 \\times 10^9\\text{ Hz}$",
+            work: "1. Compute wavelength in meters:\n   $\\lambda = \\frac{3 \\times 10^8}{28 \\times 10^9} = 0.01071\\text{ m}$\n2. Convert meters to millimetres ($\\times 1000$):\n   $\\lambda = 10.71\\text{ mm}$",
+            answer: "$10.7\\text{ mm}$"
+          },
+          {
+            q: "P1.10: Estimate the quarter-wave antenna length (in km) needed to radiate a 1-kHz audio tone directly.",
+            expected: 75, unit: "km", tol: 0.5,
+            formula: "$\\lambda = \\frac{c}{f}$ &nbsp;|&nbsp; $L_{\\lambda/4} = \\frac{\\lambda}{4}$",
+            given: "$f = 1\\text{ kHz} = 10^3\\text{ Hz}$, &nbsp; $c = 3 \\times 10^8\\text{ m/s}$",
+            work: "1. Find wavelength of 1 kHz:\n   $\\lambda = \\frac{3 \\times 10^8}{10^3} = 300{,}000\\text{ m} = 300\\text{ km}$\n2. Divide by 4 for a Marconi quarter-wave antenna:\n   $L_{\\lambda/4} = \\frac{300\\text{ km}}{4} = 75\\text{ km}$ (impractically huge—hence modulation is needed).",
+            answer: "$75\\text{ km}$"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "mod2",
+    title: "Module 2: Gain, Attenuation, Decibels, Filters & Fourier",
+    recap: [
+      "Gain A = Output/Input is unitless; cascaded linear ratios multiply (AT = A₁A₂···), while decibels add (dBT = dB₁ + dB₂ + ···), turning huge ratios into manageable numbers.",
+      "Power uses 10 log(P₂/P₁) while voltage and current use 20 log(V₂/V₁) (assuming equal resistance) because P ∝ V²; antilogs are Ap = 10^(dB/10) and Av = 10^(dB/20).",
+      "Reference levels: dBm (1 mW), dBW (1 W, dBm = dBW + 30), dBf (10⁻¹⁵ W), and dBc (relative to carrier); remember dB + dB = dB, dBm + dB = dBm, never dBm + dBm.",
+      "At resonance fr = 1/(2π√LC), XL = XC; quality factor Q = XL/R sets selectivity BW = fr/Q, and practical parallel tanks have Req = Rw(Q² + 1).",
+      "RC cutoff fco = 1/(2πRC) gives −3 dB (half-power, 70.7% voltage) and rolls off at 6 dB/octave (20 dB/decade); Fourier shows square waves contain odd harmonics Vn = 4V/(nπ)."
+    ],
+    sections: [
+      {
+        id: "m2-s1",
+        title: "2.1–2.3 Gain, Attenuation & Decibels",
+        learnHtml: `
+          <p><strong>Linear Ratios:</strong> $A_v = V_{out}/V_{in}$, $A_i = I_{out}/I_{in}$, $A_p = P_{out}/P_{in}$. Attenuation has $A &lt; 1$ (e.g. voltage divider $A = R_2/(R_1+R_2)$). In a cascade, ratios multiply: $A_T = A_1 A_2 \\cdots A_n$.</p>
+          <p><strong>Decibels:</strong> $\\text{dB}_P = 10\\log(P_2/P_1)$, $\\text{dB}_V = 20\\log(V_2/V_1)$, $\\text{dB}_I = 20\\log(I_2/I_1)$ (equal $R$). Positive dB = gain; negative dB = loss. Cascaded dB values <strong>add</strong>: $\\text{dB}_T = \\text{dB}_1 + \\text{dB}_2 + \\dots$.</p>
+          <p><strong>Reference Levels:</strong> $\\text{dBm} = 10\\log(P/1\\text{ mW})$, $\\text{dBW} = 10\\log(P/1\\text{ W})$ ($\\text{dBm} = \\text{dBW} + 30$), $\\text{dBf}$ (ref $10^{-15}\\text{ W}$), $\\text{dBc}$ (ref carrier). Rule: $\\text{dBm} + \\text{dB} = \\text{dBm}$.</p>
+        `,
+        explains: [
+          {
+            phrase: "Why power uses 10 log while voltage/current use 20 log",
+            meaning: "Because power is proportional to voltage squared (P = V²/R). When R is the same, 10 log(P₂/P₁) = 10 log((V₂/V₁)²) = 20 log(V₂/V₁).",
+            matters: "The #1 dB exam mistake is using 10 log for voltage or 20 log for power.",
+            trap: "Voltage/current 20 log assumes equal input and output resistances; power 10 log holds regardless of resistance."
+          },
+          {
+            phrase: "Why you can add dBm + dB, but NEVER dBm + dBm",
+            meaning: "dBm is an absolute power level (referenced to 1 mW), whereas dB is a dimensionless ratio. Multiplying a power (mW) by a gain ratio equals adding dBm + dB.",
+            matters: "Prevents nonsensical units when tracing link budgets through amplifiers (+dB) and cables (−dB).",
+            trap: "0 dBm is NOT zero watts—it equals 1 mW (10⁰ = 1 mW)!"
+          }
+        ],
+        identifications: [
+          { q: "Why does a power ratio of 2 correspond to +3 dB, whereas a voltage ratio of 2 corresponds to +6 dB?", a: "Because power scales with the square of voltage (P ∝ V²), so voltage dB uses 20 log instead of 10 log" },
+          { q: "A signal at 0 dBm enters a +20 dB amplifier. What is the output power in mW, and why is 0 dBm not zero power?", a: "100 mW (+20 dBm); 0 dBm means 10⁰ = 1 mW (the 1 mW reference), not 0 W" },
+          { q: "Why is it much easier to analyze a 10-stage RF chain in decibels than in linear ratios?", a: "Linear gains multiply (producing huge/tiny numbers), whereas decibels turn multiplication/division into simple addition/subtraction" },
+          { q: "What is the difference between dBm, dBW, dBf, and dBc?", a: "dBm references 1 mW, dBW references 1 W, dBf references 1 fW (10⁻¹⁵ W), and dBc references the carrier power" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 3 valid decibel addition rules from Supplementary Reviewer.pdf.",
+            ordered: false,
+            items: [
+              { label: "dB + dB = dB", aliases: ["db+db=db"] },
+              { label: "dBm + dB = dBm", aliases: ["dbm+db=dbm"] },
+              { label: "dBf + dB = dBf", aliases: ["dbf+db=dbf"] }
+            ]
+          }
+        ],
+        calculations: [
+          {
+            q: "P2.1: An amplifier has Vin = 5 mV and Vout = 2 V. Find the voltage gain in dB.",
+            expected: 52.04, unit: "dB", tol: 0.1,
+            formula: "$A_v = \\frac{V_{out}}{V_{in}}$ &nbsp;|&nbsp; $A_{v(\\text{dB})} = 20\\log A_v$",
+            given: "$V_{in} = 5\\text{ mV} = 5 \\times 10^{-3}\\text{ V}$, &nbsp; $V_{out} = 2\\text{ V}$",
+            work: "1. Compute linear voltage ratio:\n   $A_v = \\frac{2}{5 \\times 10^{-3}} = 400$\n2. Use 20 log (since it is voltage):\n   $A_{v(\\text{dB})} = 20\\log(400) = 52.04\\text{ dB}$",
+            answer: "$A_v = 400$ ($52.04\\text{ dB}$)"
+          },
+          {
+            q: "P2.2: An amplifier has Pin = 2 mW and Pout = 50 W. Find the power gain in dB.",
+            expected: 43.98, unit: "dB", tol: 0.1,
+            formula: "$A_p = \\frac{P_{out}}{P_{in}}$ &nbsp;|&nbsp; $A_{p(\\text{dB})} = 10\\log A_p$",
+            given: "$P_{in} = 2\\text{ mW} = 2 \\times 10^{-3}\\text{ W}$, &nbsp; $P_{out} = 50\\text{ W}$",
+            work: "1. Convert to same units and divide:\n   $A_p = \\frac{50}{2 \\times 10^{-3}} = 25{,}000$\n2. Use 10 log (since it is power):\n   $A_{p(\\text{dB})} = 10\\log(25{,}000) = 43.98\\text{ dB}$",
+            answer: "$A_p = 25{,}000$ ($43.98\\text{ dB}$)"
+          },
+          {
+            q: "P2.3: Three cascaded stages have power gains 15, 0.4, and 8. Find the total gain in dB.",
+            expected: 16.81, unit: "dB", tol: 0.1,
+            formula: "$A_T = A_1 A_2 A_3$ &nbsp;|&nbsp; $\\text{dB}_T = 10\\log A_T = \\text{dB}_1 + \\text{dB}_2 + \\text{dB}_3$",
+            given: "$A_1 = 15$, &nbsp; $A_2 = 0.4$, &nbsp; $A_3 = 8$",
+            work: "1. Multiply linear gains:\n   $A_T = 15 \\times 0.4 \\times 8 = 48$\n2. Convert to dB:\n   $10\\log(48) = 16.81\\text{ dB}$\n3. Check by adding stage dB: $11.76 + (-3.98) + 9.03 = 16.81\\text{ dB}$.",
+            answer: "$A_T = 48$ ($16.81\\text{ dB}$)"
+          },
+          {
+            q: "P2.4: A cable loses 2 dB per 100 m. A 10-W signal enters 250 m of cable. Find the output power (in W).",
+            expected: 3.16, unit: "W", tol: 0.05,
+            formula: "$\\text{Loss} = 2.5 \\times 2\\text{ dB}$ &nbsp;|&nbsp; $P_{out} = \\frac{P_{in}}{10^{\\text{Loss}/10}}$",
+            given: "$P_{in} = 10\\text{ W}$, &nbsp; length $= 250\\text{ m}$, &nbsp; loss rate $= 2\\text{ dB}/100\\text{ m}$",
+            work: "1. Compute total cable loss:\n   $\\text{Loss} = \\frac{250}{100} \\times 2\\text{ dB} = 5\\text{ dB}$\n2. Divide input power by antilog of 5 dB:\n   $P_{out} = \\frac{10}{10^{5/10}} = \\frac{10}{3.162} = 3.16\\text{ W}$",
+            answer: "$3.16\\text{ W}$"
+          },
+          {
+            q: "P2.5: A receiver input level is −90 dBm. Express it in picowatts (pW).",
+            expected: 1, unit: "pW", tol: 0.02,
+            formula: "$P(\\text{mW}) = 10^{\\text{dBm}/10}$",
+            given: "$P_{\\text{dBm}} = -90\\text{ dBm}$",
+            work: "1. Convert dBm to mW:\n   $P = 10^{-90/10}\\text{ mW} = 10^{-9}\\text{ mW}$\n2. Convert mW to W ($\\times 10^{-3}$):\n   $P = 10^{-12}\\text{ W} = 1\\text{ pW}$",
+            answer: "$10^{-12}\\text{ W} = 1\\text{ pW}$"
+          },
+          {
+            q: "P2.6: Express a 20-W transmitter power in dBm.",
+            expected: 43.01, unit: "dBm", tol: 0.1,
+            formula: "$\\text{dBW} = 10\\log(P/1\\text{ W})$ &nbsp;|&nbsp; $\\text{dBm} = \\text{dBW} + 30$",
+            given: "$P = 20\\text{ W}$",
+            work: "1. Find dBW:\n   $10\\log(20) = 13.01\\text{ dBW}$\n2. Add 30 to convert dBW to dBm:\n   $13.01 + 30 = 43.01\\text{ dBm}$",
+            answer: "$13.01\\text{ dBW} = 43.01\\text{ dBm}$"
+          },
+          {
+            q: "P2.7: A 0-dBm signal passes through a +30 dB amplifier, a −6 dB cable, and a +20 dB amplifier. Find the output power in W.",
+            expected: 25.1, unit: "W", tol: 0.3,
+            formula: "$P_{out(\\text{dBm})} = P_{in(\\text{dBm})} + \\sum \\text{dB}$ &nbsp;|&nbsp; $P = 10^{\\text{dBm}/10}\\text{ mW}$",
+            given: "$P_{in} = 0\\text{ dBm}$, &nbsp; stages: $+30\\text{ dB}, -6\\text{ dB}, +20\\text{ dB}$",
+            work: "1. Add dB gains/losses to input dBm:\n   $P_{out} = 0 + 30 - 6 + 20 = 44\\text{ dBm}$\n2. Convert 44 dBm to watts:\n   $P = 10^{44/10}\\text{ mW} = 10^{4.4}\\text{ mW} = 25{,}119\\text{ mW} = 25.1\\text{ W}$",
+            answer: "$44\\text{ dBm} = 25.1\\text{ W}$"
+          },
+          {
+            q: "P2.8: An amplifier has a voltage gain of 46 dB. Find the output voltage (in V) for a 1-mV input.",
+            expected: 0.2, unit: "V", tol: 0.01,
+            formula: "$A_v = 10^{\\text{dB}/20}$ &nbsp;|&nbsp; $V_{out} = A_v V_{in}$",
+            given: "$A_{v(\\text{dB})} = 46\\text{ dB}$, &nbsp; $V_{in} = 1\\text{ mV} = 10^{-3}\\text{ V}$",
+            work: "1. Find linear voltage gain:\n   $A_v = 10^{46/20} = 10^{2.3} = 199.53$\n2. Multiply by input voltage:\n   $V_{out} = 199.53 \\times 1\\text{ mV} = 0.1995\\text{ V} \\approx 0.2\\text{ V}$",
+            answer: "$0.2\\text{ V}$ ($A_v = 199.5$)"
+          }
+        ]
+      },
+      {
+        id: "m2-s2",
+        title: "2.4–2.6 Tuned Circuits, Filters & Fourier Theory",
+        learnHtml: `
+          <p><strong>Reactance &amp; Resonance:</strong> $X_C = \\frac{1}{2\\pi f C}$, $X_L = 2\\pi f L$. Resonance occurs when $X_L = X_C$: $f_r = \\frac{1}{2\\pi\\sqrt{LC}}$. Quality factor $Q = X_L/R$ sets selectivity: $BW = f_r/Q$, half-power (−3 dB, 70.7%) points $f_{1,2} \\approx f_r \\mp BW/2$. Practical parallel tank: $R_{eq} = R_w(Q^2+1)$.</p>
+          <p><strong>5 Basic Filters:</strong> Low-pass, High-pass, Bandpass, Band-reject (Notch/trap), All-pass (phase equalizer). RC cutoff $f_{co} = \\frac{1}{2\\pi RC}$; first-order loss $= 10\\log[1+(f/f_{co})^2]$ (6 dB/oct, 20 dB/dec).</p>
+          <p><strong>Fourier Theory:</strong> Any periodic wave is a sum of sine/cosine harmonics. A square wave of peak $V$ has odd harmonics $V_n = \\frac{4V}{n\\pi}$ ($n = 1, 3, 5, \\dots$).</p>
+        `,
+        explains: [
+          {
+            phrase: "Why high-Q tuned circuits give narrow bandwidth (BW = fr / Q)",
+            meaning: "Lower coil resistance R raises Q = XL/R, making the resonance peak sharper so frequencies away from fr drop off faster.",
+            matters: "Explains how a radio receiver selects one station (bandpass) while rejecting adjacent channels.",
+            trap: "In a series resonant circuit, impedance at fr is MINIMUM (equal to R); in a parallel tank, impedance at fr is MAXIMUM (equal to Rw(Q²+1))."
+          },
+          {
+            phrase: "Why a square wave needs wide channel bandwidth (Fourier)",
+            meaning: "Sharp rising/falling edges are built from high-frequency odd harmonics (3f, 5f, 7f, ...). Filtering out higher harmonics rounds off the pulses.",
+            matters: "Connects Module 1's distortion (rounded pulses) directly to Module 2's Fourier harmonics and RC low-pass cutoff.",
+            trap: "Square waves contain ONLY odd harmonics (n = 1, 3, 5, 7, ...), not even harmonics."
+          }
+        ],
+        identifications: [
+          { q: "At resonance, how does the impedance of a series RLC circuit differ from that of a parallel LC tank?", a: "Series RLC has minimum impedance (equal to R); parallel LC tank has maximum impedance (Rw(Q²+1))" },
+          { q: "Which filter type would you use to (a) remove a single interfering whistle, (b) keep only one radio station, and (c) pass only bass notes?", a: "(a) Notch / band-reject, (b) Bandpass, (c) Low-pass" },
+          { q: "What happens to a 1-kHz square wave if it passes through a low-pass filter with fco = 2 kHz?", a: "Only the 1-kHz fundamental passes cleanly while the 3rd, 5th, 7th... harmonics are attenuated, rounding the pulses into a sine-like wave" },
+          { q: "What does −3 dB at a filter's cutoff frequency mean in terms of power and voltage?", a: "Half power (50% of passband power) and 70.7% (1/√2) of passband voltage" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 5 basic filter types covered in Module 2.",
+            ordered: false,
+            items: [
+              { label: "Low-pass", aliases: ["lpf", "low pass"] },
+              { label: "High-pass", aliases: ["hpf", "high pass"] },
+              { label: "Bandpass", aliases: ["bpf", "band pass"] },
+              { label: "Band-reject (Notch)", aliases: ["band reject", "notch", "band-stop", "trap"] },
+              { label: "All-pass", aliases: ["all pass", "phase equalizer"] }
+            ]
+          }
+        ],
+        calculations: [
+          {
+            q: "P2.9(a): Find the capacitive reactance XC of 220 pF at 455 kHz (in Ω).",
+            expected: 1590, unit: "Ω", tol: 10,
+            formula: "$X_C = \\frac{1}{2\\pi f C}$",
+            given: "$f = 455\\text{ kHz} = 455\\times 10^3\\text{ Hz}$, &nbsp; $C = 220\\text{ pF} = 220\\times 10^{-12}\\text{ F}$",
+            work: "1. Substitute into capacitive reactance formula:\n   $X_C = \\frac{1}{2\\pi(455\\times 10^3)(220\\times 10^{-12})} = 1590\\,\\Omega$",
+            answer: "$1590\\,\\Omega$"
+          },
+          {
+            q: "P2.9(b): Find the inductive reactance XL of 5 µH at 100 MHz (in Ω).",
+            expected: 3142, unit: "Ω", tol: 15,
+            formula: "$X_L = 2\\pi f L$",
+            given: "$f = 100\\text{ MHz} = 10^8\\text{ Hz}$, &nbsp; $L = 5\\,\\mu\\text{H} = 5\\times 10^{-6}\\text{ H}$",
+            work: "1. Multiply $2\\pi f L$:\n   $X_L = 2\\pi(10^8)(5\\times 10^{-6}) = 3142\\,\\Omega$",
+            answer: "$3142\\,\\Omega$"
+          },
+          {
+            q: "P2.10: A series circuit has L = 5 µH, C = 50 pF, and R = 5 Ω. Find the bandwidth BW (in kHz).",
+            expected: 159.2, unit: "kHz", tol: 2,
+            formula: "$f_r = \\frac{1}{2\\pi\\sqrt{LC}}$ &nbsp;|&nbsp; $Q = \\frac{2\\pi f_r L}{R}$ &nbsp;|&nbsp; $BW = \\frac{f_r}{Q}$",
+            given: "$L = 5\\,\\mu\\text{H}$, &nbsp; $C = 50\\text{ pF}$, &nbsp; $R = 5\\,\\Omega$",
+            work: "1. Find resonant frequency $f_r$:\n   $f_r = \\frac{1}{2\\pi\\sqrt{(5\\times 10^{-6})(50\\times 10^{-12})}} = 10.07\\text{ MHz}$\n2. Find $X_L$ and $Q$:\n   $X_L = 2\\pi(10.07\\times 10^6)(5\\times 10^{-6}) = 316.2\\,\\Omega$, &nbsp; $Q = \\frac{316.2}{5} = 63.2$\n3. Compute bandwidth:\n   $BW = \\frac{10.07\\text{ MHz}}{63.2} = 159.2\\text{ kHz}$",
+            answer: "$f_r = 10.07\\text{ MHz}$, $Q = 63.2$, $BW = 159.2\\text{ kHz}$"
+          },
+          {
+            q: "P2.11: A parallel tank at 10 MHz has L = 2 µH and Q = 60. Find its impedance at resonance (in Ω).",
+            expected: 7542, unit: "Ω", tol: 40,
+            formula: "$X_L = 2\\pi f L$, &nbsp; $R_w = \\frac{X_L}{Q}$ &nbsp;|&nbsp; $Z = R_w(Q^2 + 1)$",
+            given: "$f = 10\\text{ MHz}$, &nbsp; $L = 2\\,\\mu\\text{H}$, &nbsp; $Q = 60$",
+            work: "1. Find $X_L$ and coil winding resistance $R_w$:\n   $X_L = 2\\pi(10^7)(2\\times 10^{-6}) = 125.7\\,\\Omega$, &nbsp; $R_w = \\frac{125.7}{60} = 2.094\\,\\Omega$\n2. Multiply by $(Q^2 + 1)$:\n   $Z = 2.094(60^2 + 1) = 2.094(3601) = 7542\\,\\Omega$",
+            answer: "$R_w = 2.09\\,\\Omega$, $Z = 7542\\,\\Omega$"
+          },
+          {
+            q: "P2.12: An RC low-pass filter has R = 47 kΩ and C = 3.3 nF. Find its attenuation at 5 kHz (in dB).",
+            expected: 13.9, unit: "dB", tol: 0.2,
+            formula: "$f_{co} = \\frac{1}{2\\pi RC}$ &nbsp;|&nbsp; $\\text{Loss} = 10\\log\\left[1 + \\left(\\frac{f}{f_{co}}\\right)^2\\right]$",
+            given: "$R = 47\\text{ k}\\Omega$, &nbsp; $C = 3.3\\text{ nF}$, &nbsp; $f = 5\\text{ kHz}$",
+            work: "1. Find cutoff frequency:\n   $f_{co} = \\frac{1}{2\\pi(47\\,000)(3.3\\times 10^{-9})} = 1026\\text{ Hz}$\n2. Compute first-order loss at $5000\\text{ Hz}$:\n   $\\text{Loss} = 10\\log\\left[1 + \\left(\\frac{5000}{1026}\\right)^2\\right] = 10\\log(24.75) = 13.9\\text{ dB}$",
+            answer: "$f_{co} = 1026\\text{ Hz}$, Loss $= 13.9\\text{ dB}$"
+          },
+          {
+            q: "P2.13: A 1-kHz square wave has peak value 5 V. Find the amplitude of its fundamental (n = 1) harmonic (in V).",
+            expected: 6.37, unit: "V", tol: 0.05,
+            formula: "$V_n = \\frac{4V}{n\\pi}$ ($n$ odd)",
+            given: "$V = 5\\text{ V}$, &nbsp; $n = 1$",
+            work: "1. Compute fundamental ($n=1$):\n   $V_1 = \\frac{4(5)}{1\\cdot\\pi} = \\frac{20}{\\pi} = 6.37\\text{ V}$\n2. Next odd harmonics: $n=3 \\to 2.12\\text{ V}$, $n=5 \\to 1.27\\text{ V}$, $n=7 \\to 0.91\\text{ V}$.",
+            answer: "$6.37\\text{ V}$ ($n=3: 2.12\\text{ V}$, $n=5: 1.27\\text{ V}$, $n=7: 0.91\\text{ V}$)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "mod3",
+    title: "Module 3: Noise Sources",
+    recap: [
+      "Hartley's law says capacity C ∝ B·t; Shannon–Hartley gives C = B log₂(1 + S/N) bit/s (where S/N must be a linear power ratio, never dB).",
+      "Correlated noise (harmonic %THD and intermodulation mf₁ ± nf₂) exists ONLY when a signal passes through a nonlinear device.",
+      "Uncorrelated noise exists even with no signal: External (atmospheric, extraterrestrial, industrial) and Internal (thermal, shot, transit-time, flicker 1/f).",
+      "Thermal noise Pn = kTB, Vn = √(4kTBR), noise floor at 290 K is −174 + 10 log B dBm; in an RC low-pass filter Vn = √(kT/C) is independent of R!",
+      "Cascaded noise resistance Req = R₁ + R₂/A₁² + R₃/(A₁²A₂²) + ··· shows why stage-1 noise and gain dominate total noise."
+    ],
+    sections: [
+      {
+        id: "m3-s1",
+        title: "3.1–3.4 Signal Quality, Correlated & Uncorrelated Noise",
+        learnHtml: `
+          <p><strong>Channel Capacity:</strong> <strong>Hartley's law</strong> ($C \\propto B t$) shows information depends on bandwidth and time. <strong>Shannon–Hartley</strong> adds noise: $C = B\\log_2(1 + S/N)\\text{ bit/s}$ ($S/N$ as a linear ratio, not dB).</p>
+          <p><strong>Correlated Noise</strong> (requires a signal + nonlinearity): <strong>Harmonic distortion</strong> ($\%THD = \\frac{\\sqrt{V_2^2 + V_3^2 + \\dots}}{V_1}\\times 100$; inverter guide: $&lt;5\\%$ good, $5\\text{–}8\\%$ marginal, $&gt;8\\%$ poor) and <strong>Intermodulation distortion</strong> (cross products $mf_1 \\pm nf_2$).</p>
+          <p><strong>Uncorrelated Noise</strong> (present even with no signal): <strong>External</strong> (atmospheric/lightning, extraterrestrial/solar-cosmic, industrial/motors-lamps) and <strong>Internal</strong> (thermal/Johnson, shot, transit-time at high $f$, flicker $1/f$ at low $f$).</p>
+        `,
+        explains: [
+          {
+            phrase: "Why correlated noise disappears when the input signal is turned off",
+            meaning: "Harmonics (2f, 3f) and cross products (mf₁ ± nf₂) are created from the signal itself by circuit nonlinearity. With no signal, there is nothing to distort.",
+            matters: "Instantly distinguishes correlated distortion from uncorrelated thermal/shot/external noise.",
+            trap: "Shannon–Hartley's S/N MUST be converted from dB to a linear power ratio (10^(dB/10)) before plugging into log₂(1 + S/N)!"
+          }
+        ],
+        identifications: [
+          { q: "Why does harmonic distortion vanish when the input signal is removed, whereas thermal noise remains?", a: "Harmonic distortion is correlated noise generated from the signal itself by nonlinearity; thermal noise is uncorrelated random agitation" },
+          { q: "According to the Shannon–Hartley theorem, if a channel has zero noise (S/N → ∞), is capacity infinite for a finite bandwidth?", a: "Theoretically yes in the formula, though practical hardware/power limits still cap real systems; with finite S/N, bandwidth and SNR trade off" },
+          { q: "Classify these as correlated or uncorrelated (and external/internal): (a) lightning static, (b) harmonics from overdriven amp, (c) resistor agitation, (d) fluorescent lamp hum, (e) electron arrival hiss.", a: "(a) Uncorrelated, external; (b) Correlated; (c) Uncorrelated, internal (thermal); (d) Uncorrelated, external (industrial); (e) Uncorrelated, internal (shot)" },
+          { q: "Why are intermodulation cross products (mf₁ ± nf₂) often worse than pure harmonics in a multi-channel receiver?", a: "Cross products like 2f₁ − f₂ can fall right inside the desired passband, whereas harmonics (2f, 3f) usually lie far out of band" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 3 external and 4 internal types of uncorrelated noise.",
+            ordered: false,
+            items: [
+              { label: "Atmospheric", aliases: ["lightning", "static"] },
+              { label: "Extraterrestrial", aliases: ["solar", "cosmic", "space"] },
+              { label: "Industrial", aliases: ["man-made", "man made"] },
+              { label: "Thermal", aliases: ["johnson", "white noise"] },
+              { label: "Shot", aliases: ["shot noise"] },
+              { label: "Transit-time", aliases: ["transit time"] },
+              { label: "Flicker (1/f)", aliases: ["flicker", "1/f", "pink noise"] }
+            ]
+          }
+        ],
+        calculations: [
+          {
+            q: "P3.1: A 12-V fundamental has 2nd harmonic 0.6 V and 3rd harmonic 0.24 V. Find %THD (in %).",
+            expected: 5.39, unit: "%", tol: 0.1,
+            formula: "$\\%THD = \\frac{\\sqrt{V_2^2 + V_3^2 + \\dots}}{V_1}\\times 100$",
+            given: "$V_1 = 12\\text{ V}$, &nbsp; $V_2 = 0.6\\text{ V}$, &nbsp; $V_3 = 0.24\\text{ V}$",
+            work: "1. Find RMS sum of higher harmonics:\n   $V_{\\text{higher}} = \\sqrt{0.6^2 + 0.24^2} = \\sqrt{0.4176} = 0.646\\text{ V}$\n2. Divide by fundamental $V_1$ and multiply by 100:\n   $\\%THD = \\frac{0.646}{12}\\times 100 = 5.39\\%$ (marginal: 5–8%).",
+            answer: "$5.39\\%$ (marginal)"
+          },
+          {
+            q: "P3.2: Signals at 15 kHz and 4 kHz enter a nonlinear device. Find the upper (2,1) cross-product frequency 2f₁ + f₂ (in kHz).",
+            expected: 34, unit: "kHz", tol: 0.1,
+            formula: "$f_{\\text{cross}} = mf_1 \\pm nf_2$",
+            given: "$f_1 = 15\\text{ kHz}$, &nbsp; $f_2 = 4\\text{ kHz}$, &nbsp; $(m,n) = (2,1)$",
+            work: "1. Compute $(2,1)$ cross products:\n   $2(15) + 4 = 34\\text{ kHz}$ and $2(15) - 4 = 26\\text{ kHz}$\n2. Note $(1,1)$ gives $19\\text{ kHz}$ and $11\\text{ kHz}$.",
+            answer: "$34\\text{ kHz}$ (and $26\\text{ kHz}$)"
+          },
+          {
+            q: "P3.9: A channel has B = 3 kHz and S/N = 30 dB. Find the Shannon–Hartley capacity C (in kbit/s).",
+            expected: 29.9, unit: "kbit/s", tol: 0.3,
+            formula: "$S/N = 10^{\\text{dB}/10}$ &nbsp;|&nbsp; $C = B\\log_2(1 + S/N)$",
+            given: "$B = 3000\\text{ Hz}$, &nbsp; $\\text{SNR}_{\\text{dB}} = 30\\text{ dB}$",
+            work: "1. Convert 30 dB to linear power ratio:\n   $S/N = 10^{30/10} = 1000$\n2. Apply Shannon–Hartley:\n   $C = 3000\\log_2(1 + 1000) = 3000(9.967) = 29{,}902\\text{ bit/s} = 29.9\\text{ kbit/s}$",
+            answer: "$29.9\\text{ kbit/s}$"
+          }
+        ]
+      },
+      {
+        id: "m3-s2",
+        title: "3.5 Thermal, Shot, RC Noise & Cascaded Noise Resistance",
+        learnHtml: `
+          <p><strong>Thermal Noise:</strong> $P_n = kTB$, $V_n = \\sqrt{4kTBR}$, $I_n = \\sqrt{4kTBG}$ ($k = 1.38\\times 10^{-23}\\text{ J/K}$, $T(\\text{K}) = ^\\circ\\text{C}+273$). At $290\\text{ K}$, noise floor is $P_n(\\text{dBm}) = -174 + 10\\log B$.</p>
+          <p><strong>RC Low-Pass Noise:</strong> Equivalent noise bandwidth $B_n = \\frac{1}{4RC}$ (wider than $f_c = \\frac{1}{2\\pi RC}$), giving $V_n = \\sqrt{kT/C}$ — completely <strong>independent of R</strong>!</p>
+          <p><strong>Shot Noise:</strong> $i_n = \\sqrt{2BIq}$ ($q = 1.6\\times 10^{-19}\\text{ C}$).</p>
+          <p><strong>Cascaded Noise Resistance:</strong> $R_{eq} = R_1 + \\frac{R_2}{A_1^2} + \\frac{R_3}{A_1^2 A_2^2} + \\dots$ (using voltage gains).</p>
+        `,
+        explains: [
+          {
+            phrase: "Why RC thermal noise voltage Vn = √(kT/C) does NOT depend on R",
+            meaning: "Increasing R raises the noise spectral density (4kTR), but it simultaneously lowers the RC cutoff and shrinks the noise bandwidth Bn = 1/(4RC) by the exact same factor. The two R's cancel out!",
+            matters: "Classic conceptual question (P3.8) where students expect larger R to mean larger Vn.",
+            trap: "Noise bandwidth Bn = 1/(4RC) is π/2 times wider than the −3 dB cutoff fc = 1/(2πRC) because a first-order filter rolls off gradually."
+          }
+        ],
+        identifications: [
+          { q: "If you change R from 10 kΩ to 100 kΩ in an RC low-pass network (keeping C fixed), what happens to the total RMS noise voltage Vn = √(kT/C) and why?", a: "Vn stays unchanged; larger R creates more noise per Hz, but narrows the noise bandwidth Bn = 1/(4RC) by the exact same factor" },
+          { q: "Thermal noise power Pn = kTB doubles when T doubles (+3.01 dB). By how much does thermal noise VOLTAGE Vn change when T doubles?", a: "It increases by √2 (1.414×), because Vn = √(4kTBR) scales with √T" },
+          { q: "Why is thermal noise power independent of center frequency (white noise), whereas flicker noise is strongest at low frequencies?", a: "Thermal noise has equal power per Hz across the spectrum; flicker (1/f) noise power rises inversely with frequency" },
+          { q: "In Req = R₁ + R₂/A₁² + R₃/(A₁²A₂²), why does raising stage-1 voltage gain A₁ dramatically reduce total noise?", a: "Later-stage noise resistances are divided by A₁² (and A₁²A₂²), making downstream noise negligible compared to stage 1" }
+        ],
+        enumerations: [],
+        calculations: [
+          {
+            q: "P3.3: Find the thermal noise power at 300 K over a 6-MHz TV channel in dBm.",
+            expected: -106.0, unit: "dBm", tol: 0.2,
+            formula: "$P_n = kTB$ &nbsp;|&nbsp; $P_n(\\text{dBm}) = 10\\log\\left(\\frac{P_n}{10^{-3}}\\right)$",
+            given: "$k = 1.38\\times 10^{-23}\\text{ J/K}$, &nbsp; $T = 300\\text{ K}$, &nbsp; $B = 6\\times 10^6\\text{ Hz}$",
+            work: "1. Compute thermal noise power in watts:\n   $P_n = (1.38\\times 10^{-23})(300)(6\\times 10^6) = 2.484\\times 10^{-14}\\text{ W}$\n2. Convert to dBm:\n   $10\\log\\left(\\frac{2.484\\times 10^{-14}}{10^{-3}}\\right) = -106.0\\text{ dBm}$",
+            answer: "$2.48\\times 10^{-14}\\text{ W}$ ($-106.0\\text{ dBm}$)"
+          },
+          {
+            q: "P3.4: Find the RMS noise voltage of a 75-Ω resistor at 290 K over 6 MHz (in µV).",
+            expected: 2.68, unit: "µV", tol: 0.05,
+            formula: "$V_n = \\sqrt{4kTBR}$",
+            given: "$T = 290\\text{ K}$, &nbsp; $B = 6\\times 10^6\\text{ Hz}$, &nbsp; $R = 75\\,\\Omega$",
+            work: "1. Substitute into Johnson noise voltage formula:\n   $V_n = \\sqrt{4(1.38\\times 10^{-23})(290)(6\\times 10^6)(75)} = 2.68\\,\\mu\\text{V}$",
+            answer: "$2.68\\,\\mu\\text{V}$"
+          },
+          {
+            q: "P3.5: Find the RMS noise voltage of a 10-kΩ resistor at 27°C over 100 kHz (in µV).",
+            expected: 4.07, unit: "µV", tol: 0.08,
+            formula: "$T(\\text{K}) = ^\\circ\\text{C} + 273$ &nbsp;|&nbsp; $V_n = \\sqrt{4kTBR}$",
+            given: "$T = 27 + 273 = 300\\text{ K}$, &nbsp; $B = 10^5\\text{ Hz}$, &nbsp; $R = 10^4\\,\\Omega$",
+            work: "1. Convert Celsius to Kelvin ($300\\text{ K}$) and compute $V_n$:\n   $V_n = \\sqrt{4(1.38\\times 10^{-23})(300)(10^5)(10^4)} = 4.07\\,\\mu\\text{V}$",
+            answer: "$4.07\\,\\mu\\text{V}$"
+          },
+          {
+            q: "P3.6: Stages have noise resistances R₁ = 50 Ω, R₂ = 1.2 kΩ, R₃ = 10 kΩ and voltage gains A₁ = 10, A₂ = 5. Find total noise voltage at 290 K over 200 kHz (in µV).",
+            expected: 0.46, unit: "µV", tol: 0.02,
+            formula: "$R_{eq} = R_1 + \\frac{R_2}{A_1^2} + \\frac{R_3}{A_1^2 A_2^2}$ &nbsp;|&nbsp; $V_n = \\sqrt{4kTBR_{eq}}$",
+            given: "$R_1=50\\,\\Omega$, $R_2=1200\\,\\Omega$, $R_3=10{,}000\\,\\Omega$, $A_1=10$, $A_2=5$, $B=200\\text{ kHz}$",
+            work: "1. Find equivalent input noise resistance:\n   $R_{eq} = 50 + \\frac{1200}{10^2} + \\frac{10{,}000}{10^2\\cdot 5^2} = 50 + 12 + 4 = 66\\,\\Omega$\n2. Compute total RMS noise voltage:\n   $V_n = \\sqrt{4(1.38\\times 10^{-23})(290)(2\\times 10^5)(66)} = 0.46\\,\\mu\\text{V}$",
+            answer: "$R_{eq} = 66\\,\\Omega$, $V_n = 0.46\\,\\mu\\text{V}$"
+          },
+          {
+            q: "P3.7: A transistor carries 2 mA over a 10-kHz bandwidth. Find the shot-noise current (in nA).",
+            expected: 2.53, unit: "nA", tol: 0.05,
+            formula: "$i_n = \\sqrt{2BIq}$",
+            given: "$B = 10^4\\text{ Hz}$, &nbsp; $I = 2\\times 10^{-3}\\text{ A}$, &nbsp; $q = 1.6\\times 10^{-19}\\text{ C}$",
+            work: "1. Substitute into shot-noise formula:\n   $i_n = \\sqrt{2(10^4)(2\\times 10^{-3})(1.6\\times 10^{-19})} = 2.53\\times 10^{-9}\\text{ A} = 2.53\\text{ nA}$",
+            answer: "$2.53\\text{ nA}$"
+          },
+          {
+            q: "P3.8: An RC low-pass network uses C = 100 pF at 290 K. Find its RMS noise voltage Vn (in µV).",
+            expected: 6.33, unit: "µV", tol: 0.1,
+            formula: "$V_n = \\sqrt{\\frac{kT}{C}}$",
+            given: "$k = 1.38\\times 10^{-23}\\text{ J/K}$, &nbsp; $T = 290\\text{ K}$, &nbsp; $C = 100\\times 10^{-12}\\text{ F}$",
+            work: "1. Compute $V_n = \\sqrt{kT/C}$ (independent of $R$):\n   $V_n = \\sqrt{\\frac{(1.38\\times 10^{-23})(290)}{100\\times 10^{-12}}} = 6.33\\,\\mu\\text{V}$",
+            answer: "$6.33\\,\\mu\\text{V}$ (unchanged if $R$ changes)"
+          },
+          {
+            q: "P3.10: Find the thermal noise floor at 290 K for B = 10 kHz in dBm.",
+            expected: -134, unit: "dBm", tol: 0.2,
+            formula: "$P_n(\\text{dBm}) = -174 + 10\\log B$",
+            given: "$T = 290\\text{ K}$, &nbsp; $B = 10\\text{ kHz} = 10^4\\text{ Hz}$",
+            work: "1. Plug $B$ into the 290-K noise floor shortcut:\n   $P_n(\\text{dBm}) = -174 + 10\\log(10^4) = -174 + 40 = -134\\text{ dBm}$",
+            answer: "$-134\\text{ dBm}$"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "mod4",
+    title: "Module 4: Signal-to-Noise Power Ratio (SNR, NF, Teq & Friis)",
+    recap: [
+      "SNR = Ps/Pn (or 10 log Ps/Pn = 20 log Vs/Vn); minimum targets are Data 15 dB, Voice 30 dB, Video 45 dB, speech 10 dB, CD 90+ dB.",
+      "Every practical amplifier adds internal noise Nd, lowering SNR: Noise Factor F = (S/N)i/(S/N)o ≥ 1, and Noise Figure NF = 10 log F = SNRi(dB) − SNRo(dB) ≥ 0 dB.",
+      "For a passive lossy device (cable/attenuator/mixer), F = L (its linear loss ratio) and NF equals its loss in dB.",
+      "Equivalent noise temperature Te = T(F − 1) (290 K default) is additive in series (Teq,T = Te1 + Te2 + ···) and magnifies small differences in low-noise systems.",
+      "Friis' formula FT = F₁ + (F₂−1)/A₁ + (F₃−1)/(A₁A₂) + ··· (RATIOS ONLY) proves stage 1 must have the lowest noise factor and high gain; sensitivity Smin = FkTB(S/N)o."
+    ],
+    sections: [
+      {
+        id: "m4-s1",
+        title: "4.1–4.5 SNR, Noise Factor/Figure & Noise Temperature",
+        learnHtml: `
+          <p><strong>SNR:</strong> $S/N = P_S/P_N$ at the same point; $\\text{SNR}_{\\text{dB}} = 10\\log(P_S/P_N) = 20\\log(V_S/V_N)$. Targets: Speech 10 dB, Data 15 dB, Voice 30 dB, Video 45 dB, CD 90+ dB.</p>
+          <p><strong>Non-Ideal Amplifier:</strong> $\\frac{S_o}{N_o} = \\frac{A S_{in}}{N_d + A N_{in}}$. Ideal has $N_d = 0 \\implies F = 1, NF = 0\\text{ dB}$. Practical has $F = \\frac{(S/N)_i}{(S/N)_o} = 1 + \\frac{N_d}{A N_{in}} \\ge 1$, $NF = 10\\log F = \\text{SNR}_{i,\\text{dB}} - \\text{SNR}_{o,\\text{dB}}$.</p>
+          <p><strong>Noise Temperature:</strong> $T_e = T(F-1)$, $F = \\frac{T_e}{T} + 1$ ($T = 290\\text{ K}$). Series unamplified elements (antenna + line + Rx) add: $T_{eq,T} = T_{e1} + T_{e2} + \\dots$, and $P_N = T_e B k$.</p>
+        `,
+        explains: [
+          {
+            phrase: "Why Noise Temperature Te is preferred over Noise Figure NF for low-noise receivers",
+            meaning: "Between NF = 0.5 dB and NF = 1.0 dB, NF only changes by 0.5 dB, whereas Te jumps from 35.4 K to 75 K—more than doubling! Plus Te is directly additive like noise power.",
+            matters: "Explains why satellite/LNA specs use Kelvin (Te) instead of dB (NF).",
+            trap: "A noiseless network has NF = 0 dB, F = 1, and Te = 0 K—never F = 0!"
+          }
+        ],
+        identifications: [
+          { q: "Why is it impossible for any real passive or active network to have a Noise Factor F < 1 or Noise Figure NF < 0 dB?", a: "No real device can improve SNR; at best an ideal noiseless device preserves (S/N)o = (S/N)i giving F = 1 and NF = 0 dB" },
+          { q: "Why do satellite engineers prefer Equivalent Noise Temperature (Te in K) over Noise Figure (NF in dB) for low-noise front ends?", a: "Te is additive like noise power and shows a much larger, clearer numerical variation for small noise changes at low NF" },
+          { q: "A 6-dB passive attenuator is placed in a room-temperature link. What are its Noise Figure and Noise Factor?", a: "NF = 6 dB and F = L = 10^0.6 = 3.981 (a passive lossy component degrades SNR by its loss)" },
+          { q: "A voice link has input SNR = 40 dB and passes through an amplifier with NF = 9 dB. What is the output SNR, and does it meet the voice target?", a: "31 dB (40 − 9); yes, it barely clears the 30-dB minimum for voice" }
+        ],
+        enumerations: [
+          {
+            q: "Enumerate the 3 minimum required SNR values by service (Data, Voice, Video).",
+            ordered: true,
+            items: [
+              { label: "15 dB", aliases: ["15", "data 15 db"] },
+              { label: "30 dB", aliases: ["30", "voice 30 db"] },
+              { label: "45 dB", aliases: ["45", "video 45 db"] }
+            ]
+          }
+        ],
+        calculations: [
+          {
+            q: "P4.1: Signal voltage is 3 V and noise voltage is 15 mV (equal resistances). Find SNR in dB.",
+            expected: 46.02, unit: "dB", tol: 0.1,
+            formula: "$\\text{SNR}_{\\text{dB}} = 20\\log\\left(\\frac{V_S}{V_N}\\right)$",
+            given: "$V_S = 3\\text{ V}$, &nbsp; $V_N = 15\\text{ mV} = 0.015\\text{ V}$",
+            work: "1. Find voltage ratio:\n   $\\frac{V_S}{V_N} = \\frac{3}{0.015} = 200$ (power ratio $S/N = 200^2 = 40{,}000$)\n2. Convert to dB:\n   $\\text{SNR} = 20\\log(200) = 46.02\\text{ dB}$",
+            answer: "$46.02\\text{ dB}$ ($S/N = 40{,}000$)"
+          },
+          {
+            q: "P4.2: Voice needs at least 30 dB SNR. If signal power is 2 mW, find the largest noise power allowed (in µW).",
+            expected: 2, unit: "µW", tol: 0.05,
+            formula: "$S/N = 10^{\\text{dB}/10}$ &nbsp;|&nbsp; $N_{\\max} = \\frac{P_S}{S/N}$",
+            given: "$\\text{SNR}_{\\min} = 30\\text{ dB}$, &nbsp; $P_S = 2\\text{ mW}$",
+            work: "1. Convert 30 dB to linear ratio:\n   $S/N = 10^{30/10} = 1000$\n2. Divide signal power by 1000:\n   $N_{\\max} = \\frac{2\\text{ mW}}{1000} = 2\\,\\mu\\text{W}$",
+            answer: "$2\\,\\mu\\text{W}$"
+          },
+          {
+            q: "P4.3: A non-ideal amplifier has A = 200, Sin = 5 µW, Nin = 2 pW, and Nd = 400 pW. Find the Noise Figure NF (in dB).",
+            expected: 3.01, unit: "dB", tol: 0.05,
+            formula: "$F = 1 + \\frac{N_d}{A N_{in}}$ &nbsp;|&nbsp; $NF = 10\\log F$",
+            given: "$A = 200$, &nbsp; $N_{in} = 2\\text{ pW}$, &nbsp; $N_d = 400\\text{ pW}$",
+            work: "1. Compute $(S/N)_i = 5\\,\\mu\\text{W}/2\\text{ pW} = 2.5\\times 10^6$ ($63.98\\text{ dB}$).\n2. Compute $S_o = 200(5\\,\\mu\\text{W}) = 1\\text{ mW}$, $N_o = 400 + 200(2) = 800\\text{ pW}$, so $(S/N)_o = 1.25\\times 10^6$ ($60.97\\text{ dB}$).\n3. Divide ratios: $F = 2.5\\times 10^6 / 1.25\\times 10^6 = 2$, so $NF = 10\\log(2) = 3.01\\text{ dB}$.",
+            answer: "$F = 2$, $NF = 3.01\\text{ dB}$"
+          },
+          {
+            q: "P4.4: An amplifier has NF = 1.2 dB. Find its equivalent noise temperature Teq at 290 K (in K).",
+            expected: 92.3, unit: "K", tol: 0.8,
+            formula: "$F = 10^{NF/10}$ &nbsp;|&nbsp; $T_{eq} = 290(F - 1)$",
+            given: "$NF = 1.2\\text{ dB}$, &nbsp; $T = 290\\text{ K}$",
+            work: "1. Convert NF to linear Noise Factor $F$:\n   $F = 10^{1.2/10} = 1.3183$\n2. Compute noise temperature:\n   $T_{eq} = 290(1.3183 - 1) = 92.3\\text{ K}$",
+            answer: "$F = 1.318$, $T_{eq} = 92.3\\text{ K}$"
+          },
+          {
+            q: "P4.5: A device has Teq = 100 K. Find its Noise Figure NF (in dB).",
+            expected: 1.29, unit: "dB", tol: 0.05,
+            formula: "$F = \\frac{T_{eq}}{290} + 1$ &nbsp;|&nbsp; $NF = 10\\log F$",
+            given: "$T_{eq} = 100\\text{ K}$, &nbsp; $T = 290\\text{ K}$",
+            work: "1. Find Noise Factor $F$:\n   $F = \\frac{100}{290} + 1 = 1.3448$\n2. Convert to dB:\n   $NF = 10\\log(1.3448) = 1.29\\text{ dB}$",
+            answer: "$F = 1.345$, $NF = 1.29\\text{ dB}$"
+          },
+          {
+            q: "P4.9: An antenna (60 K), feed line (25 K), and receiver (100 K) are in series. Find the system Noise Figure NF (in dB).",
+            expected: 2.14, unit: "dB", tol: 0.05,
+            formula: "$T = T_1 + T_2 + T_3$ &nbsp;|&nbsp; $F = \\frac{T}{290} + 1$ &nbsp;|&nbsp; $NF = 10\\log F$",
+            given: "$T_1 = 60\\text{ K}$, &nbsp; $T_2 = 25\\text{ K}$, &nbsp; $T_3 = 100\\text{ K}$",
+            work: "1. Add series temperatures:\n   $T = 60 + 25 + 100 = 185\\text{ K}$\n2. Compute $F$ and $NF$:\n   $F = \\frac{185}{290} + 1 = 1.638$, &nbsp; $NF = 10\\log(1.638) = 2.14\\text{ dB}$",
+            answer: "$T = 185\\text{ K}$, $NF = 2.14\\text{ dB}$"
+          },
+          {
+            q: "P4.12: A receiver output is 80 mW with no signal and 4 W with a signal. Find (S + N)/N in dB.",
+            expected: 16.99, unit: "dB", tol: 0.1,
+            formula: "$\\frac{S+N}{N}(\\text{dB}) = 10\\log\\left(\\frac{P_{\\text{on}}}{P_{\\text{off}}}\\right)$",
+            given: "$P_{\\text{on}} = 4\\text{ W}$, &nbsp; $P_{\\text{off}} = 80\\text{ mW} = 0.08\\text{ W}$",
+            work: "1. Divide output with signal by output noise alone:\n   $\\frac{S+N}{N} = \\frac{4}{0.08} = 50$ (so $S/N = 49$)\n2. Convert to dB:\n   $10\\log(50) = 16.99\\text{ dB}$",
+            answer: "$50$ ($16.99\\text{ dB}$)"
+          }
+        ]
+      },
+      {
+        id: "m4-s2",
+        title: "4.6–4.7 Friis' Formula, Stage Order & Receiver Sensitivity",
+        learnHtml: `
+          <p><strong>Friis' Formula (Ratios ONLY!):</strong> $F_T = F_1 + \\frac{F_2 - 1}{A_1} + \\frac{F_3 - 1}{A_1 A_2} + \\dots$ and $T_{eq,T} = T_{e1} + \\frac{T_{e2}}{A_1} + \\frac{T_{e3}}{A_1 A_2} + \\dots = 290(F_T - 1)$.</p>
+          <p><strong>Receiver Sensitivity:</strong> $S_{\\min} = F\\,kTB\\,(S/N)_o$ (all linear ratios).</p>
+        `,
+        explains: [
+          {
+            phrase: "Why putting a lossy cable BEFORE an LNA ruins system sensitivity",
+            meaning: "In Friis' formula, F₁ enters in full with nothing dividing it. A 3-dB cable first sets F₁ = 2 (+3 dB) and halves A₁ = 0.5, doubling the LNA's excess noise! Putting the LNA first keeps F₁ low and divides cable noise by A₁ = 100.",
+            matters: "The single most important conceptual takeaway of Module 4 (P4.7, P4.8, P4.14, P4.15).",
+            trap: "NEVER plug dB values into Friis' formula—always convert every NF and Gain (G) to linear power ratios first!"
+          }
+        ],
+        identifications: [
+          { q: "Why should the first stage of a receiver have both the lowest possible Noise Factor AND high power gain?", a: "F₁ enters Friis' formula unreduced, while a high A₁ divides the excess noise (F₂−1, F₃−1) of all later stages so they barely matter" },
+          { q: "What happens to total system Noise Figure if a 6-dB passive mixer is placed BEFORE a 20-dB LNA instead of after it?", a: "Total NF jumps dramatically (from ~2.18 dB to ~7.66 dB) because the mixer's lossy NF enters unreduced and its 0.251 gain multiplies LNA noise" },
+          { q: "What fatal error occurs if you plug dB values directly into Friis' formula?", a: "Friis' formula is derived from linear power ratios; plugging dB in gives completely wrong results" }
+        ],
+        enumerations: [],
+        calculations: [
+          {
+            q: "P4.6: A receiver has B = 10 kHz and NF = 6 dB. Find the minimum input signal Sin (in dBm) for output SNR = 10 dB at 290 K.",
+            expected: -118, unit: "dBm", tol: 0.3,
+            formula: "$S_{\\min} = F \\cdot kTB \\cdot (S/N)_o$",
+            given: "$B = 10^4\\text{ Hz}$, &nbsp; $NF = 6\\text{ dB} \\implies F = 3.981$, &nbsp; $(S/N)_o = 10\\text{ dB} = 10$",
+            work: "1. Find input thermal noise $N_{in} = kTB$:\n   $N_{in} = (1.38\\times 10^{-23})(290)(10^4) = 4.00\\times 10^{-17}\\text{ W}$\n2. Multiply by $F$ and $(S/N)_o$:\n   $S_{\\min} = 3.981 \\times 10 \\times 4.00\\times 10^{-17} = 1.59\\times 10^{-15}\\text{ W} = -118\\text{ dBm}$",
+            answer: "$1.59\\times 10^{-15}\\text{ W}$ ($-118\\text{ dBm}$)"
+          },
+          {
+            q: "P4.7: Front end: LNA (NF=1.5 dB, G=20 dB) → passive mixer (NF=6 dB, loss 6 dB) → IF amp (NF=8 dB, G=40 dB). Find total NFT (in dB).",
+            expected: 2.18, unit: "dB", tol: 0.05,
+            formula: "$F_T = F_1 + \\frac{F_2 - 1}{A_1} + \\frac{F_3 - 1}{A_1 A_2}$ &nbsp;|&nbsp; $NF_T = 10\\log F_T$",
+            given: "$F_1=1.413, A_1=100$; &nbsp; $F_2=3.981, A_2=0.251$; &nbsp; $F_3=6.310$",
+            work: "1. Convert all NF and G from dB to linear ratios ($10^{\\text{dB}/10}$).\n2. Apply Friis' formula:\n   $F_T = 1.413 + \\frac{3.981 - 1}{100} + \\frac{6.310 - 1}{(100)(0.251)} = 1.413 + 0.030 + 0.211 = 1.654$\n3. Convert to dB:\n   $NF_T = 10\\log(1.654) = 2.18\\text{ dB}$ ($T_{eq,T} = 189.6\\text{ K}$).",
+            answer: "$NF_T = 2.18\\text{ dB}$ ($G_T = 54\\text{ dB}$, $T_{eq,T} = 189.6\\text{ K}$)"
+          },
+          {
+            q: "P4.8: Swap the mixer and LNA in P4.7 (mixer first, then LNA, then IF amp). Find the new NFT (in dB).",
+            expected: 7.66, unit: "dB", tol: 0.08,
+            formula: "$F_T = F_1 + \\frac{F_2 - 1}{A_1} + \\frac{F_3 - 1}{A_1 A_2}$",
+            given: "$F_1=3.981, A_1=0.251$; &nbsp; $F_2=1.413, A_2=100$; &nbsp; $F_3=6.310$",
+            work: "1. Apply Friis with mixer first:\n   $F_T = 3.981 + \\frac{1.413 - 1}{0.251} + \\frac{6.310 - 1}{(0.251)(100)} = 3.981 + 1.642 + 0.211 = 5.834$\n2. Convert to dB:\n   $NF_T = 10\\log(5.834) = 7.66\\text{ dB}$ (~5.5 dB worse!).",
+            answer: "$7.66\\text{ dB}$"
+          },
+          {
+            q: "P4.13: Three stages have noise temperatures 50 K, 400 K, 3000 K, with A₁ = 20 and A₂ = 10. Find cascade Teq (in K).",
+            expected: 85, unit: "K", tol: 0.5,
+            formula: "$T_{eq,T} = T_{e1} + \\frac{T_{e2}}{A_1} + \\frac{T_{e3}}{A_1 A_2}$",
+            given: "$T_{e1}=50\\text{ K}$, $T_{e2}=400\\text{ K}$, $T_{e3}=3000\\text{ K}$, $A_1=20$, $A_2=10$",
+            work: "1. Substitute into cascade temperature formula:\n   $T_{eq,T} = 50 + \\frac{400}{20} + \\frac{3000}{(20)(10)} = 50 + 20 + 15 = 85\\text{ K}$\n2. Optional check: $F = 85/290 + 1 = 1.293$, $NF = 1.12\\text{ dB}$.",
+            answer: "$85\\text{ K}$ ($NF = 1.12\\text{ dB}$)"
+          },
+          {
+            q: "P4.14: A 3-dB cable (F = 1.995, A = 0.501) is placed BEFORE an LNA (NF = 1.5 dB, F = 1.413, A = 100). Find NFT (in dB).",
+            expected: 4.50, unit: "dB", tol: 0.08,
+            formula: "$F_T = F_1 + \\frac{F_2 - 1}{A_1}$",
+            given: "Cable first: $F_1=1.995, A_1=0.501$; &nbsp; LNA second: $F_2=1.413$",
+            work: "1. Compute Friis with cable first:\n   $F_T = 1.995 + \\frac{1.413 - 1}{0.501} = 1.995 + 0.824 = 2.819$\n2. Convert to dB:\n   $NF_T = 10\\log(2.819) = 4.50\\text{ dB}$ (vs only $1.53\\text{ dB}$ if LNA is first!).",
+            answer: "$4.50\\text{ dB}$ (vs $1.53\\text{ dB}$ with LNA first)"
+          }
+        ]
+      }
+    ]
+  },
   {
     id: "mod5",
     title: "Module 5: AM Theory",
@@ -2069,6 +2815,18 @@ function buildSourceRefHtml(modId) {
 }
 
 const TRUE_FALSE_BANK = [
+  { q: "Increasing the carrier frequency from 100 kHz to 100 MHz increases the required Marconi quarter-wave antenna length by 1,000 times.", ans: false, exp: "False — λ = c/f is inversely proportional to frequency, so 1000× higher frequency makes the wavelength and antenna 1,000× SHORTER." },
+  { q: "An amplifier is the primary remedy for channel attenuation, whereas an equalizer is the primary remedy for waveform distortion.", ans: true, exp: "True — amplifiers restore lost amplitude (attenuation), while equalizers correct frequency/phase-induced waveform distortion." },
+  { q: "A walkie-talkie is a full-duplex system because both users can speak over the same radio channel.", ans: false, exp: "False — a walkie-talkie is half-duplex because users must take turns transmitting (push-to-talk)." },
+  { q: "Adding +3 dB doubles power, whereas adding +6 dB doubles voltage (across equal resistance).", ans: true, exp: "True — power uses 10 log(2) ≈ 3.01 dB, while voltage uses 20 log(2) ≈ 6.02 dB." },
+  { q: "0 dBm represents zero watts of absolute power.", ans: false, exp: "False — 0 dBm = 10⁰ mW = 1 mW (the 1-mW reference level)." },
+  { q: "In a practical parallel LC tank circuit, impedance at resonance is at its MAXIMUM value, whereas in a series RLC circuit, impedance at resonance is at its MINIMUM value.", ans: true, exp: "True — parallel tank Z_max = Rw(Q² + 1), while series RLC Z_min = R." },
+  { q: "Changing the resistor R in an RC low-pass filter from 10 kΩ to 100 kΩ increases the total RMS thermal noise voltage Vn = √(kT/C).", ans: false, exp: "False — Vn = √(kT/C) is independent of R because larger R increases noise per Hz while shrinking noise bandwidth 1/(4RC) by the exact same factor." },
+  { q: "Correlated noise (such as harmonic distortion and intermodulation cross products) disappears when the input signal is turned off.", ans: true, exp: "True — correlated noise is generated from the signal itself passing through a nonlinear device." },
+  { q: "In Friis' formula, Noise Figure (NF in dB) and Stage Gain (G in dB) can be plugged in directly as long as both are in decibels.", ans: false, exp: "False — Friis' formula strictly requires linear power ratios (F and A), NEVER dB values." },
+  { q: "Placing a 3-dB lossy cable BEFORE a low-noise amplifier degrades overall system Noise Figure far worse than placing the LNA first.", ans: true, exp: "True — the first stage's noise factor enters Friis' formula unreduced and its loss (<1 gain) amplifies the LNA's noise contribution." },
+  { q: "Equivalent Noise Temperature (Te) is preferred over Noise Figure (NF) for low-noise front ends because Te is additive and magnifies small differences near 0 dB.", ans: true, exp: "True — e.g. NF 0.5 dB to 1.0 dB more than doubles Te from 35.4 K to 75 K." },
+  { q: "In Shannon–Hartley's capacity theorem C = B log₂(1 + S/N), S/N should be entered in decibels.", ans: false, exp: "False — S/N must be converted from dB to a unitless linear power ratio (10^(dB/10))." },
   { sec: "m5-s1", q: "In Amplitude Modulation (AM), the frequency and phase of the carrier are varied while its amplitude stays constant.", ans: false, why: "False. AM varies the carrier's amplitude (Ec); FM and PM vary frequency and phase." },
   { sec: "m5-s1", q: "FM and PM together are classified as angular modulation because both vary the angle (2πfct + θ) of the carrier.", ans: true, why: "True. Both frequency and phase modulation alter the phase angle of the sine-wave carrier." },
   { sec: "m5-s1", q: "An AM envelope detector is typically built from a diode and an RC filter.", ans: true, why: "True. The diode rectifies the AM wave and the RC filter tracks the envelope." },
@@ -2454,6 +3212,16 @@ MODULES.forEach(m => {
 });
 
 const EXAM_ID_BANK = [
+  { q: "Why a 1-kHz audio signal cannot be broadcast directly without modulation (its quarter-wave antenna would be 75 km).", a: "Impractical antenna size", aliases: ["antenna size", "wavelength", "75 km"] },
+  { q: "Channel impairment where waveform shape changes due to imperfect frequency/phase response, fixed by an equalizer.", a: "Distortion", aliases: [] },
+  { q: "Transmission mode where two parties communicate in both directions, but only one at a time (e.g. walkie-talkie).", a: "Half-duplex", aliases: ["half duplex"] },
+  { q: "Logarithmic power unit referenced to 1 milliwatt (0 dBm = 1 mW).", a: "dBm", aliases: [] },
+  { q: "Decibel level referenced to the unmodulated carrier power.", a: "dBc", aliases: [] },
+  { q: "Filter type used to remove a single interfering frequency such as 60-Hz hum or an annoying whistle.", a: "Notch filter", aliases: ["notch", "band-reject", "band reject", "trap"] },
+  { q: "Noise that exists ONLY when a signal passes through a nonlinear device (harmonic & intermodulation distortion).", a: "Correlated noise", aliases: ["correlated"] },
+  { q: "Total thermal RMS noise voltage across an RC low-pass network, independent of R.", a: "kT/C noise", aliases: ["sqrt(kt/c)", "thermal noise"] },
+  { q: "Figure of merit in dB defined as SNRi(dB) − SNRo(dB) = 10 log F.", a: "Noise Figure", aliases: ["nf"] },
+  { q: "Cascade formula proving that Stage 1's noise factor dominates and high Stage 1 gain suppresses later stages.", a: "Friis' formula", aliases: ["friis", "friis formula"] },
   { q: "The process of altering a characteristic of a high-frequency carrier wave by impressing a low-frequency information signal onto it.", a: "Modulation", aliases: [] },
   { q: "The process of recovering the modulating signal back from the modulated carrier.", a: "Demodulation", aliases: [] },
   { q: "Collective term for FM and PM because both vary the angle of the carrier sine wave.", a: "Angular modulation", aliases: ["angular"] },
@@ -2479,6 +3247,54 @@ const EXAM_ID_BANK = [
 ];
 
 const EXAM_SOLVING_SETS = [
+  {
+    name: "Set C — Modules 1–4 Focus (60 pts: 5 + 10 + 5 + 10 + 30)",
+    problems: [
+      {
+        pts: 5,
+        title: "Problem 1 (5 pts — Module 1: Wavelength & Antenna Sizing)",
+        parts: [
+          { q: "A transmitter operates at 150 MHz (VHF). Find the length of a half-wave Hertz dipole antenna (in m).", expected: 1.0, unit: "m", tol: 0.02, formula: "$\\lambda = \\frac{c}{f}$ &nbsp;|&nbsp; $L_{\\lambda/2} = \\frac{\\lambda}{2}$", given: "$f = 150\\text{ MHz} = 1.5\\times 10^8\\text{ Hz}$, &nbsp; $c = 3\\times 10^8\\text{ m/s}$", work: "1. Compute wavelength:\n   $\\lambda = \\frac{3\\times 10^8}{1.5\\times 10^8} = 2\\text{ m}$\n2. Take half-wave length:\n   $L_{\\lambda/2} = \\frac{2}{2} = 1\\text{ m}$", answer: "$1.0\\text{ m}$" }
+        ]
+      },
+      {
+        pts: 10,
+        title: "Problem 2 (10 pts — Module 2: Decibels & Tuned Circuits, 5 pts each)",
+        parts: [
+          { q: "(a) A 0-dBm signal passes through a +26 dB preamp, a −4 dB filter, and a +18 dB power amp. Find the output power in W.", expected: 10, unit: "W", tol: 0.2, formula: "$P_{out(\\text{dBm})} = P_{in(\\text{dBm})} + \\sum \\text{dB}$ &nbsp;|&nbsp; $P = 10^{\\text{dBm}/10}\\text{ mW}$", given: "$P_{in} = 0\\text{ dBm}$, &nbsp; gains: $+26, -4, +18\\text{ dB}$", work: "1. Sum dB stages:\n   $P_{out} = 0 + 26 - 4 + 18 = 40\\text{ dBm}$\n2. Convert 40 dBm to watts:\n   $P = 10^{40/10}\\text{ mW} = 10{,}000\\text{ mW} = 10\\text{ W}$", answer: "$10\\text{ W}$" },
+          { q: "(b) An RC low-pass filter has R = 10 kΩ and C = 15.9 nF. Find its −3 dB cutoff frequency fco (in Hz).", expected: 1001, unit: "Hz", tol: 10, formula: "$f_{co} = \\frac{1}{2\\pi RC}$", given: "$R = 10^4\\,\\Omega$, &nbsp; $C = 15.9\\times 10^{-9}\\text{ F}$", work: "1. Substitute into RC cutoff formula:\n   $f_{co} = \\frac{1}{2\\pi(10^4)(15.9\\times 10^{-9})} = 1001\\text{ Hz}$", answer: "$1001\\text{ Hz}$" }
+        ]
+      },
+      {
+        pts: 5,
+        title: "Problem 3 (5 pts — Module 3: Shannon–Hartley Capacity)",
+        parts: [
+          { q: "A voice channel has B = 4 kHz and SNR = 20 dB. Find its maximum theoretical capacity C (in kbit/s).", expected: 26.6, unit: "kbit/s", tol: 0.3, formula: "$S/N = 10^{\\text{dB}/10}$ &nbsp;|&nbsp; $C = B\\log_2(1 + S/N)$", given: "$B = 4000\\text{ Hz}$, &nbsp; $\\text{SNR} = 20\\text{ dB}$", work: "1. Convert 20 dB to linear ratio:\n   $S/N = 10^{20/10} = 100$\n2. Apply Shannon–Hartley:\n   $C = 4000\\log_2(101) = 4000(6.658) = 26.63\\text{ kbit/s}$", answer: "$26.6\\text{ kbit/s}$" }
+        ]
+      },
+      {
+        pts: 10,
+        title: "Problem 4 (10 pts — Module 3: Thermal & Cascaded Noise, 5 pts each)",
+        parts: [
+          { q: "(a) Find the thermal noise floor at 290 K over a 1-MHz bandwidth (in dBm).", expected: -114, unit: "dBm", tol: 0.2, formula: "$P_n(\\text{dBm}) = -174 + 10\\log B$", given: "$B = 10^6\\text{ Hz}$", work: "1. Apply 290-K noise floor shortcut:\n   $P_n(\\text{dBm}) = -174 + 10\\log(10^6) = -174 + 60 = -114\\text{ dBm}$", answer: "$-114\\text{ dBm}$" },
+          { q: "(b) Two stages have noise resistances R₁ = 100 Ω and R₂ = 2 kΩ with stage-1 voltage gain A₁ = 10. Find Req (in Ω).", expected: 120, unit: "Ω", tol: 0.5, formula: "$R_{eq} = R_1 + \\frac{R_2}{A_1^2}$", given: "$R_1 = 100\\,\\Omega$, &nbsp; $R_2 = 2000\\,\\Omega$, &nbsp; $A_1 = 10$", work: "1. Divide $R_2$ by $A_1^2$ and add $R_1$:\n   $R_{eq} = 100 + \\frac{2000}{10^2} = 100 + 20 = 120\\,\\Omega$", answer: "$120\\,\\Omega$" }
+        ]
+      },
+      {
+        pts: 30,
+        title: "Problem 5 (30 pts — Module 4: Comprehensive Friis, Teq & Sensitivity Mega-Problem, 6 parts × 5 pts)",
+        intro: "A receiver front end at 290 K has: Stage 1 LNA (NF₁ = 1.5 dB, G₁ = 20 dB), Stage 2 passive mixer (NF₂ = 6 dB, loss 6 dB), Stage 3 IF amp (NF₃ = 8 dB, G₃ = 40 dB), with B = 10 kHz.",
+        parts: [
+          { q: "(a) Find the linear Noise Factor F₁ of the LNA.", expected: 1.413, unit: "", tol: 0.01, formula: "$F_1 = 10^{NF_1/10}$", given: "$NF_1 = 1.5\\text{ dB}$", work: "1. Convert dB to ratio:\n   $F_1 = 10^{0.15} = 1.413$", answer: "$1.413$" },
+          { q: "(b) Find the linear power gain A₂ of the 6-dB lossy passive mixer.", expected: 0.251, unit: "", tol: 0.005, formula: "$A_2 = 10^{-\\text{Loss}/10}$", given: "$\\text{Loss} = 6\\text{ dB}$ ($-6\\text{ dB}$)", work: "1. Convert $-6\\text{ dB}$ to ratio:\n   $A_2 = 10^{-0.6} = 0.251$", answer: "$0.251$" },
+          { q: "(c) Compute total cascade Noise Factor FT using Friis' formula.", expected: 1.654, unit: "", tol: 0.02, formula: "$F_T = F_1 + \\frac{F_2-1}{A_1} + \\frac{F_3-1}{A_1 A_2}$", given: "$F_1=1.413, A_1=100$; $F_2=3.981, A_2=0.251$; $F_3=6.310$", work: "1. Substitute ratios:\n   $F_T = 1.413 + \\frac{2.981}{100} + \\frac{5.310}{25.1} = 1.413 + 0.030 + 0.211 = 1.654$", answer: "$1.654$" },
+          { q: "(d) Convert FT to overall Noise Figure NFT (in dB).", expected: 2.18, unit: "dB", tol: 0.05, formula: "$NF_T = 10\\log F_T$", given: "$F_T = 1.654$", work: "1. Take $10\\log$:\n   $NF_T = 10\\log(1.654) = 2.18\\text{ dB}$", answer: "$2.18\\text{ dB}$" },
+          { q: "(e) Find the overall equivalent noise temperature Teq,T (in K).", expected: 189.6, unit: "K", tol: 3, formula: "$T_{eq,T} = 290(F_T - 1)$", given: "$F_T = 1.654$", work: "1. Multiply excess factor by 290 K:\n   $T_{eq,T} = 290(1.654 - 1) = 189.6\\text{ K}$", answer: "$189.6\\text{ K}$" },
+          { q: "(f) Find the receiver sensitivity Smin (in dBm) for output SNR = 10 dB over B = 10 kHz.", expected: -121.8, unit: "dBm", tol: 0.4, formula: "$S_{\\min} = F_T \\cdot kTB \\cdot (S/N)_o$", given: "$F_T=1.654$, $kTB = 4.00\\times 10^{-17}\\text{ W}$ ($-134\\text{ dBm}$), $(S/N)_o = 10$ ($10\\text{ dB}$)", work: "1. Add in dB or multiply linearly:\n   $S_{\\min} = -134\\text{ dBm} + 2.18\\text{ dB} + 10\\text{ dB} = -121.8\\text{ dBm}$", answer: "$-121.8\\text{ dBm}$" }
+        ]
+      }
+    ]
+  },
   {
     name: "Set A (60 pts: 5 + 10 + 5 + 10 + 30)",
     problems: [
@@ -2937,13 +3753,18 @@ function renderAll() {
 
   out += `
     <div class="module-panel" id="panel-master">
-      <h2 class="module-title">Master Formula Sheet &amp; Mixed Quiz Drill (Modules 5–8)</h2>
+      <h2 class="module-title">Master Formula Sheet &amp; Mixed Quiz Drill (Modules 1–8)</h2>
       <div class="recap-box">
         <div class="recap-label">Quick Reference</div>
-        Every formula and exam trap from Modules 5–8 in one place, followed by a mixed drill of all Identification, True/False, Enumeration, and Calculation questions.
+        Every formula and exam trap from Modules 1–8 in one place, followed by a mixed drill of all Identification, True/False, Enumeration, and Calculation questions.
       </div>
       <div class="formula-strip">
         <div class="formula-grid">
+                    <div class="formula-row"><span class="formula-name">Mod 1 — Wavelength &amp; BW</span>$\lambda=\frac{c}{f}$ ($c=3\times 10^8$) &nbsp;|&nbsp; $BW=f_2-f_1$</div>
+          <div class="formula-row"><span class="formula-name">Mod 2 — Decibels &amp; Refs</span>$10\log\frac{P_2}{P_1}$, $20\log\frac{V_2}{V_1}$ &nbsp;|&nbsp; $\text{dBm}=\text{dBW}+30$</div>
+          <div class="formula-row"><span class="formula-name">Mod 2 — Resonance &amp; RC</span>$f_r=\frac{1}{2\pi\sqrt{LC}}$, $BW=\frac{f_r}{Q}$ &nbsp;|&nbsp; $f_{co}=\frac{1}{2\pi RC}$</div>
+          <div class="formula-row"><span class="formula-name">Mod 3 — Noise &amp; Capacity</span>$P_n=kTB$, $V_n=\sqrt{4kTBR}$, $V_{RC}=\sqrt{\frac{kT}{C}}$ &nbsp;|&nbsp; $C=B\log_2(1+\frac{S}{N})$</div>
+          <div class="formula-row"><span class="formula-name">Mod 4 — NF, Teq &amp; Friis</span>$NF=10\log F$, $T_e=290(F-1)$ &nbsp;|&nbsp; $F_T=F_1+\frac{F_2-1}{A_1}+\dots$</div>
           <div class="formula-row"><span class="formula-name">Mod 5 — Carrier &amp; AM Wave</span>$e_c(t)=E_c\\sin(2\\pi f_c t)$ &nbsp;|&nbsp; $e_{AM}=(E_c+e_m)\\sin\\omega_c t$</div>
           <div class="formula-row"><span class="formula-name">Mod 5 — Modulation Index</span>$m=\\frac{E_m}{E_c}=\\frac{V_{\\max}-V_{\\min}}{V_{\\max}+V_{\\min}}$ ($m\\le 1$)</div>
           <div class="formula-row"><span class="formula-name">Mod 5 — Sideband &amp; Bandwidth</span>$V_{sb}=\\frac{mE_c}{2}=\\frac{E_m}{2}$ &nbsp;|&nbsp; $BW=2f_{m(\\max)}$</div>
@@ -2967,6 +3788,9 @@ function renderAll() {
       <table class="data-table">
         <thead><tr><th>Exam Trap / Decision</th><th>Correct Rule</th></tr></thead>
         <tbody>
+                    <tr><td>10 log vs 20 log</td><td>Power uses $10\log$; Voltage &amp; Current use $20\log$ (equal $R$).</td></tr>
+          <tr><td>Friis &amp; Shannon–Hartley units</td><td>Always convert dB to linear power ratios ($10^{\text{dB}/10}$) before using Friis or $\log_2(1+S/N)$.</td></tr>
+          <tr><td>RC Thermal Noise</td><td>$V_n=\sqrt{kT/C}$ is independent of $R$ (larger $R$ narrows $B_n=1/(4RC)$).</td></tr>
           <tr><td>RMS vs. Peak vs. Peak-to-Peak</td><td>$V_p = \\sqrt{2}\\,V_{\\text{rms}}$, $V_{p\\text{-}p} = 2V_p$. Use $E_p^2/(2R)$ for peak, $E_{\\text{rms}}^2/R$ for rms.</td></tr>
           <tr><td>Power vs. Voltage/Current scaling</td><td>Power uses $(1 + m^2/2)$; Current &amp; Voltage use $\\sqrt{1 + m^2/2}$.</td></tr>
           <tr><td>Overmodulation on scope</td><td>Do NOT use $(V_{\\max}-V_{\\min})/(V_{\\max}+V_{\\min})$ if envelope crosses zero; use $E_m = V_{\\max} - E_c$.</td></tr>
