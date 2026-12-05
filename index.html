@@ -4,21 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ECEN 202 — Modules 5–8 Study Reviewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>
   :root {
-    --bg: #f4f5f7;
+    --bg: #f6f7f9;
     --card: #ffffff;
     --surface: #f9fafb;
-    --surface-2: #eef0f4;
-    --ink: #111827;
-    --muted: #4b5563;
-    --border: #cbd5e1;
+    --surface-2: #edf0f5;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #d5dce4;
+    --border-strong: #94a3b8;
     --rule: #e2e8f0;
-    --accent: #111827;
+    --accent: #0f172a;
     --accent-soft: #eef2f6;
+    --nav-glass: rgba(246, 247, 249, 0.88);
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
     --hl-bg: #dcfce7;
     --hl-ink: #14532d;
     --ok: #15803d;
@@ -27,25 +34,29 @@
     --bad-bg: #fee2e2;
     --warn: #b45309;
     --warn-bg: #fef3c7;
-    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
   [data-theme="dark"] {
-    --bg: #111315;
-    --card: #1b1e22;
-    --surface: #22262b;
-    --surface-2: #2c3138;
-    --ink: #f3f4f6;
-    --muted: #9ca3af;
-    --border: #3f4652;
-    --rule: #2e343d;
-    --accent: #f3f4f6;
-    --accent-soft: #262b33;
-    --hl-bg: #143322;
+    --bg: #0f1114;
+    --card: #181b20;
+    --surface: #20242b;
+    --surface-2: #2a2f38;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #333a46;
+    --border-strong: #525c6e;
+    --rule: #282e38;
+    --accent: #f1f5f9;
+    --accent-soft: #232830;
+    --nav-glass: rgba(15, 17, 20, 0.88);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --hl-bg: #133524;
     --hl-ink: #86efac;
     --ok: #4ade80;
-    --ok-bg: #143322;
+    --ok-bg: #133524;
     --bad: #f87171;
     --bad-bg: #3b1818;
     --warn: #fbbf24;
@@ -111,15 +122,21 @@
     padding: 6px 12px;
     cursor: pointer;
     line-height: 1.35;
-    transition: background 0.12s ease, border-color 0.12s ease;
+    transition: background 0.14s ease, border-color 0.14s ease, transform 0.08s ease, box-shadow 0.14s ease;
   }
-  button:hover { background: var(--surface-2); }
+  button:hover { background: var(--surface-2); border-color: var(--border-strong); }
+  button:active { transform: translateY(1px); }
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--ok);
+    outline-offset: 2px;
+  }
   button.primary {
     background: var(--accent);
     color: var(--card);
     border-color: var(--accent);
+    box-shadow: var(--shadow-sm);
   }
-  button.primary:hover { opacity: 0.88; }
+  button.primary:hover { opacity: 0.9; background: var(--accent); }
   button.subtle {
     background: transparent;
     border-color: transparent;
@@ -127,7 +144,16 @@
   }
   button.subtle:hover { color: var(--ink); background: var(--surface-2); }
 
-  /* Clean underlined navigation tabs (single-row, airy) */
+  /* Sticky frosted-glass underlined navigation tabs */
+  nav.tabs {
+    position: sticky;
+    top: 3.5px;
+    z-index: 35;
+    background: var(--nav-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding-top: 2px;
+  }
   nav.tabs, .sub-tabs {
     display: flex;
     flex-wrap: nowrap;
@@ -145,7 +171,7 @@
     border-radius: 0;
     color: var(--muted);
     padding: 10px 6px;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     white-space: nowrap;
     flex-shrink: 0;
@@ -154,6 +180,7 @@
   nav.tabs button:hover, .sub-tabs button:hover {
     color: var(--ink);
     background: transparent;
+    border-color: transparent;
   }
   nav.tabs button.active, .sub-tabs button.active {
     color: var(--ink);
@@ -188,26 +215,31 @@
     color: var(--card);
     border-color: var(--accent);
     font-weight: 600;
+    box-shadow: var(--shadow-sm);
   }
-  .shuffle-section:hover, .shuffle-page:hover { opacity: 0.88; background: var(--accent); }
+  .shuffle-section:hover, .shuffle-page:hover { opacity: 0.9; background: var(--accent); }
   .show-sec-id, .hide-sec-id, .show-page-id, .hide-page-id {
     background: var(--card);
     border: 1.5px solid var(--border);
     color: var(--ink);
   }
 
+  @keyframes panelFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   .module-panel { display: none; }
-  .module-panel.active { display: block; }
-  .module-title { font-size: 1.35rem; font-weight: 700; margin: 0 0 10px; }
+  .module-panel.active { display: block; animation: panelFadeIn 0.18s ease-out; }
+  .module-title { font-size: 1.38rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px; }
 
   .recap-box {
     background: var(--card);
     border: 1.5px solid var(--border);
-    border-radius: 10px;
-    padding: 14px 16px;
+    border-radius: 12px;
+    padding: 15px 18px;
     margin: 10px 0 16px;
     font-size: 0.94rem;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    box-shadow: var(--shadow-sm);
   }
   .recap-label {
     font-size: 11.5px;
@@ -371,10 +403,21 @@
 
   .q-item {
     border: 1.5px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 16px 18px;
     background: var(--card);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .q-item:hover {
+    border-color: var(--border-strong);
+  }
+  .q-item.is-done {
+    border-left: 4px solid var(--ok);
+  }
+  .mastery-text, #railCardsText, #railPct, #sideRailToggleText {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
   }
   .q-meta {
     display: flex;
